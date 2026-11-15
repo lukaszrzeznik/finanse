@@ -27,15 +27,12 @@ Podpis zapytań do Enable Banking: JWT RS256 (`kid` = id aplikacji, `iss` = `ena
 ## 4. Co jest zrobione
 - Konto Enable Banking, aplikacja zarejestrowana i aktywna, konto Millennium podpięte w panelu EB (to NIE jest sesja API, patrz pułapki).
 - Baza `finanse`: wgrana tylko funkcja `public.ping()` (migracja `20261115120000_ping.sql`).
-- Kod migracji `20261115150000_bank.sql` i funkcji Edge napisany, **testy lokalne przechodzą (`npm test`), nic z tego nie jest wdrożone**.
+- **Wdrożone 15.11.2026** na projekt `finanse`: migracja `bank` (tabele, RLS; audyt = 0 wierszy), funkcje Edge `bank-start`, `bank-callback`, `bank-sync` (`verify_jwt = false`), sekrety funkcji `EB_APP_ID`, `EB_PRIVATE_KEY`, `ADMIN_TOKEN` (ustawione przez właściciela; wartości widać tylko po stronie właściciela). Przetestowane: odmowy bez tokenu (401), zły state w callbacku (400), `bank-start` z tokenem zwraca prawdziwy adres logowania Enable Banking (podpis kluczem z sekretów jest akceptowany). **Nie przetestowane na prawdziwych danych**: `bank-callback` po zalogowaniu w banku i `bank-sync`. Tabele są puste, nikt jeszcze nie logował się w banku przez `bank-start`.
 - Strony prawne i strona startowa wdrożone na Vercel (źródła w `web/`).
 - Dzienny ping utrzymujący obie bazy właściciela przy życiu: workflow `ping-supabase` w **innym repo** (`lukaszrzeznik/rozliczenia-kb`, `.github/workflows/ping.yml`). Patrz pułapki.
 
 ## 5. Co zostało do zrobienia (kolejność)
-1. Dostęp do wszystkiego z sekcji 7 (zgoda właściciela).
-2. **Klucz prywatny i sekrety**: patrz sekcja 6. Ustaw w Supabase (`supabase secrets set` albo Management API): `EB_APP_ID`, `EB_PRIVATE_KEY`, `ADMIN_TOKEN`.
-3. Wgraj migrację `20261115150000_bank.sql`, uruchom `supabase/tests/audit.sql` (0 wierszy).
-4. Wdróż funkcje `bank-start`, `bank-callback`, `bank-sync` z **`verify_jwt = false`** (zapisane w `supabase/config.toml`, nie zmieniaj; autoryzacja przez `x-admin-token` i jednorazowy `state`, nie przez JWT Supabase).
+1. Dostęp do wszystkiego z sekcji 7 (zgoda właściciela). **Kroki 2-4 (sekrety, migracja, funkcje) są już zrobione, patrz sekcja 4.**
 5. `POST bank-start` -> otwórz zwrócony `url` -> zaloguj się w Millennium (**robi właściciel**, hasła do banku nikt inny nie zna) -> sprawdź tabele `bank_sesje` i `konta`.
 6. `POST bank-sync` -> sprawdź `konta.saldo` i `transakcje`. **Nie wołaj częściej niż 4x na dobę.**
 7. Harmonogram: `pg_cron` albo workflow GitHub, 1-2 razy na dobę wołający `bank-sync` (nagłówek `x-admin-token` z sekretu).
@@ -49,7 +46,7 @@ Podpis zapytań do Enable Banking: JWT RS256 (`kid` = id aplikacji, `iss` = `ena
 | `service_role` Supabase | panel Supabase -> Project Settings -> API | rotacja w panelu |
 | Hasło bazy | panel Supabase -> Database -> Reset password | |
 | Token osobisty Supabase (`sbp_…`) | konto właściciela | developer tworzy własny |
-| `ADMIN_TOKEN` | jeszcze niewygenerowany | `openssl rand -hex 32`, ustaw jako sekret funkcji, zapisz w menedżerze haseł |
+| `ADMIN_TOKEN` | wygenerowany, jest sekretem funkcji i w `~/.config/enablebanking/env` właściciela | właściciel przekazuje developerowi przez menedżer haseł; zmiana: nowy `openssl rand -hex 32` i `supabase secrets set` |
 | Hasło/PIN do banku | tylko właściciel | nigdy nie przekazywane |
 
 ## 7. Dostępy, które właściciel musi nadać developerowi
@@ -85,3 +82,6 @@ Podpis zapytań do Enable Banking: JWT RS256 (`kid` = id aplikacji, `iss` = `ena
 - Logi platformy Supabase mogą zawierać pełny adres `bank-callback` z `code` i `state` (kod jest jednorazowy, ryzyko niskie).
 - Migracja `20261115120000_ping.sql` jest idempotentna (`create or replace`), bo na projekcie `finanse` funkcja była wgrana wcześniej ręcznie. Jeśli używasz `supabase db push`, sprawdź `supabase_migrations.schema_migrations` i ewentualnie `supabase migration repair`.
 - Repo nie ma `deno.json` ani tsconfig.
+
+## 11. Uprawnienia na GitHubie
+Repo jest na koncie osobistym właściciela. GitHub nie pozwala w takim repo nadać collaboratorowi roli administratora (tylko `read`/`write`). Developer ma `write`: może pushować i scalać pull requesty. Zmiana ustawień repo, usuwanie i zarządzanie dostępem zostają u właściciela. Pełne uprawnienia wymagałyby przeniesienia repo do organizacji GitHub (decyzja właściciela).
