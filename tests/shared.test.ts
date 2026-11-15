@@ -53,3 +53,13 @@ test('klucze: referencja zachowana, identyczne bez referencji dostają kolejne n
   assert.notEqual(k[1]?.klucz.split(':')[1], k[3]?.klucz.split(':')[1]);
   assert.equal(new Set(k.map((x) => x.klucz)).size, 4);
 });
+
+test('znak kwoty: bez wskaźnika kwota zostaje jak jest, CRDT zawsze dodatnia, DBIT zawsze ujemna', () => {
+  const t = (ind: string | undefined, amount: string): number | undefined =>
+    parsujStroneTransakcji({ transactions: [{ transaction_amount: { amount, currency: 'PLN' }, booking_date: '2026-11-10', ...(ind === undefined ? {} : { credit_debit_indicator: ind }) }] }).transakcje[0]?.kwota;
+  assert.equal(t(undefined, '-12.30'), -12.3);
+  assert.equal(t(undefined, '12.30'), 12.3);
+  assert.equal(t('DBIT', '12.30'), -12.3);
+  assert.equal(t('DBIT', '-12.30'), -12.3);
+  assert.equal(t('CRDT', '12.30'), 12.3);
+});

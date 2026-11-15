@@ -2,12 +2,13 @@
 select 'tabela lub widok dostępny dla anon/authenticated' as problem, c.oid::regclass::text as obiekt
 from pg_class c join pg_namespace n on n.oid = c.relnamespace
 where n.nspname = 'public' and c.relkind in ('r', 'v', 'm', 'p')
-  and (has_table_privilege('anon', c.oid, 'select') or has_table_privilege('anon', c.oid, 'insert')
-    or has_table_privilege('authenticated', c.oid, 'select') or has_table_privilege('authenticated', c.oid, 'insert'))
+  and (has_table_privilege('anon', c.oid, 'select') or has_table_privilege('anon', c.oid, 'insert') or has_table_privilege('anon', c.oid, 'update') or has_table_privilege('anon', c.oid, 'delete')
+    or has_table_privilege('authenticated', c.oid, 'select') or has_table_privilege('authenticated', c.oid, 'insert')
+    or has_table_privilege('authenticated', c.oid, 'update') or has_table_privilege('authenticated', c.oid, 'delete'))
 union all
 select 'tabela bez RLS', c.oid::regclass::text
 from pg_class c join pg_namespace n on n.oid = c.relnamespace
-where n.nspname = 'public' and c.relkind = 'r' and not c.relrowsecurity
+where n.nspname = 'public' and c.relkind in ('r', 'p') and not c.relrowsecurity
 union all
 select 'funkcja wykonywalna przez anon', p.oid::regprocedure::text
 from pg_proc p join pg_namespace n on n.oid = p.pronamespace

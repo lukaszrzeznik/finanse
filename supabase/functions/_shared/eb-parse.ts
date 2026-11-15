@@ -39,13 +39,14 @@ function parsujTransakcje(x: unknown): Transakcja | null {
   const waluta = tekst(wObiekcie(wObiekcie(x, 'transaction_amount'), 'currency'));
   const data = tekst(wObiekcie(x, 'booking_date')) ?? tekst(wObiekcie(x, 'value_date')) ?? tekst(wObiekcie(x, 'transaction_date'));
   if (kwota === null || waluta === null || data === null) return null;
-  const obciazenie = tekst(wObiekcie(x, 'credit_debit_indicator')) === 'DBIT';
+  const wskaznik = tekst(wObiekcie(x, 'credit_debit_indicator'));
+  const obciazenie = wskaznik === 'DBIT';
   const kontrahent = tekst(wObiekcie(wObiekcie(x, obciazenie ? 'creditor' : 'debtor'), 'name'));
   const opis = lista(wObiekcie(x, 'remittance_information')).map(tekst).filter((t): t is string => t !== null).join(' ') || tekst(wObiekcie(x, 'note'));
   return {
     klucz: tekst(wObiekcie(x, 'entry_reference')) ?? tekst(wObiekcie(x, 'transaction_id')),
     data: data.slice(0, 10),
-    kwota: obciazenie ? -Math.abs(kwota) : Math.abs(kwota),
+    kwota: wskaznik === null ? kwota : obciazenie ? -Math.abs(kwota) : Math.abs(kwota),
     waluta,
     kontrahent,
     opis,

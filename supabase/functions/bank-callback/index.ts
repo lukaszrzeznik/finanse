@@ -22,12 +22,15 @@ Deno.serve(async (req) => {
     const { data } = await db.from('bank_autoryzacje').update({ uzyte: true }).eq('state', state).eq('uzyte', false).gt('wazne_do', new Date().toISOString()).select('state');
     if (!Array.isArray(data) || data.length !== 1) return strona(400, 'Ten link wygasł albo był już użyty. Zacznij od nowa.');
     const sesja = await utworzSesje(poswiadczenia(), kod);
-    await db.from('bank_sesje').update({ status: 'zastapiona' }).eq('status', 'aktywna');
+    if (sesja.konta.length === 0) throw new Error('sesja bez kont (zmieniony kształt odpowiedzi /sessions?)');
+    // Kolejność ma znaczenie: stara sesja przestaje być aktywna dopiero, gdy nowa i jej konta są już zapisane.
     const s = await db.from('bank_sesje').insert({ id: sesja.id, bank: sesja.bank, kraj: sesja.kraj, wazna_do: sesja.wazneDo });
     if (s.error !== null) throw new Error('zapis sesji');
     const konta = sesja.konta.map((k) => ({ uid: k.uid, sesja_id: sesja.id, iban_koniec: k.ibanKoniec, nazwa: k.nazwa, waluta: k.waluta }));
     const k = await db.from('konta').upsert(konta, { onConflict: 'uid' });
     if (k.error !== null) throw new Error('zapis kont');
+    const stare = await db.from('bank_sesje').update({ status: 'zastapiona' }).eq('status', 'aktywna').neq('id', sesja.id);
+    if (stare.error !== null) throw new Error('unieważnienie starych sesji');
     return strona(200, 'Bank połączony. Możesz zamknąć tę kartę.');
   } catch (e) {
     console.error('bank-callback:', e instanceof Error ? e.message : 'nieznany błąd');

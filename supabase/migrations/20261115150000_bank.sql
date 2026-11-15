@@ -20,7 +20,7 @@ create table public.bank_sesje (
 
 create table public.konta (
   uid           text primary key,
-  sesja_id      text not null references public.bank_sesje (id) on delete cascade,
+  sesja_id      text not null references public.bank_sesje (id) on delete restrict,
   iban_koniec   text,
   nazwa         text,
   waluta        text,
@@ -32,7 +32,7 @@ create table public.konta (
 
 create table public.transakcje (
   id         uuid primary key default gen_random_uuid(),
-  konto_uid  text not null references public.konta (uid) on delete cascade,
+  konto_uid  text not null references public.konta (uid) on delete restrict,
   klucz      text not null,
   data       date not null,
   kwota      numeric(14, 2) not null,
@@ -48,7 +48,7 @@ create index transakcje_konto_data on public.transakcje (konto_uid, data desc);
 create table public.bank_sync_log (
   id    bigint generated always as identity primary key,
   czas  timestamptz not null default now(),
-  wynik text not null check (wynik in ('ok', 'blad'))
+  wynik text not null check (wynik in ('start', 'ok', 'blad'))
 );
 
 alter table public.bank_autoryzacje enable row level security;

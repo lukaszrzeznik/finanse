@@ -35,7 +35,7 @@ Podpis zapytań do Enable Banking: JWT RS256 (`kid` = id aplikacji, `iss` = `ena
 1. Dostęp do wszystkiego z sekcji 7 (zgoda właściciela).
 2. **Klucz prywatny i sekrety**: patrz sekcja 6. Ustaw w Supabase (`supabase secrets set` albo Management API): `EB_APP_ID`, `EB_PRIVATE_KEY`, `ADMIN_TOKEN`.
 3. Wgraj migrację `20261115150000_bank.sql`, uruchom `supabase/tests/audit.sql` (0 wierszy).
-4. Wdróż funkcje `bank-start`, `bank-callback`, `bank-sync` z **`verify_jwt = false`** (autoryzacja przez `x-admin-token` i jednorazowy `state`, nie przez JWT Supabase).
+4. Wdróż funkcje `bank-start`, `bank-callback`, `bank-sync` z **`verify_jwt = false`** (zapisane w `supabase/config.toml`, nie zmieniaj; autoryzacja przez `x-admin-token` i jednorazowy `state`, nie przez JWT Supabase).
 5. `POST bank-start` -> otwórz zwrócony `url` -> zaloguj się w Millennium (**robi właściciel**, hasła do banku nikt inny nie zna) -> sprawdź tabele `bank_sesje` i `konta`.
 6. `POST bank-sync` -> sprawdź `konta.saldo` i `transakcje`. **Nie wołaj częściej niż 4x na dobę.**
 7. Harmonogram: `pg_cron` albo workflow GitHub, 1-2 razy na dobę wołający `bank-sync` (nagłówek `x-admin-token` z sekretu).
@@ -45,7 +45,7 @@ Podpis zapytań do Enable Banking: JWT RS256 (`kid` = id aplikacji, `iss` = `ena
 ## 6. Sekrety (gdzie są, nie ma ich w repo)
 | Sekret | Gdzie teraz | Jak odtworzyć / zmienić |
 |---|---|---|
-| Klucz prywatny RSA aplikacji EB | Mac właściciela: `~/.config/enablebanking/finanse.key` (PKCS#8), ID aplikacji w `~/.config/enablebanking/env` | Certyfikat publiczny jest zarejestrowany w EB. Jeśli klucz ma trafić do innej osoby, **bezpieczniej wygenerować nową parę** (`openssl genrsa` + `openssl req -x509`) i zarejestrować nową aplikację w panelu EB (panel: Edit nie zmienia certyfikatu), niż przesyłać stary. Nie wysyłaj klucza mailem ani czatem. |
+| Klucz prywatny RSA aplikacji EB | Mac właściciela: `~/.config/enablebanking/finanse.key` (PKCS#8), ID aplikacji w `~/.config/enablebanking/env` | Certyfikat publiczny jest zarejestrowany w EB. Jeśli klucz ma trafić do innej osoby, **bezpieczniej wygenerować nową parę** (`openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048` + `openssl req -new -x509`; **format musi być PKCS#8**, kod nie wczyta PKCS#1 z `openssl genrsa`) i zarejestrować nową aplikację w panelu EB na koncie właściciela (w formularzu Edit nie ma pola certyfikatu: obserwacja z 15.11.2026), niż przesyłać stary. Nowy klucz przekazuj wyłącznie przez menedżer haseł. Nie wysyłaj klucza mailem ani czatem. |
 | `service_role` Supabase | panel Supabase -> Project Settings -> API | rotacja w panelu |
 | Hasło bazy | panel Supabase -> Database -> Reset password | |
 | Token osobisty Supabase (`sbp_…`) | konto właściciela | developer tworzy własny |
@@ -54,8 +54,9 @@ Podpis zapytań do Enable Banking: JWT RS256 (`kid` = id aplikacji, `iss` = `ena
 
 ## 7. Dostępy, które właściciel musi nadać developerowi
 - GitHub: dodanie jako collaborator do tego repo.
-- Supabase: zaproszenie do organizacji (lub przeniesienie projektu `finanse` do nowej organizacji).
-- Vercel: dodanie do zespołu albo przeniesienie projektu.
+- Supabase: **uwaga, organizacja `asgyezeqgeispvmgjorj` zawiera także inny projekt właściciela z danymi klienta**. Rola w organizacji daje dostęp do wszystkich jej projektów. Bezpieczniej przenieść projekt `finanse` do osobnej organizacji (Supabase: Project Settings -> General -> Transfer project) i zaprosić developera tylko tam.
+- Vercel: **na razie niepotrzebny**. Strony prawne są statyczne i już wdrożone, deploy robi właściciel. Zespół Vercel o nazwie `karolina-bartak` zawiera też inne projekty, więc nie dodawaj tam developera. Gdy powstanie frontend: przenieś projekt `finanse` do osobnego zespołu albo załóż nowy. Jeśli podłączysz to repo do Vercela, ustaw **Root Directory = `web`** (inaczej opublikujesz cały kod i dokumenty).
+- Polityka prywatności (`web/prywatnosc.html`) mówi, że dostęp do danych ma wyłącznie właściciel. Gdy developer dostaje dostęp do bazy z danymi produkcyjnymi, **zmień ten tekst albo daj mu bazę bez danych bankowych**.
 - Enable Banking: panel nie ma wielu użytkowników. Albo developer rejestruje własną aplikację (nowy klucz, nowy `EB_APP_ID`), albo pracuje przez konto właściciela.
 
 ## 8. Pułapki i ograniczenia
@@ -73,3 +74,14 @@ Podpis zapytań do Enable Banking: JWT RS256 (`kid` = id aplikacji, `iss` = `ena
 ## 9. Źródła wiedzy
 - Dokumentacja Enable Banking: https://enablebanking.com/docs/ (Polska: `/docs/markets/pl/`).
 - Dostawca, Millennium: przekierowanie, SCA w aplikacji mobilnej, automatyczne przełączanie do aplikacji nie działa.
+
+## 10. Otwarte punkty z recenzji kodu (15.11.2026)
+- **Stałość `uid` konta między sesjami (do sprawdzenia przed pierwszym odnowieniem zgody).** Klucz transakcji to `(konto_uid, klucz)`. Jeśli Enable Banking nadaje nowej sesji nowe `uid` dla tego samego rachunku, po odnowieniu zgody pojawi się „drugie konto” i do 90 dni zdublowanych transakcji. W dokumentacji EB (AccountResource) poszukaj stałego identyfikatora rachunku (`identification_hash`?) i zmapuj nim `konta`. **[GUESS]: niezweryfikowane, brak jeszcze żadnej sesji.**
+- **Kształty odpowiedzi `/sessions`, `/accounts/{uid}/balances`, `/transactions` pochodzą z dokumentacji i nie były sprawdzone na prawdziwych danych.** Parser odrzuca niepełne wpisy po cichu. `bank-callback` rzuca błąd, gdy sesja nie ma kont, ale puste `transakcje` nie dadzą błędu: po pierwszym syncu porównaj liczbę transakcji z bankowością.
+- **Wiersze transakcji nigdy nie są usuwane.** Transakcja, którą bank zmienił (opis) albo wycofał, zostaje jako duplikat lub fantom. Rozważ reconcylację.
+- **Transakcja zaksięgowana wstecz o więcej niż 7 dni** (`NAKLADKA_DNI`) nie zostanie pobrana.
+- `bank-sync` ma limit 4 odczytów na dobę i odstęp 6 h; do limitu liczą się też próby nieudane i przerwane (wpis `start` w `bank_sync_log`). Nie ma timeoutu na `fetch` do banku.
+- Typy nie są sprawdzane automatycznie (`npm test` usuwa typy). Przed wdrożeniem uruchom `deno check supabase/functions/*/index.ts`.
+- Logi platformy Supabase mogą zawierać pełny adres `bank-callback` z `code` i `state` (kod jest jednorazowy, ryzyko niskie).
+- Migracja `20261115120000_ping.sql` jest idempotentna (`create or replace`), bo na projekcie `finanse` funkcja była wgrana wcześniej ręcznie. Jeśli używasz `supabase db push`, sprawdź `supabase_migrations.schema_migrations` i ewentualnie `supabase migration repair`.
+- Repo nie ma `deno.json` ani tsconfig.
