@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+node_modules/
+.DS_Store
+supabase/.temp/
+supabase/.branches/

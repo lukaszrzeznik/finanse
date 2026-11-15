@@ -1,0 +1,10 @@
+{
+  "name": "finanse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Osobista aplikacja finansowa: dane z banku przez Enable Banking (PSD2) do Supabase",
+  "scripts": {
+    "test": "node --test tests/*.test.ts"
+  }
+}

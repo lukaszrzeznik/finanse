@@ -1,0 +1,59 @@
+// Parsery odpowiedzi API Enable Banking: nieznany JSON -> typy. Brak wymaganego pola = null / pominięcie.
+import { jestObiekt, liczba, lista, tekst, wObiekcie } from './guardy.ts';
+import type { Konto, Saldo, Sesja, StronaTransakcji, Transakcja } from './eb-typy.ts';
+
+function parsujKonto(x: unknown): Konto | null {
+  if (typeof x === 'string') return { uid: x, ibanKoniec: null, nazwa: null, waluta: null };
+  const uid = tekst(wObiekcie(x, 'uid'));
+  if (uid === null) return null;
+  const iban = tekst(wObiekcie(wObiekcie(x, 'account_id'), 'iban'));
+  return { uid, ibanKoniec: iban === null ? null : iban.slice(-4), nazwa: tekst(wObiekcie(x, 'name')), waluta: tekst(wObiekcie(x, 'currency')) };
+}
+
+export function parsujSesje(json: unknown): Sesja | null {
+  const id = tekst(wObiekcie(json, 'session_id'));
+  const bank = tekst(wObiekcie(wObiekcie(json, 'aspsp'), 'name'));
+  const kraj = tekst(wObiekcie(wObiekcie(json, 'aspsp'), 'country'));
+  const wazneDo = tekst(wObiekcie(wObiekcie(json, 'access'), 'valid_until'));
+  if (id === null || bank === null || kraj === null || wazneDo === null) return null;
+  const konta = lista(wObiekcie(json, 'accounts')).map(parsujKonto).filter((k): k is Konto => k !== null);
+  return { id, bank, kraj, wazneDo, konta };
+}
+
+const KOLEJNOSC_SALD = ['CLBD', 'ITBD', 'XPCD', 'CLAV', 'ITAV'];
+
+export function parsujSaldo(json: unknown): Saldo | null {
+  const salda: Saldo[] = [];
+  for (const b of lista(wObiekcie(json, 'balances'))) {
+    const kwota = liczba(wObiekcie(wObiekcie(b, 'balance_amount'), 'amount'));
+    const waluta = tekst(wObiekcie(wObiekcie(b, 'balance_amount'), 'currency'));
+    const typ = tekst(wObiekcie(b, 'balance_type'));
+    if (kwota !== null && waluta !== null && typ !== null) salda.push({ kwota, waluta, typ, data: tekst(wObiekcie(b, 'reference_date')) });
+  }
+  const ranga = (s: Saldo): number => (KOLEJNOSC_SALD.includes(s.typ) ? KOLEJNOSC_SALD.indexOf(s.typ) : 99);
+  return [...salda].sort((a, b) => ranga(a) - ranga(b))[0] ?? null;
+}
+
+function parsujTransakcje(x: unknown): Transakcja | null {
+  const kwota = liczba(wObiekcie(wObiekcie(x, 'transaction_amount'), 'amount'));
+  const waluta = tekst(wObiekcie(wObiekcie(x, 'transaction_amount'), 'currency'));
+  const data = tekst(wObiekcie(x, 'booking_date')) ?? tekst(wObiekcie(x, 'value_date')) ?? tekst(wObiekcie(x, 'transaction_date'));
+  if (kwota === null || waluta === null || data === null) return null;
+  const obciazenie = tekst(wObiekcie(x, 'credit_debit_indicator')) === 'DBIT';
+  const kontrahent = tekst(wObiekcie(wObiekcie(x, obciazenie ? 'creditor' : 'debtor'), 'name'));
+  const opis = lista(wObiekcie(x, 'remittance_information')).map(tekst).filter((t): t is string => t !== null).join(' ') || tekst(wObiekcie(x, 'note'));
+  return {
+    klucz: tekst(wObiekcie(x, 'entry_reference')) ?? tekst(wObiekcie(x, 'transaction_id')),
+    data: data.slice(0, 10),
+    kwota: obciazenie ? -Math.abs(kwota) : Math.abs(kwota),
+    waluta,
+    kontrahent,
+    opis,
+    status: tekst(wObiekcie(x, 'status')) ?? 'BOOK',
+  };
+}
+
+export function parsujStroneTransakcji(json: unknown): StronaTransakcji {
+  const transakcje = lista(wObiekcie(json, 'transactions')).map(parsujTransakcje).filter((t): t is Transakcja => t !== null);
+  return { transakcje, dalej: jestObiekt(json) ? tekst(json['continuation_key']) : null };
+}
