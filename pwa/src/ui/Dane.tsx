@@ -27,13 +27,14 @@ import { Konta } from './Konta.tsx';
 import { Lista } from './Lista.tsx';
 import { Miesiac } from './Miesiac.tsx';
 import { Nadchodzace } from './Nadchodzace.tsx';
+import { PrzyciskIkony } from './PrzyciskIkony.tsx';
 import { StanBledu } from './StanBledu.tsx';
 import { Szczegoly } from './Szczegoly.tsx';
 import { Szkielet } from './Szkielet.tsx';
 import { Szuflada } from './Szuflada.tsx';
 import { Ustawienia } from './Ustawienia.tsx';
 
-type Props = { zrodlo: Zrodlo; wyloguj: () => void; demo: boolean };
+type Props = { zrodlo: Zrodlo; wyloguj?: () => void; demo: boolean };
 
 export function Dane({ zrodlo, wyloguj, demo }: Props) {
   const { stan, konta, blad, ponow, dodaj, usun, ustawBudzet } = useDane(zrodlo);
@@ -60,7 +61,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
 
   return (
     <>
-      <header className="pasek" inert={blokada}><span>finanse{demo ? ' · demo' : ''}</span><span className="akcje-paska"><button type="button" className="link" onClick={() => setUstawieniaOtwarte(true)}>Ustawienia</button><button type="button" className="link" onClick={wyloguj}>Wyloguj</button></span></header>
+      <header className="pasek" inert={blokada}><span>finanse{demo ? ' · demo' : ''}</span><span className="akcje-paska"><PrzyciskIkony ikona="ustawienia" etykieta="Ustawienia" kliknij={() => setUstawieniaOtwarte(true)} />{wyloguj && <PrzyciskIkony ikona="wyloguj" etykieta="Wyloguj" kliknij={wyloguj} />}</span></header>
       <main className="ekran" inert={blokada}>
         {blad && <StanBledu ponow={ponow} />}
         {!stan && !blad && <Szkielet />}

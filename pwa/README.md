@@ -12,3 +12,11 @@ Klucz publiczny Supabase: `.env.local` (wzór: `.env.example`). Tryb demo dział
 ## Układ
 `lib/<temat>/<funkcja>.ts` (format, dane, analiza, kategorie, demo, klient, miesiac, ruch), `hooks/`, `ui/` (jeden komponent na plik), `styles/`.
 Testy logiki: `node --test tests/analiza.test.ts` w katalogu głównym repo.
+
+## Wdrożenie pod `/lukasz` (Vercel, bez logowania)
+Konfiguracja: `../deploy/vercel-lukasz.json` (build do `dist/lukasz`, przekierowanie `/` na `/lukasz/`). Wdrażaj z katalogu głównego repo, ale z kopii **bez `.git`** (Vercel blokuje wdrożenia, gdy autor commitu nie należy do zespołu):
+
+`VITE_BASE=/lukasz/` ustawia ścieżkę, `VITE_BEZ_LOGOWANIA=1` startuje od razu w trybie demo na danych testowych, bez kontaktu z bazą (bez kluczy Supabase w buildzie).
+Wersja z logowaniem: pomiń `VITE_BEZ_LOGOWANIA` i podaj `VITE_SUPABASE_URL` oraz `VITE_SUPABASE_ANON_KEY` (publiczne).
+Po aktualizacji service worker podmienia wersję przy drugim wejściu na stronę.
+Dane testowe w bazie: `../supabase/seed/dane-testowe.sql`, usuwanie: `../supabase/seed/usun-dane-testowe.sql`.

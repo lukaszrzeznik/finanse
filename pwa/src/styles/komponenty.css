@@ -148,7 +148,7 @@ select { padding:14px; border-radius:var(--r-pole); border:1px solid var(--linia
 .opis small.wielolinijkowy { white-space:normal; overflow:visible; } .opis small.minus { color:var(--minus); }
 
 /* ustawienia */
-.akcje-paska { display:flex; gap:var(--s4); align-items:center; }
+.akcje-paska { display:flex; gap:var(--s1); align-items:center; margin-right:calc(var(--s2) * -1); }
 .podtytul { margin:var(--s3) 0 0; font-size:var(--f-drobna); font-weight:600; color:var(--cichy); text-transform:uppercase; letter-spacing:.06em; }
 .ustawienia { max-height:70dvh; overflow-y:auto; overscroll-behavior:contain; }
 .akcenty { display:flex; gap:var(--s2); align-items:center; flex-wrap:wrap; }
@@ -169,3 +169,9 @@ textarea { padding:14px; border-radius:var(--r-pole); border:1px solid var(--lin
 .kategoria-edycja { padding-block:0; }
 .opis-przycisk { flex:1; min-width:0; min-height:var(--dotyk); display:flex; align-items:center; }
 .strzalki { display:flex; } .strzalki button { width:var(--dotyk); height:var(--dotyk); text-align:center; color:var(--akcent); font-size:var(--f-duza); } .strzalki button:disabled { color:var(--cichy); opacity:.35; }
+
+/* przyciski-ikony w nagłówku */
+.ikona-przycisk { width:var(--dotyk); height:var(--dotyk); border-radius:var(--r-kolo); display:grid; place-items:center; color:var(--akcent); transition:background var(--t-press); }
+.ikona-przycisk:active { background:rgba(var(--swiatlo),.14); }
+@media (hover:hover) and (pointer:fine) { .ikona-przycisk:hover { background:rgba(var(--swiatlo),.10); } }
+.ikona { width:22px; height:22px; }
