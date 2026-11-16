@@ -1,0 +1,54 @@
+import { useEffect, useMemo, useState } from 'react';
+import type { Budzet } from '../lib/budzety/typy.ts';
+import type { Konto, Transakcja, Zrodlo } from '../lib/dane/typy.ts';
+import { czyReczna } from '../lib/gotowka/czyReczna.ts';
+import { kontoGotowki } from '../lib/gotowka/kontoGotowki.ts';
+import type { NowaPozycja } from '../lib/gotowka/typy.ts';
+import type { IdKategorii } from '../lib/kategorie/typy.ts';
+
+type Stan = { konta: Konto[]; transakcje: Transakcja[]; budzety: Budzet[] };
+
+/** Ładuje dane, dokłada wirtualne konto Gotówka i udostępnia zapis pozycji ręcznych oraz budżetów. */
+export function useDane(zrodlo: Zrodlo) {
+  const [stan, setStan] = useState<Stan | null>(null);
+  const [blad, setBlad] = useState(false);
+  const [proba, setProba] = useState(0);
+
+  useEffect(() => {
+    let zywy = true;
+    setBlad(false);
+    Promise.all([zrodlo.konta(), zrodlo.transakcje(), zrodlo.budzety()]).then(
+      ([konta, transakcje, budzety]) => { if (zywy) setStan({ konta, transakcje, budzety }); },
+      () => { if (zywy) setBlad(true); },
+    );
+    return () => { zywy = false; };
+  }, [zrodlo, proba]);
+
+  const konta = useMemo(() => (stan ? [...stan.konta, kontoGotowki(stan.transakcje.filter(czyReczna))] : []), [stan]);
+
+  async function dodaj(p: NowaPozycja): Promise<boolean> {
+    try {
+      const t = await zrodlo.dodaj(p);
+      setStan((s) => (s ? { ...s, transakcje: [t, ...s.transakcje] } : s));
+      return true;
+    } catch { return false; }
+  }
+
+  async function usun(id: string): Promise<boolean> {
+    try {
+      await zrodlo.usun(id);
+      setStan((s) => (s ? { ...s, transakcje: s.transakcje.filter((t) => t.id !== id) } : s));
+      return true;
+    } catch { return false; }
+  }
+
+  async function ustawBudzet(kategoria: IdKategorii, limit: number | null): Promise<boolean> {
+    try {
+      await zrodlo.ustawBudzet(kategoria, limit);
+      setStan((s) => (s ? { ...s, budzety: [...s.budzety.filter((b) => b.kategoria !== kategoria), ...(limit === null ? [] : [{ kategoria, limit }])] } : s));
+      return true;
+    } catch { return false; }
+  }
+
+  return { stan, konta, blad, ponow: () => setProba((n) => n + 1), dodaj, usun, ustawBudzet };
+}

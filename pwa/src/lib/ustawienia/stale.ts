@@ -1,0 +1,23 @@
+import { KATEGORIE_DOMYSLNE } from '../kategorie/domyslne.ts';
+import type { IdSekcji, Gestosc, Ustawienia } from './typy.ts';
+
+export const KLUCZ_USTAWIEN = 'finanse.ustawienia';
+export const SEKCJE: [IdSekcji, string][] = [['nadchodzace', 'Nadchodzące płatności'], ['podsumowanie', 'Podsumowanie miesiąca'], ['kategorie', 'Kategorie i budżety'], ['lista', 'Lista transakcji']];
+export const GESTOSCI: [Gestosc, string][] = [['zwarta', 'Zwarta'], ['standard', 'Standard'], ['luzna', 'Luźna']];
+export const MNOZNIK_GESTOSCI: Record<Gestosc, number> = { zwarta: 0.85, standard: 1, luzna: 1.15 };
+export const HORYZONTY = [7, 14, 30, 60];
+export const DOMYSLNY_AKCENT = '#B6F36A';
+export const AKCENTY = ['#B6F36A', '#5EEAD4', '#7DD3FC', '#FBBF24', '#FB7185', '#C4B5FD'];
+export const MAX_MNOZNIK = 1.5;
+
+export const DOMYSLNE: Ustawienia = {
+  wersja: 1,
+  akcent: null,
+  aura: 1,
+  szklo: 1,
+  gestosc: 'standard',
+  sekcje: { nadchodzace: true, podsumowanie: true, kategorie: true, lista: true },
+  horyzontNadchodzacych: 14,
+  kategorie: KATEGORIE_DOMYSLNE,
+  reguly: [],
+};

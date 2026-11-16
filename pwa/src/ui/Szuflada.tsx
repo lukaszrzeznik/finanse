@@ -1,0 +1,52 @@
+// Dolna szuflada (materiał szklany). Przeciąganie tylko za uchwyt (formularze w środku działają normalnie).
+// Pęd: pozycja docelowa liczona z prędkości puszczenia, tło ściemnia się z przeciągnięciem, focus wraca do wywołującego.
+import { AnimatePresence, motion, useDragControls, useMotionValue, useTransform, type PanInfo } from 'motion/react';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { rzut } from '../lib/ruch/rzut.ts';
+import { DROGA_TLA_PX, PROG_ZAMKNIECIA_PX, SPREZYNA_SZUFLADY, TLO_SZUFLADY, WYJSCIE_SZUFLADY } from '../lib/ruch/ustawienia.ts';
+
+type Props = { otwarta: boolean; zamknij: () => void; tytul: string; children: ReactNode };
+
+export function Szuflada({ otwarta, zamknij, tytul, children }: Props) {
+  const przeciagniecie = useMotionValue(0);
+  const tlo = useTransform(przeciagniecie, [0, DROGA_TLA_PX], [1, 0]);
+  const kontrola = useDragControls();
+  const ref = useRef<HTMLDivElement>(null);
+  const poprzedni = useRef<Element | null>(null);
+
+  useEffect(() => {
+    if (!otwarta) return;
+    poprzedni.current = document.activeElement;
+    const klawisz = (e: KeyboardEvent) => { if (e.key === 'Escape') zamknij(); };
+    przeciagniecie.set(0);
+    document.documentElement.classList.add('blokada');
+    window.addEventListener('keydown', klawisz);
+    ref.current?.focus({ preventScroll: true });
+    return () => {
+      document.documentElement.classList.remove('blokada');
+      window.removeEventListener('keydown', klawisz);
+      if (poprzedni.current instanceof HTMLElement) poprzedni.current.focus({ preventScroll: true });
+    };
+  }, [otwarta, zamknij, przeciagniecie]);
+
+  const koniec = (_: PointerEvent, info: PanInfo) => {
+    if (info.offset.y + rzut(info.velocity.y) > PROG_ZAMKNIECIA_PX) zamknij(); else przeciagniecie.set(0);
+  };
+
+  return (
+    <AnimatePresence>
+      {otwarta && (
+        <>
+          <motion.div key="tlo" className="tlo" style={{ opacity: tlo }} exit={{ opacity: 0 }} transition={TLO_SZUFLADY} onClick={zamknij} />
+          <motion.div key="szuflada" ref={ref} tabIndex={-1} className="szuflada szklo" role="dialog" aria-modal="true" aria-label={tytul}
+            initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%', transition: WYJSCIE_SZUFLADY }} transition={SPREZYNA_SZUFLADY}
+            drag="y" dragListener={false} dragControls={kontrola} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0.04, bottom: 0.7 }} dragMomentum={false}
+            onDrag={(_, i) => przeciagniecie.set(Math.max(0, i.offset.y))} onDragEnd={koniec}>
+            <div className="uchwyt-strefa" onPointerDown={(e) => kontrola.start(e)}><div className="uchwyt" aria-hidden="true" /></div>
+            {children}
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}

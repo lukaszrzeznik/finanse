@@ -3,8 +3,9 @@ select 'tabela lub widok dostępny dla anon/authenticated' as problem, c.oid::re
 from pg_class c join pg_namespace n on n.oid = c.relnamespace
 where n.nspname = 'public' and c.relkind in ('r', 'v', 'm', 'p')
   and (has_table_privilege('anon', c.oid, 'select') or has_table_privilege('anon', c.oid, 'insert') or has_table_privilege('anon', c.oid, 'update') or has_table_privilege('anon', c.oid, 'delete')
-    or has_table_privilege('authenticated', c.oid, 'select') or has_table_privilege('authenticated', c.oid, 'insert')
-    or has_table_privilege('authenticated', c.oid, 'update') or has_table_privilege('authenticated', c.oid, 'delete'))
+    or (has_table_privilege('authenticated', c.oid, 'update') and c.relname <> 'budzety_kategorii')
+    or ((has_table_privilege('authenticated', c.oid, 'insert') or has_table_privilege('authenticated', c.oid, 'delete')) and c.relname not in ('pozycje_reczne', 'budzety_kategorii'))
+    or (has_table_privilege('authenticated', c.oid, 'select') and c.relname not in ('dostep', 'konta', 'transakcje', 'pozycje_reczne', 'budzety_kategorii')))
 union all
 select 'tabela bez RLS', c.oid::regclass::text
 from pg_class c join pg_namespace n on n.oid = c.relnamespace

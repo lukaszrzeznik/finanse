@@ -1,0 +1,24 @@
+import { jestObiekt } from '../../../../supabase/functions/_shared/guardy.ts';
+import { parsujKategorie } from '../kategorie/parsujKategorie.ts';
+import { parsujReguly } from '../kategorie/parsujReguly.ts';
+import { czyHex } from './czyHex.ts';
+import { ogranicz } from './ogranicz.ts';
+import { DOMYSLNE, GESTOSCI, HORYZONTY, MAX_MNOZNIK, SEKCJE } from './stale.ts';
+import type { Ustawienia } from './typy.ts';
+
+/** Czyta nieznany JSON: każde pole jest sprawdzane i w razie błędu wraca do domyślnego (stare/uszkodzone dane nie psują aplikacji). */
+export function parsujUstawienia(surowe: unknown): Ustawienia {
+  if (!jestObiekt(surowe)) return DOMYSLNE;
+  const sekcje = jestObiekt(surowe.sekcje) ? surowe.sekcje : {};
+  return {
+    wersja: 1,
+    akcent: czyHex(surowe.akcent) ? surowe.akcent : null,
+    aura: ogranicz(surowe.aura, MAX_MNOZNIK, DOMYSLNE.aura),
+    szklo: ogranicz(surowe.szklo, MAX_MNOZNIK, DOMYSLNE.szklo),
+    gestosc: GESTOSCI.find(([g]) => g === surowe.gestosc)?.[0] ?? DOMYSLNE.gestosc,
+    sekcje: Object.fromEntries(SEKCJE.map(([id]) => [id, typeof sekcje[id] === 'boolean' ? sekcje[id] : true])) as Ustawienia['sekcje'],
+    horyzontNadchodzacych: HORYZONTY.find((h) => h === surowe.horyzontNadchodzacych) ?? DOMYSLNE.horyzontNadchodzacych,
+    kategorie: parsujKategorie(surowe.kategorie),
+    reguly: parsujReguly(surowe.reguly),
+  };
+}

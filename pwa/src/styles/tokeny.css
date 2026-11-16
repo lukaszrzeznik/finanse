@@ -1,0 +1,40 @@
+/* WYGLĄD, MIEJSCE 1 z 2: tokeny (kolory, promienie, odstępy, typografia, szkło, czasy, układ).
+   Zmiana wyglądu aplikacji = zmiana wartości tutaj. Parametry ruchu w JS: lib/ruch/ustawienia.ts. */
+:root {
+  /* kolory (ciemny) */
+  --tlo:#0A0C10; --karta:#14171D; --karta2:#1B1F27; --linia:#232834; --tekst:#F3F5F8; --cichy:#B9C0CC;
+  --akcent:#B6F36A; --na-akcencie:#0A0C10; --plus:#6EE7A8; --minus:#FF8A7A; --zaslona:rgba(0,0,0,.5);
+  --swiatlo:255,255,255; --cien:0,0,0;
+  /* promienie: karty 20, pola 12, pigułki pełne, szuflada 28, kreska 5 */
+  --r-karta:20px; --r-pole:12px; --r-pigulka:999px; --r-szuflada:28px; --r-kreska:5px; --r-kolo:50%;
+  /* odstępy (skala 4) */
+  --gestosc:1; --aura-mnoznik:1; --szklo-mnoznik:1; /* nadpisywane z ustawień (lib/ustawienia/zastosujMotyw.ts) */
+  --s1:calc(4px * var(--gestosc)); --s2:calc(8px * var(--gestosc)); --s3:calc(12px * var(--gestosc)); --s4:calc(16px * var(--gestosc)); --s5:calc(20px * var(--gestosc)); --s6:calc(24px * var(--gestosc)); --s7:calc(28px * var(--gestosc)); --s8:calc(32px * var(--gestosc)); --s9:calc(40px * var(--gestosc));
+  /* typografia */
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+  --f-mala:12px; --f-drobna:13px; --f-tekst:15px; --f-baza:16px; --f-duza:20px; --f-tytul:34px; --f-szczegol:36px; --f-saldo:clamp(36px,12vw,52px);
+  /* układ */
+  --szer-ekranu:520px; --szer-konta:184px; --dotyk:44px; --awatar:40px; --kropka:12px; --kreska-wys:10px; --dolny-zapas:96px; --fab:52px;
+  /* ruch w CSS */
+  --ease:cubic-bezier(.23,1,.32,1); --t-press:.12s; --t-zmiana:.2s;
+  /* szkło */
+  --szklo-blur:28px; --szklo-nasycenie:180%; --szklo-jasnosc:1.06; --szklo-blur-szuflada:40px; --szklo-blur-pasek:20px;
+  --szklo-gora:.16; --szklo-dol:.05; --szklo-krawedz:.30; --szklo-obrys:.10; --szklo-blask:.26; --szklo-karta:38%; --szklo-karta-szuflada:55%;
+  --szklo-cien:0 10px 40px rgba(var(--cien),.32);
+  /* odcienie jednego akcentu (kreska i kropki kategorii) */
+  --krycie-1:1; --krycie-2:.72; --krycie-3:.52; --krycie-4:.38; --krycie-5:.28; --krycie-6:.2; --krycie-7:.14;
+  /* tło otoczenia: poświaty (rgb) i ich moc, linie, ziarno, winieta */
+  --aura-1:182,243,106; --aura-2:96,140,190; --aura-3:40,170,130; --aura-moc-1:.30; --aura-moc-2:.20; --aura-moc-3:.22; --aura-rozmiar:95vmax;
+  --dryf-a:52s; --dryf-b:64s; --dryf-c:78s; --linie-moc:.07; --ziarno:.07; --winieta:.55;
+  color-scheme: dark light;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --tlo:#F4F6F9; --karta:#FFFFFF; --karta2:#EEF1F5; --linia:#E2E6EC; --tekst:#0E1116; --cichy:#4E5768;
+    --akcent:#2E7D14; --na-akcencie:#FFFFFF; --plus:#0F8A55; --minus:#C2412F;
+    --cien:20,30,50; --szklo-gora:.72; --szklo-dol:.38; --szklo-krawedz:.9; --szklo-obrys:.55; --szklo-blask:0;
+    --szklo-cien:0 10px 40px rgba(var(--cien),.16);
+    --aura-1:150,220,90; --aura-2:120,170,230; --aura-3:90,200,170; --aura-moc-1:.42; --aura-moc-2:.30; --aura-moc-3:.30;
+    --linie-moc:.10; --ziarno:.05; --winieta:.10;
+  }
+}
