@@ -1,8 +1,10 @@
+import { parsujUklad } from './uklad.ts';
+import { parsujPreferencjeAI } from '../inteligencja/parsujPreferencjeAI.ts';
 import { KATEGORIE_DOMYSLNE } from '../kategorie/domyslne.ts';
 import type { IdSekcji, Gestosc, Ustawienia } from './typy.ts';
 
 export const KLUCZ_USTAWIEN = 'finanse.ustawienia';
-export const SEKCJE: [IdSekcji, string][] = [['nadchodzace', 'Nadchodzące płatności'], ['podsumowanie', 'Podsumowanie miesiąca'], ['kategorie', 'Kategorie i budżety'], ['lista', 'Lista transakcji']];
+export const SEKCJE: [IdSekcji, string][] = [['nadchodzace', 'Nadchodzące płatności'], ['podsumowanie', 'Podsumowanie miesiąca'], ['kategorie', 'Rezerwa i płynność'], ['lista', 'Lista transakcji']];
 export const GESTOSCI: [Gestosc, string][] = [['zwarta', 'Zwarta'], ['standard', 'Standard'], ['luzna', 'Luźna']];
 export const MNOZNIK_GESTOSCI: Record<Gestosc, number> = { zwarta: 0.85, standard: 1, luzna: 1.15 };
 export const HORYZONTY = [7, 14, 30, 60];
@@ -12,6 +14,9 @@ export const MAX_MNOZNIK = 1.5;
 
 export const DOMYSLNE: Ustawienia = {
   wersja: 1,
+  ukladStart: parsujUklad(null),
+  ukryteBloki: [],
+  inteligencja: parsujPreferencjeAI(null),
   kapital: {celDochodu:50000,rezerwa:0,inwestycjeProcent:0,celeProcent:0,pozycje:[]},
   motyw: 'systemowy',
   kategoriePozycji: {},

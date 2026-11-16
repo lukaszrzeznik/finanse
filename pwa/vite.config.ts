@@ -1,3 +1,4 @@
+import { aiPlugin } from './server/aiPlugin.ts';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -7,6 +8,7 @@ export default defineConfig({
   server: { host: '127.0.0.1', port: 5174, fs: { allow: ['..'] } },
   plugins: [
     react(),
+    aiPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],

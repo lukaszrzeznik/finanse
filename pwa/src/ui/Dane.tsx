@@ -25,11 +25,25 @@ import { DolnyPasek } from './DolnyPasek.tsx';
 import { EdytorKategorii } from './EdytorKategorii.tsx';
 import { FormularzBudzetu } from './FormularzBudzetu.tsx';
 import { FormularzPozycji } from './FormularzPozycji.tsx';
+import { UkladStart } from './UkladStart.tsx';
+import { PanelInteligencji } from './PanelInteligencji.tsx';
 import { PanelKapitalu } from './PanelKapitalu.tsx';
 import { PlanKapitalu } from './PlanKapitalu.tsx';
 import { PortfelMajatku } from './PortfelMajatku.tsx';
 import { ScenariuszKapitalu } from './ScenariuszKapitalu.tsx';
 import { PrzeplywyKapitalu } from './PrzeplywyKapitalu.tsx';
+import { KredytWidok } from './KredytWidok.tsx';
+import { FormularzKredytu } from './FormularzKredytu.tsx';
+import { AlokacjaWidok } from './AlokacjaWidok.tsx';
+import { KokpitModulowy } from './KokpitModulowy.tsx';
+import { DostosujKokpit } from './DostosujKokpit.tsx';
+import { wczytajKredyt } from '../lib/kredyt/wczytajKredyt.ts';
+import { zapiszKredyt } from '../lib/kredyt/zapiszKredyt.ts';
+import type { ParametryKredytu } from '../lib/kredyt/typy.ts';
+import { wczytajKokpit, zapiszKokpit } from '../lib/kafelki/zarzadzajKokpitem.ts';
+import type { KonfiguracjaKokpitu } from '../lib/kafelki/typy.ts';
+import { obliczNetWorth } from '../lib/majatek/obliczNetWorth.ts';
+import { obliczAlokacje } from '../lib/alokacja/obliczAlokacje.ts';
 import { liczKapital } from '../lib/kapital/liczKapital.ts';
 import { kwota } from '../lib/format/kwota.ts';
 import { Hero } from './Hero.tsx';
@@ -68,6 +82,10 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
   const { ustawienia, zmien } = useUstawienia();
   const [budzetKategorii, setBudzetKategorii] = useState<{ kategoria: IdKategorii | null } | null>(null);
   const [edytorKategorii, setEdytorKategorii] = useState(false);
+  const [kredyt, setKredyt] = useState<ParametryKredytu>(() => wczytajKredyt());
+  const [edycjaKredytu, setEdycjaKredytu] = useState(false);
+  const [kokpit, setKokpit] = useState<KonfiguracjaKokpitu>(() => wczytajKokpit());
+  const [dostosujOtwarte, setDostosujOtwarte] = useState(false);
 
   const saldo = useMemo(() => konta.filter((k) => !wybrane || k.uid === wybrane).reduce((s, k) => s + k.saldo, 0), [konta, wybrane]);
   const widoczne = useMemo(() => (stan?.transakcje ?? []).filter((t) => !wybrane || t.kontoUid === wybrane), [stan, wybrane]);
@@ -80,33 +98,64 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
   const wszystkieBudzety = useMemo(() => polaczZBudzetami(wszystkieKategorie, stan?.budzety ?? [], tempo, ustawienia.kategorie), [wszystkieKategorie, stan, tempo, ustawienia.kategorie]);
   const wszystkieCykliczne = useMemo(() => nadchodzace(wykryjCykliczne(transakcjePLN, konta, new Date()), new Date(), ustawienia.horyzontNadchodzacych), [stan, konta, ustawienia.horyzontNadchodzacych]);
   const kapital = useMemo(()=>liczKapital(stan?.transakcje ?? [],konta,miesiac,ustawienia.kapital),[stan,konta,miesiac,ustawienia.kapital]);
+  const netWorth = useMemo(() => obliczNetWorth(konta, kredyt), [konta, kredyt]);
+  const alokacja = useMemo(() => {
+    const r = (kredyt.oprocentowanieRoczne / 100) / 12;
+    const odsetki = kredyt.pozostalyKapital * r;
+    const rataKapitalowa = Math.max(0, kredyt.rataMiesieczna - odsetki);
+    return obliczAlokacje(transakcjePLN, konta, miesiac, rataKapitalowa);
+  }, [transakcjePLN, konta, miesiac, kredyt]);
+
   const poprzedniPelny = analiza.miesiace[4];
   const poWkrotce = wkrotce.length > 0 ? saldo + wkrotce.reduce((s, c) => s + c.kwota, 0) : null;
-  const blokada = otwarta !== null || dodawanie || budzetKategorii !== null || ustawieniaOtwarte || edytorKategorii;
+  const blokada = otwarta !== null || dodawanie || budzetKategorii !== null || ustawieniaOtwarte || edytorKategorii || edycjaKredytu || dostosujOtwarte;
   const { sekcje } = ustawienia;
 
   return (
     <>
-      <header className="pasek" inert={blokada}><span>finanse{demo ? ' · demo' : ''}</span><span className="akcje-paska"><button type="button" className="link" onClick={() => setUstawieniaOtwarte(true)}>Ustawienia</button><button type="button" className="link" onClick={wyloguj}>Wyloguj</button></span></header>
+      <header className="pasek" inert={blokada}><span>finanse</span><span className="akcje-paska"><button type="button" className="przycisk-ikona" aria-label="Ustawienia" title="Ustawienia" onClick={() => setUstawieniaOtwarte(true)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16"/><path d="M2 9h6m1 7h6m1-9h6"/></svg></button><button type="button" className="przycisk-ikona" aria-label="Wyloguj" title="Wyloguj" onClick={wyloguj}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 4H5v16h5m4-12 4 4-4 4M9 12h11"/></svg></button></span></header>
       <main className="ekran" inert={blokada}>
         {blad && <StanBledu ponow={ponow} />}
         {!stan && !blad && <Szkielet />}
         {stan && (
           <>
-            <NaglowekEkranu ekran={ekran} miesiac={miesiac} poprzedni={poprzedni} nastepny={nastepny}/>
+            <NaglowekEkranu ekran={ekran} miesiac={miesiac} poprzedni={poprzedni} nastepny={nastepny}/>{demo&&<p className="uwaga-danych">Dane demonstracyjne · bez połączenia z bankiem</p>}
             <div hidden={ekran !== 'start'}>
-              <PanelKapitalu pokazPrzeplywy={sekcje.podsumowanie} kapital={kapital} profil={ustawienia.kapital} niepelny={analiza.niepelny} plan={()=>zmienEkran('plan')}/>
-              <div className="tytul-sekcji"><h2>Twoje rachunki</h2><p className="cichy">Wybór konta filtruje ostatnie transakcje poniżej.</p></div>
-              {wybrane && <Hero saldo={saldo} poWkrotce={konta.find(k=>k.uid===wybrane)?.waluta === 'PLN' ? poWkrotce : null} konto waluta={konta.find(k=>k.uid===wybrane)?.waluta}/>}
-              <Konta konta={konta} wybrane={wybrane} wybierz={setWybrane}/>
-
-              {sekcje.nadchodzace && <Nadchodzace lista={wkrotce}/>}
-              {sekcje.kategorie && <section className="panel"><h2>Rezerwa i płynność</h2><div className="kapital-podzial"><div><span>Twoja rezerwa</span><b className="liczby">{kwota(ustawienia.kapital.rezerwa)}</b></div><div><span>Salda PLN po odjęciu rezerwy</span><b className="liczby">{kwota(kapital.plynne-ustawienia.kapital.rezerwa)}</b></div></div><p className="cichy">Nie odjęto przyszłych zobowiązań ani planowanych inwestycji.</p><button className="link" onClick={()=>zmienEkran('plan')}>Zmień rezerwę ↗</button></section>}
-              {sekcje.lista && <><div className="tytul-sekcji wiersz-tytulu"><h2>Ostatnie transakcje</h2><button className="link" onClick={()=>{ ustawFiltrKategorii(''); ustawWejscieHistorii(n=>n+1); zmienEkran('transakcje'); }}>Wszystkie ›</button></div><Lista lista={lista.slice(0,5)} konta={konta} otworz={setOtwarta}/></>}
+              <KokpitModulowy
+                konfiguracja={kokpit}
+                otworzDostosuj={() => setDostosujOtwarte(true)}
+                usunWlasny={(id) => {
+                  const noweWlasne = kokpit.wlasne.filter((k) => k.id !== id);
+                  const nowaKolejnosc = kokpit.kolejnosc.filter((kId) => kId !== id);
+                  const nowa = { ...kokpit, wlasne: noweWlasne, kolejnosc: nowaKolejnosc };
+                  setKokpit(nowa);
+                  zapiszKokpit(nowa);
+                }}
+                netWorth={netWorth}
+                kredyt={kredyt}
+                alokacja={alokacja}
+                konta={konta}
+                wybraneKonto={wybrane}
+                wybierzKonto={setWybrane}
+                wkrotce={wkrotce}
+                ostatnie={stan?.transakcje ?? []}
+                otworzTransakcje={setOtwarta}
+                przejdzDoTransakcji={() => zmienEkran('transakcje')}
+                przejdzDoPlanu={() => zmienEkran('plan')}
+              />
             </div>
             <div hidden={ekran !== 'transakcje'}><EkranTransakcji key={wejscieHistorii} lista={(stan?.transakcje ?? []).filter(t=>t.data.startsWith(miesiac) && (!filtrKategorii || konta.some(k=>k.uid===t.kontoUid && k.waluta==='PLN')))} konta={konta} kategorie={ustawienia.kategorie} reguly={ustawienia.reguly} otworz={setOtwarta} kategoria={filtrKategorii} zmienKategorie={ustawFiltrKategorii}/></div>
             <div hidden={ekran !== 'analiza'}><PrzeplywyKapitalu kapital={kapital} analiza={analiza}/><EkranAnalizy analiza={analiza} kategorie={wszystkieKategorie} otworzKategorie={id=>{ ustawFiltrKategorii(id); ustawWejscieHistorii(n=>n+1); zmienEkran('transakcje'); }}/></div>
-            <div hidden={ekran !== 'plan'}><PlanKapitalu/><PortfelMajatku/><ScenariuszKapitalu key={miesiac} kapital={kapital.netto} wplywy={poprzedniPelny.wplywy} koszty={Math.abs(poprzedniPelny.wydatki)}/><details className="budzety-szczegoly"><summary>Budżety kategorii i przewidywane opłaty</summary><EkranPlanu budzety={wszystkieBudzety} tempo={tempo.udzial} cykliczne={wszystkieCykliczne} edytuj={kategoria=>setBudzetKategorii({kategoria})}/></details></div>
+            <div hidden={ekran !== 'plan'}>
+              <KredytWidok kredyt={kredyt} otworzEdycje={() => setEdycjaKredytu(true)} />
+              <AlokacjaWidok transakcje={transakcjePLN} konta={konta} miesiac={miesiac} kredyt={kredyt} />
+              <PortfelMajatku />
+              <ScenariuszKapitalu key={miesiac} kapital={kapital.netto} wplywy={poprzedniPelny?.wplywy ?? 0} koszty={Math.abs(poprzedniPelny?.wydatki ?? 0)} />
+              <details className="budzety-szczegoly">
+                <summary>Szczegółowe budżety kategorii (opcjonalnie)</summary>
+                <EkranPlanu budzety={wszystkieBudzety} tempo={tempo.udzial} cykliczne={wszystkieCykliczne} edytuj={kategoria=>setBudzetKategorii({kategoria})} />
+              </details>
+            </div>
           </>
         )}
       </main>
@@ -114,7 +163,17 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
       <Szuflada otwarta={otwarta !== null} zamknij={() => setOtwarta(null)} tytul="Szczegóły transakcji">
         {otwarta && <Szczegoly t={otwarta} waluta={konta.find(k=>k.uid===otwarta.kontoUid)?.waluta}
           usun={czyReczna(otwarta) ? async () => { const ok = await usun(otwarta.id); if (ok) setOtwarta(null); return ok; } : undefined}
-          kategoria={otwarta.kwota < 0 && !czyWlasny(otwarta, konta) ? { lista: ustawienia.kategorie, aktualna: kategoria(otwarta, ustawienia.kategorie, ustawienia.reguly), zmien: (id) => { if (czyReczna(otwarta)) { zmien({ kategoriePozycji: {...ustawienia.kategoriePozycji, [otwarta.id]: id} }); setOtwarta({...otwarta,kategoriaId:id}); } else zmien({ reguly: dodajRegule(ustawienia.reguly, otwarta.kontrahent, id) }); } } : undefined} />}
+          kategoria={otwarta.kwota < 0 && !czyWlasny(otwarta, konta) ? { lista: ustawienia.kategorie, aktualna: kategoria(otwarta, ustawienia.kategorie, ustawienia.reguly), zmien: (id) => { zmien({kategoriePozycji:{...ustawienia.kategoriePozycji,[otwarta.id]:id},reguly:czyReczna(otwarta)?ustawienia.reguly:dodajRegule(ustawienia.reguly,otwarta.kontrahent,id)});setOtwarta({...otwarta,kategoriaId:id}); } } : undefined} />}
+      </Szuflada>
+      <Szuflada otwarta={dostosujOtwarte} zamknij={() => setDostosujOtwarte(false)} tytul="Dostosuj Kokpit">
+        <DostosujKokpit
+          konfiguracja={kokpit}
+          zapisz={(nowa) => { setKokpit(nowa); zapiszKokpit(nowa); }}
+          zamknij={() => setDostosujOtwarte(false)}
+        />
+      </Szuflada>
+      <Szuflada otwarta={edycjaKredytu} zamknij={() => setEdycjaKredytu(false)} tytul="Kredyt i Nieruchomość">
+        <FormularzKredytu kredyt={kredyt} zapisz={(k) => { setKredyt(k); zapiszKredyt(k); }} zamknij={() => setEdycjaKredytu(false)} />
       </Szuflada>
       <Szuflada otwarta={ustawieniaOtwarte} zamknij={() => setUstawieniaOtwarte(false)} tytul="Ustawienia"><Ustawienia edytujKategorie={() => { setUstawieniaOtwarte(false); setEdytorKategorii(true); }} /></Szuflada>
       <Szuflada otwarta={edytorKategorii} zamknij={() => setEdytorKategorii(false)} tytul="Kategorie"><EdytorKategorii kategorie={ustawienia.kategorie} zapisz={(kategorie) => zmien({ kategorie })} /></Szuflada>

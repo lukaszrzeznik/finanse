@@ -1,0 +1,2 @@
+import type { RegulaAutomatyzacji } from '../../../../shared/inteligencja/typy.ts';
+export type PreferencjeAI = { wlaczona:boolean; automatycznyBrief:boolean; nazwyKontrahentow:boolean; limitDzienny:number; duplikaty:boolean; podwyzki:boolean; nietypowe:boolean; progPodwyzki:number; mnoznikNietypowego:number; minimalnaKwota:number; zwroty:{id:string;termin:string;kwota:number}[]; ukryteZdarzenia:string[]; reguly:RegulaAutomatyzacji[]; historia:{id:string;data:string;opis:string}[] };

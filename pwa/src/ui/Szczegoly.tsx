@@ -1,3 +1,5 @@
+import { OczekiwanyZwrot } from './OczekiwanyZwrot.tsx';
+import { Wybor } from './Wybor.tsx';
 import { useEffect, useState } from 'react';
 import type { Transakcja } from '../lib/dane/typy.ts';
 import { kwota } from '../lib/format/kwota.ts';
@@ -35,14 +37,13 @@ export function Szczegoly({ t, usun, kategoria, waluta = 'PLN' }: Props) {
       <h2 className={t.kwota < 0 ? 'liczby' : 'plus liczby'}>{kwota(t.kwota,waluta)}</h2>
       <dl><dt>Opis</dt><dd>{t.opis || '—'}</dd><dt>Data</dt><dd>{t.data}</dd><dt>Status</dt><dd>{t.status || '—'}</dd></dl>
       {kategoria && (
-        <label className="pole-tekstowe">
+        <div className="pole-tekstowe">
           <span className="cichy">Kategoria{t.status !== 'RĘCZNA' && t.kontrahent ? ` (zapamiętam dla: ${t.kontrahent})` : ''}</span>
-          <select value={kategoria.aktualna} aria-label="Kategoria transakcji" onChange={(e) => { kategoria.zmien(e.target.value); setZapamietano(t.status === 'RĘCZNA' ? 'Zmieniono kategorię tego wpisu.' : t.kontrahent ? 'Zapamiętano dla tego kontrahenta.' : ''); }}>
-            {kategoria.lista.map((k) => <option key={k.id} value={k.id}>{k.nazwa}</option>)}
-          </select>
+          <Wybor etykieta="Kategoria transakcji" wartosc={kategoria.aktualna} zmien={(id)=>{kategoria.zmien(id);setZapamietano(t.status==='RĘCZNA'?'Zmieniono kategorię tego wpisu.':t.kontrahent?'Zapamiętano dla tego kontrahenta.':'');}} opcje={kategoria.lista.map(k=>[k.id,k.nazwa])}/>
           {zapamietano && <small className="plus" role="status">{zapamietano}</small>}
-        </label>
+        </div>
       )}
+      <OczekiwanyZwrot t={t}/>
       {usun && <button type="button" className={pewny ? 'niebezpieczny pewny' : 'niebezpieczny'} onClick={kliknij}>{pewny ? 'Na pewno usunąć?' : 'Usuń pozycję'}</button>}
       {blad && <p className="blad" role="alert">Nie udało się usunąć. Spróbuj ponownie.</p>}
     </div>

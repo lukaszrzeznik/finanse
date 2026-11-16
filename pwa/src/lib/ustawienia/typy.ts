@@ -1,3 +1,5 @@
+import type { BlokStart } from './uklad.ts';
+import type { PreferencjeAI } from '../inteligencja/typy.ts';
 import type { ProfilKapitalu } from '../kapital/typy.ts';
 import type { DefinicjaKategorii, Regula } from '../kategorie/typy.ts';
 
@@ -7,6 +9,9 @@ export type IdSekcji = 'nadchodzace' | 'podsumowanie' | 'kategorie' | 'lista';
 /** Wszystko, co użytkownik może dostosować. Nowe opcje dodawaj tutaj i w domyslne.ts, z rozsądną wartością domyślną. */
 export type Ustawienia = {
   wersja: 1;
+  ukladStart: BlokStart[];
+  ukryteBloki: BlokStart[];
+  inteligencja: PreferencjeAI;
   kapital: ProfilKapitalu;
   motyw: 'systemowy' | 'jasny' | 'ciemny';
   /** Indywidualne kategorie zapisane na tym urządzeniu. */
