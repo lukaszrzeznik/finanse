@@ -16,3 +16,6 @@ Testy logiki: `node --test tests/analiza.test.ts` w katalogu głównym repo.
 ## Lokalne ekrany
 `VITE_DEMO_PREVIEW=true` w lokalnym `.env.local` otwiera demo od razu przy uruchomieniu serwera deweloperskiego. Flaga nie działa w buildzie produkcyjnym i nie zmienia logowania ani uprawnień.
 Nawigacja: `#start`, `#transakcje`, `#analiza`, `#plan`. Wybrany miesiąc jest wspólny; filtry historii są niezależne od wyboru konta na ekranie Start.
+
+## Personalizacja i szybkie wpisy
+Ustawienia pozwalają wybrać jasny, ciemny lub systemowy motyw oraz presety Liquid Glass, Ocean, Lawenda i Minimal. Kategorie ręcznych wydatków wybiera się bez wpisywania nazwy sklepu; ostatnie wpisy można powtórzyć jednym przyciskiem. Indywidualne kategorie są przechowywane w ustawieniach tej przeglądarki i nie są jeszcze synchronizowane między urządzeniami. Schemat bankowy i integracja Open Banking pozostają bez zmian.

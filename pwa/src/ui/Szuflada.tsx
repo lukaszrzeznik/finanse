@@ -13,11 +13,21 @@ export function Szuflada({ otwarta, zamknij, tytul, children }: Props) {
   const kontrola = useDragControls();
   const ref = useRef<HTMLDivElement>(null);
   const poprzedni = useRef<Element | null>(null);
+  const zamknijRef = useRef(zamknij);
+  zamknijRef.current = zamknij;
 
   useEffect(() => {
     if (!otwarta) return;
     poprzedni.current = document.activeElement;
-    const klawisz = (e: KeyboardEvent) => { if (e.key === 'Escape') zamknij(); };
+    const klawisz = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') zamknijRef.current();
+      if (e.key !== 'Tab' || !ref.current) return;
+      const pola = [...ref.current.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary, [tabindex="0"]')].filter(el=>el.getClientRects().length > 0);
+      const pierwszy = pola[0], ostatni = pola[pola.length - 1];
+      if (!pierwszy || !ostatni) return;
+      if (e.shiftKey && (document.activeElement === pierwszy || document.activeElement === ref.current)) { e.preventDefault(); ostatni.focus(); }
+      else if (!e.shiftKey && document.activeElement === ostatni) { e.preventDefault(); pierwszy.focus(); }
+    };
     przeciagniecie.set(0);
     document.documentElement.classList.add('blokada');
     window.addEventListener('keydown', klawisz);
@@ -27,7 +37,7 @@ export function Szuflada({ otwarta, zamknij, tytul, children }: Props) {
       window.removeEventListener('keydown', klawisz);
       if (poprzedni.current instanceof HTMLElement) poprzedni.current.focus({ preventScroll: true });
     };
-  }, [otwarta, zamknij, przeciagniecie]);
+  }, [otwarta, przeciagniecie]);
 
   const koniec = (_: PointerEvent, info: PanInfo) => {
     if (info.offset.y + rzut(info.velocity.y) > PROG_ZAMKNIECIA_PX) zamknij(); else przeciagniecie.set(0);

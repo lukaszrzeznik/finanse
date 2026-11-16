@@ -73,3 +73,8 @@ test('walidacja kategorii: nazwa, unikalność, limit, zachowanie id przy edycji
   assert.ok(zmiana.ok && zmiana.kategoria.id === 'jedzenie' && zmiana.kategoria.nazwa === 'Żywność');
   assert.equal(zSzkicuKategorii('Jedzenie', '', K, 'jedzenie').ok, true); // własna nazwa nie jest duplikatem
 });
+
+test('kategoria pojedynczej pozycji ma priorytet przed regułą kontrahenta', () => {
+ assert.equal(kategoria({kontrahent:'Lidl',opis:'',kategoriaId:'transport'}, KATEGORIE_DOMYSLNE, []),'transport');
+ assert.equal(kategoria({kontrahent:'Lidl',opis:'',kategoriaId:'usunieta'}, KATEGORIE_DOMYSLNE, []),'jedzenie');
+});

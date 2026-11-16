@@ -12,6 +12,8 @@ export function parsujUstawienia(surowe: unknown): Ustawienia {
   const sekcje = jestObiekt(surowe.sekcje) ? surowe.sekcje : {};
   return {
     wersja: 1,
+    motyw: surowe.motyw === 'jasny' || surowe.motyw === 'ciemny' ? surowe.motyw : 'systemowy',
+    kategoriePozycji: jestObiekt(surowe.kategoriePozycji) ? Object.fromEntries(Object.entries(surowe.kategoriePozycji).filter((w): w is [string, string] => typeof w[1] === 'string' && w[1].length > 0 && w[1].length <= 120)) : {},
     akcent: czyHex(surowe.akcent) ? surowe.akcent : null,
     aura: ogranicz(surowe.aura, MAX_MNOZNIK, DOMYSLNE.aura),
     szklo: ogranicz(surowe.szklo, MAX_MNOZNIK, DOMYSLNE.szklo),

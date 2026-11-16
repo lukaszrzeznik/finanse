@@ -12,6 +12,8 @@ export const MAX_MNOZNIK = 1.5;
 
 export const DOMYSLNE: Ustawienia = {
   wersja: 1,
+  motyw: 'systemowy',
+  kategoriePozycji: {},
   akcent: null,
   aura: 1,
   szklo: 1,

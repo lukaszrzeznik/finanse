@@ -32,3 +32,14 @@ test('tekst na akcencie: ciemny na jasnym, biały na ciemnym', () => {
   assert.equal(kolorNaAkcencie('#1E3A8A'), '#FFFFFF');
   assert.equal(kolorNaAkcencie('nie-kolor'), '#0A0C10');
 });
+
+test('motyw jest niezależny od systemu, stare ustawienia zachowują tryb systemowy', () => {
+ assert.equal(parsujUstawienia({motyw:'jasny'}).motyw,'jasny');
+ assert.equal(parsujUstawienia({motyw:'ciemny'}).motyw,'ciemny');
+ assert.equal(parsujUstawienia({motyw:'nieznany'}).motyw,'systemowy');
+});
+test('indywidualne kategorie pozycji są walidowane i zachowane po ponownym odczycie', () => {
+ const u = parsujUstawienia({kategoriePozycji:{abc:'jedzenie',bad:42,empty:''}});
+ assert.deepEqual(u.kategoriePozycji,{abc:'jedzenie'});
+ assert.deepEqual(parsujUstawienia(JSON.parse(JSON.stringify(u))).kategoriePozycji,{abc:'jedzenie'});
+});

@@ -6,6 +6,9 @@ export type IdSekcji = 'nadchodzace' | 'podsumowanie' | 'kategorie' | 'lista';
 /** Wszystko, co użytkownik może dostosować. Nowe opcje dodawaj tutaj i w domyslne.ts, z rozsądną wartością domyślną. */
 export type Ustawienia = {
   wersja: 1;
+  motyw: 'systemowy' | 'jasny' | 'ciemny';
+  /** Indywidualne kategorie zapisane na tym urządzeniu. */
+  kategoriePozycji: Record<string, string>;
   /** Kolor akcentu (#RRGGBB) albo null = domyślny dla motywu. */
   akcent: string | null;
   /** Mnożnik siły poświat tła (0 = wyłączone). */

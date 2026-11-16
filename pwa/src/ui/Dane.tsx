@@ -108,7 +108,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
       <Szuflada otwarta={otwarta !== null} zamknij={() => setOtwarta(null)} tytul="Szczegóły transakcji">
         {otwarta && <Szczegoly t={otwarta}
           usun={czyReczna(otwarta) ? async () => { const ok = await usun(otwarta.id); if (ok) setOtwarta(null); return ok; } : undefined}
-          kategoria={otwarta.kwota < 0 && !czyWlasny(otwarta, konta) ? { lista: ustawienia.kategorie, aktualna: kategoria(otwarta, ustawienia.kategorie, ustawienia.reguly), zmien: (id) => zmien({ reguly: dodajRegule(ustawienia.reguly, otwarta.kontrahent, id) }) } : undefined} />}
+          kategoria={otwarta.kwota < 0 && !czyWlasny(otwarta, konta) ? { lista: ustawienia.kategorie, aktualna: kategoria(otwarta, ustawienia.kategorie, ustawienia.reguly), zmien: (id) => { if (czyReczna(otwarta)) { zmien({ kategoriePozycji: {...ustawienia.kategoriePozycji, [otwarta.id]: id} }); setOtwarta({...otwarta,kategoriaId:id}); } else zmien({ reguly: dodajRegule(ustawienia.reguly, otwarta.kontrahent, id) }); } } : undefined} />}
       </Szuflada>
       <Szuflada otwarta={ustawieniaOtwarte} zamknij={() => setUstawieniaOtwarte(false)} tytul="Ustawienia"><Ustawienia edytujKategorie={() => { setUstawieniaOtwarte(false); setEdytorKategorii(true); }} /></Szuflada>
       <Szuflada otwarta={edytorKategorii} zamknij={() => setEdytorKategorii(false)} tytul="Kategorie"><EdytorKategorii kategorie={ustawienia.kategorie} zapisz={(kategorie) => zmien({ kategorie })} /></Szuflada>
@@ -116,7 +116,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
         {budzetKategorii && <FormularzBudzetu poczatkowa={budzetKategorii.kategoria} kategorie={ustawienia.kategorie} budzety={stan?.budzety ?? []} zapisz={ustawBudzet} zamknij={() => setBudzetKategorii(null)} />}
       </Szuflada>
       <Szuflada otwarta={dodawanie} zamknij={() => setDodawanie(false)} tytul="Dodaj gotówkę">
-        <FormularzPozycji zapisz={dodaj} zamknij={() => setDodawanie(false)} />
+        <FormularzPozycji kategorie={ustawienia.kategorie} reguly={ustawienia.reguly} ostatnie={(stan?.transakcje ?? []).filter(czyReczna)} zapisz={dodaj} zamknij={() => setDodawanie(false)} />
       </Szuflada>
     </>
   );

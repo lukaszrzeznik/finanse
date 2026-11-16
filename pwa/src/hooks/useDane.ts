@@ -1,3 +1,4 @@
+import { useUstawienia } from './useUstawienia.ts';
 import { useEffect, useMemo, useState } from 'react';
 import type { Budzet } from '../lib/budzety/typy.ts';
 import type { Konto, Transakcja, Zrodlo } from '../lib/dane/typy.ts';
@@ -10,6 +11,7 @@ type Stan = { konta: Konto[]; transakcje: Transakcja[]; budzety: Budzet[] };
 
 /** Ładuje dane, dokłada wirtualne konto Gotówka i udostępnia zapis pozycji ręcznych oraz budżetów. */
 export function useDane(zrodlo: Zrodlo) {
+  const { ustawienia, zmien } = useUstawienia();
   const [stan, setStan] = useState<Stan | null>(null);
   const [blad, setBlad] = useState(false);
   const [proba, setProba] = useState(0);
@@ -26,9 +28,10 @@ export function useDane(zrodlo: Zrodlo) {
 
   const konta = useMemo(() => (stan ? [...stan.konta, kontoGotowki(stan.transakcje.filter(czyReczna))] : []), [stan]);
 
-  async function dodaj(p: NowaPozycja): Promise<boolean> {
+  async function dodaj(p: NowaPozycja, kategoriaId?: string): Promise<boolean> {
     try {
       const t = await zrodlo.dodaj(p);
+      if (kategoriaId) zmien({ kategoriePozycji: { ...ustawienia.kategoriePozycji, [t.id]: kategoriaId } });
       setStan((s) => (s ? { ...s, transakcje: [t, ...s.transakcje] } : s));
       return true;
     } catch { return false; }
@@ -50,5 +53,6 @@ export function useDane(zrodlo: Zrodlo) {
     } catch { return false; }
   }
 
-  return { stan, konta, blad, ponow: () => setProba((n) => n + 1), dodaj, usun, ustawBudzet };
+  const widok = useMemo(() => stan ? { ...stan, transakcje: stan.transakcje.map(t=>({ ...t, kategoriaId: ustawienia.kategoriePozycji[t.id] })) } : null, [stan, ustawienia.kategoriePozycji]);
+  return { stan: widok, konta, blad, ponow: () => setProba((n) => n + 1), dodaj, usun, ustawBudzet };
 }

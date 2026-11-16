@@ -13,7 +13,7 @@ export function DostawcaUstawien({ children }: { children: ReactNode }) {
   const wartosc = useMemo(() => ({
     ustawienia,
     zmien: (czesc: Partial<Ustawienia>) => setUstawienia((u) => ({ ...u, ...czesc })),
-    resetuj: () => setUstawienia(DOMYSLNE),
+    resetuj: () => setUstawienia(u=>({...DOMYSLNE,kategoriePozycji:u.kategoriePozycji})),
   }), [ustawienia]);
   return <KontekstUstawien.Provider value={wartosc}>{children}</KontekstUstawien.Provider>;
 }

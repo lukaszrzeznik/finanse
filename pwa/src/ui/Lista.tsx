@@ -1,3 +1,4 @@
+import { useUstawienia } from '../hooks/useUstawienia.ts';
 import { useMemo } from 'react';
 import { czyWlasny } from '../lib/analiza/czyWlasny.ts';
 import { czyReczna } from '../lib/gotowka/czyReczna.ts';
@@ -9,6 +10,7 @@ import { PustaLista } from './PustaLista.tsx';
 type Props = { lista: Transakcja[]; konta: Konto[]; otworz: (t: Transakcja) => void };
 
 export function Lista({ lista, konta, otworz }: Props) {
+  const { ustawienia } = useUstawienia();
   const grupy = useMemo(() => {
     const m = new Map<string, Transakcja[]>();
     for (const t of [...lista].sort((a, b) => b.data.localeCompare(a.data))) m.set(t.data, [...(m.get(t.data) ?? []), t]);
@@ -28,7 +30,7 @@ export function Lista({ lista, konta, otworz }: Props) {
                 <li key={t.id}>
                   <button type="button" className="wiersz" onClick={() => otworz(t)}>
                     <span className="awatar" aria-hidden="true">{(t.kontrahent || '?').slice(0, 1).toUpperCase()}</span>
-                    <span className="opis"><b>{t.kontrahent || 'Transakcja'}</b><small>{wlasny ? 'Przelew własny' : czyReczna(t) ? `Gotówka${t.opis ? ` · ${t.opis}` : ''}` : t.opis}</small></span>
+                    <span className="opis"><b>{t.kontrahent || ustawienia.kategorie.find(k=>k.id===t.kategoriaId)?.nazwa || 'Transakcja'}</b><small>{wlasny ? 'Przelew własny' : czyReczna(t) ? `Gotówka${t.opis ? ` · ${t.opis}` : ''}` : t.opis}</small></span>
                     <span className={wlasny || t.kwota < 0 ? 'kwota liczby' : 'kwota plus liczby'}>{t.kwota > 0 ? '+' : ''}{kwota(t.kwota)}</span>
                   </button>
                 </li>

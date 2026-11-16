@@ -13,7 +13,16 @@ export function Ustawienia({ edytujKategorie }: Props) {
   return (
     <div className="formularz ustawienia">
       <h2>Ustawienia</h2>
+      <p className="cichy">Wygląd i kategorie wpisów są zapamiętywane w tej przeglądarce.</p>
       <h3 className="podtytul">Wygląd</h3>
+      <Segmenty etykieta="Motyw" opcje={[["systemowy", "System"], ["jasny", "Jasny"], ["ciemny", "Ciemny"]]} wartosc={u.motyw} zmien={(motyw) => zmien({ motyw })} />
+      <p className="cichy">Styl jednym dotknięciem</p>
+      <div className="style-motywu">
+        <button type="button" onClick={()=>zmien({akcent:null,aura:1,szklo:1})}>Liquid Glass</button>
+        <button type="button" onClick={()=>zmien({akcent:'#7DD3FC',aura:0.45,szklo:0.8})}>Ocean</button>
+        <button type="button" onClick={()=>zmien({akcent:'#C4B5FD',aura:0.7,szklo:1.2})}>Lawenda</button>
+        <button type="button" onClick={()=>zmien({akcent:null,aura:0,szklo:0})}>Minimal</button>
+      </div>
       <WyborAkcentu akcent={u.akcent} zmien={(akcent) => zmien({ akcent })} />
       <Suwak etykieta="Poświata tła" wartosc={u.aura} max={MAX_MNOZNIK} zmien={(aura) => zmien({ aura })} />
       <Suwak etykieta="Szkło" wartosc={u.szklo} max={MAX_MNOZNIK} zmien={(szklo) => zmien({ szklo })} />

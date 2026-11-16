@@ -35,8 +35,8 @@ export function Szczegoly({ t, usun, kategoria }: Props) {
       <dl><dt>Opis</dt><dd>{t.opis || '—'}</dd><dt>Data</dt><dd>{t.data}</dd><dt>Status</dt><dd>{t.status || '—'}</dd></dl>
       {kategoria && (
         <label className="pole-tekstowe">
-          <span className="cichy">Kategoria{t.kontrahent ? ` (zapamiętam dla: ${t.kontrahent})` : ''}</span>
-          <select value={kategoria.aktualna} aria-label="Kategoria transakcji" onChange={(e) => { kategoria.zmien(e.target.value); setZapamietano(t.kontrahent ? 'Zapamiętano dla tego kontrahenta.' : ''); }}>
+          <span className="cichy">Kategoria{t.status !== 'RĘCZNA' && t.kontrahent ? ` (zapamiętam dla: ${t.kontrahent})` : ''}</span>
+          <select value={kategoria.aktualna} aria-label="Kategoria transakcji" onChange={(e) => { kategoria.zmien(e.target.value); setZapamietano(t.status === 'RĘCZNA' ? 'Zmieniono kategorię tego wpisu.' : t.kontrahent ? 'Zapamiętano dla tego kontrahenta.' : ''); }}>
             {kategoria.lista.map((k) => <option key={k.id} value={k.id}>{k.nazwa}</option>)}
           </select>
           {zapamietano && <small className="plus" role="status">{zapamietano}</small>}

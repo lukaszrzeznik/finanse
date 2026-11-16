@@ -5,7 +5,8 @@ import { ID_INNE } from './stale.ts';
 import type { DefinicjaKategorii, IdKategorii, Regula } from './typy.ts';
 
 /** Kategoria transakcji: najpierw reguła z poprawki (po kontrahencie), potem pierwsza kategoria (wg kolejności) ze pasującym słowem, inaczej "Inne". */
-export function kategoria(t: Pick<Transakcja, 'kontrahent' | 'opis'>, kategorie: DefinicjaKategorii[], reguly: Regula[]): IdKategorii {
+export function kategoria(t: Pick<Transakcja, 'kontrahent' | 'opis' | 'kategoriaId'>, kategorie: DefinicjaKategorii[], reguly: Regula[]): IdKategorii {
+  if (t.kategoriaId && kategorie.some(k=>k.id === t.kategoriaId)) return t.kategoriaId;
   const kontrahent = normalizuj(t.kontrahent);
   const regula = kontrahent === '' ? undefined : reguly.find((r) => r.kontrahent === kontrahent);
   if (regula && kategorie.some((k) => k.id === regula.kategoria)) return regula.kategoria;
