@@ -339,25 +339,25 @@ textarea { padding:14px; border-radius:var(--r-pole); border:1px solid var(--lin
 .odznaka-majatek b { color:var(--tekst); }
 
 /* moduły kart (kredyt & alokacja) */
-.karta-modul { margin:var(--s5) var(--s5) 0; padding:var(--s5); border-radius:var(--r-karta); background:var(--karta); border:1px solid var(--linia); display:grid; gap:var(--s4); }
-.naglowek-sekcji { display:flex; justify-content:space-between; align-items:flex-start; gap:var(--s3); }
-.etykieta-kicker { display:inline-block; font-size:var(--f-mala); font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--akcent); margin-bottom:4px; }
+.karta-modul { margin:var(--s5) var(--s5) 0; padding:var(--s5); border-radius:var(--r-karta); background:var(--karta); border:1px solid var(--linia); display:grid; gap:var(--s4); box-shadow:0 6px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06); }
+.naglowek-sekcji { display:flex; justify-content:space-between; align-items:flex-start; gap:var(--s3); border-bottom:1px solid var(--linia); padding-bottom:var(--s3); }
+.etykieta-kicker { display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--akcent); }
 .etykieta-kicker.ogien { color:var(--plus); }
-.tytul-duzy { margin:4px 0 2px; font-size:clamp(26px,7vw,34px); font-weight:700; letter-spacing:-.03em; }
-.tytul-sekcji { margin:0; font-size:var(--f-duza); font-weight:600; letter-spacing:-.02em; }
+.tytul-duzy { margin:4px 0 2px; font-size:clamp(28px,7vw,38px); font-weight:800; letter-spacing:-.03em; color:#fff; }
+.tytul-sekcji { margin:0; font-size:var(--f-duza); font-weight:700; letter-spacing:-.02em; }
 
 /* pasek postępu i LTV */
-.ltv-sekcja { display:grid; gap:var(--s2); }
-.pasek-postepu { height:12px; border-radius:var(--r-kreska); background:rgba(var(--swiatlo),.1); overflow:hidden; display:flex; }
+.ltv-sekcja { display:grid; gap:var(--s3); background:var(--karta2); border:1px solid var(--linia); padding:var(--s4); border-radius:var(--r-pole); }
+.pasek-postepu { height:14px; border-radius:var(--r-pigulka); background:rgba(0,0,0,.5); border:1px solid var(--linia); overflow:hidden; display:flex; }
 .pasek-wypelnienie { height:100%; border-radius:inherit; transition:width var(--t-zmiana) var(--ease); }
 .pasek-wypelnienie.akcent { background:linear-gradient(90deg,var(--akcent),var(--plus)); }
 .ltv-liczby { display:flex; justify-content:space-between; font-size:var(--f-drobna); color:var(--cichy); }
 
 /* siatka metryk */
-.metryki-siatka { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:var(--s3); }
-.metryka-kafel { background:var(--karta2); padding:var(--s3); border-radius:var(--r-pole); display:grid; gap:2px; }
-.metryka-kafel small { font-size:var(--f-mala); color:var(--cichy); }
-.metryka-kafel b { font-size:var(--f-tekst); font-weight:600; }
+.metryki-siatka { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:var(--s3); }
+.metryka-kafel { background:var(--karta2); border:1px solid var(--linia); padding:var(--s3) var(--s4); border-radius:var(--r-pole); display:grid; gap:4px; }
+.metryka-kafel small { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--cichy); font-weight:600; }
+.metryka-kafel b { font-size:var(--f-duza); font-weight:700; color:#fff; }
 .drobny-opis { font-size:var(--f-mala); color:var(--cichy); margin-top:2px; }
 
 /* symulator nadpłat */
@@ -431,23 +431,24 @@ textarea { padding:14px; border-radius:var(--r-pole); border:1px solid var(--lin
 .kokpit-pasek-akcji { display:flex; justify-content:space-between; align-items:center; padding:var(--s3) 0 var(--s1); font-size:var(--f-drobna); }
 .kokpit-siatka { display:grid; gap:var(--s4); }
 
-.kafelek-kokpitu { background:var(--karta); border:1px solid var(--linia); border-radius:var(--r-karta); padding:var(--s4); display:grid; gap:var(--s2); position:relative; overflow:hidden; }
-.kafelek-naglowek { display:flex; justify-content:space-between; align-items:center; }
-.kafelek-wartosc { margin:0; font-size:clamp(24px,6.5vw,32px); font-weight:700; letter-spacing:-.025em; line-height:1.1; }
+.kafelek-kokpitu { background:var(--karta); border:1px solid var(--linia); border-radius:var(--r-karta); padding:var(--s4); display:grid; gap:var(--s3); position:relative; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+.kafelek-naglowek { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--linia); padding-bottom:var(--s2); }
+.kafelek-wartosc { margin:0; font-size:clamp(26px,6.5vw,36px); font-weight:800; letter-spacing:-.03em; line-height:1.1; color:#fff; }
+.kafelek-wartosc.plus { color:var(--plus); }
 .kafelek-wartosc-grupa { display:flex; align-items:baseline; gap:var(--s2); }
 
 .odznaka-drobna { font-size:var(--f-mala); padding:2px 8px; border-radius:var(--r-pigulka); background:rgba(var(--swiatlo),.08); color:var(--cichy); }
 .odznaka-drobna b { color:var(--tekst); }
 
 .kafelek-podzial-trzy { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s2); padding-top:var(--s2); border-top:1px solid var(--linia); margin-top:var(--s1); }
-.kafelek-podzial-trzy div { display:grid; gap:2px; }
-.kafelek-podzial-trzy small { font-size:var(--f-mala); }
-.kafelek-podzial-trzy b { font-size:var(--f-drobna); }
+.kafelek-podzial-trzy div { background:var(--karta2); border:1px solid var(--linia); padding:var(--s3); border-radius:var(--r-pole); display:grid; gap:2px; }
+.kafelek-podzial-trzy small { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--cichy); font-weight:600; }
+.kafelek-podzial-trzy b { font-size:14px; font-weight:700; color:#fff; }
 
 .kafelek-podzial-dwa { display:grid; grid-template-columns:repeat(2,1fr); gap:var(--s2); padding-top:var(--s2); border-top:1px solid var(--linia); margin-top:var(--s1); }
-.kafelek-podzial-dwa div { display:grid; gap:2px; }
-.kafelek-podzial-dwa small { font-size:var(--f-mala); }
-.kafelek-podzial-dwa b { font-size:var(--f-tekst); }
+.kafelek-podzial-dwa div { background:var(--karta2); border:1px solid var(--linia); padding:var(--s3); border-radius:var(--r-pole); display:grid; gap:2px; }
+.kafelek-podzial-dwa small { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--cichy); font-weight:600; }
+.kafelek-podzial-dwa b { font-size:16px; font-weight:700; color:#fff; }
 
 .kafelek-stopka-wiersz { display:flex; justify-content:space-between; font-size:var(--f-mala); color:var(--cichy); margin-top:4px; }
 .link.drobny { font-size:var(--f-mala); min-height:auto; padding:2px 0; }

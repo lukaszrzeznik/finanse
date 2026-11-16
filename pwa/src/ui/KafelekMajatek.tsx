@@ -19,7 +19,7 @@ export function KafelekMajatek({ netWorth, przejdzDoPlanu }: Props) {
       <div className="kafelek-podzial-trzy">
         <div>
           <small className="cichy">Środki na kontach</small>
-          <b className="liczby">{kwota(netWorth.plynneAktywa)}</b>
+          <b className="plus liczby">+{kwota(netWorth.plynneAktywa)}</b>
         </div>
         <div>
           <small className="cichy">Wartość mieszkania</small>

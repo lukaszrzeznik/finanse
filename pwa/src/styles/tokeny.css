@@ -1,12 +1,12 @@
 /* WYGLĄD, MIEJSCE 1 z 2: tokeny (kolory, promienie, odstępy, typografia, szkło, czasy, układ).
    Zmiana wyglądu aplikacji = zmiana wartości tutaj. Parametry ruchu w JS: lib/ruch/ustawienia.ts. */
 :root {
-  /* kolory (ciemny) */
-  --tlo:#0A0C10; --karta:#14171D; --karta2:#1B1F27; --linia:#232834; --tekst:#F3F5F8; --cichy:#B9C0CC;
-  --akcent-tekst:var(--akcent); --akcent:#B6F36A; --na-akcencie:#0A0C10; --plus:#6EE7A8; --minus:#FF8A7A; --zaslona:rgba(0,0,0,.5);
+  /* kolory (ciemny) - wysoki kontrast, głęboka czerń, zero zacierania się */
+  --tlo:#080A0F; --karta:#121622; --karta2:#181F2E; --linia:rgba(255,255,255,0.08); --tekst:#F8FAFC; --cichy:#94A3B8;
+  --akcent-tekst:var(--akcent); --akcent:#A3E635; --na-akcencie:#080A0F; --plus:#34D399; --minus:#F87171; --zaslona:rgba(0,0,0,.7);
   --swiatlo:255,255,255; --cien:0,0,0;
-  /* promienie: karty 20, pola 12, pigułki pełne, szuflada 28, kreska 5 */
-  --r-karta:20px; --r-pole:12px; --r-pigulka:999px; --r-szuflada:28px; --r-kreska:5px; --r-kolo:50%;
+  /* promienie: karty 16, pola 10, pigułki pełne, szuflada 24, kreska 5 */
+  --r-karta:16px; --r-pole:10px; --r-pigulka:999px; --r-szuflada:24px; --r-kreska:5px; --r-kolo:50%;
   /* odstępy (skala 4) */
   --gestosc:1; --aura-mnoznik:1; --szklo-mnoznik:1; /* nadpisywane z ustawień (lib/ustawienia/zastosujMotyw.ts) */
   --s1:calc(4px * var(--gestosc)); --s2:calc(8px * var(--gestosc)); --s3:calc(12px * var(--gestosc)); --s4:calc(16px * var(--gestosc)); --s5:calc(20px * var(--gestosc)); --s6:calc(24px * var(--gestosc)); --s7:calc(28px * var(--gestosc)); --s8:calc(32px * var(--gestosc)); --s9:calc(40px * var(--gestosc));
@@ -23,9 +23,9 @@
   --szklo-cien:0 10px 40px rgba(var(--cien),.32);
   /* odcienie jednego akcentu (kreska i kropki kategorii) */
   --krycie-1:1; --krycie-2:.72; --krycie-3:.52; --krycie-4:.38; --krycie-5:.28; --krycie-6:.2; --krycie-7:.14;
-  /* tło otoczenia: poświaty (rgb) i ich moc, linie, ziarno, winieta */
-  --aura-1:182,243,106; --aura-2:96,140,190; --aura-3:40,170,130; --aura-moc-1:.30; --aura-moc-2:.20; --aura-moc-3:.22; --aura-rozmiar:95vmax;
-  --dryf-a:52s; --dryf-b:64s; --dryf-c:78s; --linie-moc:.07; --ziarno:.07; --winieta:.55;
+  /* tło otoczenia: głębokie, eleganckie, bez chaotycznych linii i zielonych plam */
+  --aura-1:30,58,138; --aura-2:15,23,42; --aura-3:16,185,129; --aura-moc-1:.12; --aura-moc-2:.15; --aura-moc-3:.08; --aura-rozmiar:80vmax;
+  --dryf-a:52s; --dryf-b:64s; --dryf-c:78s; --linie-moc:0; --ziarno:.02; --winieta:.40;
   color-scheme: dark light;
 }
 @media (prefers-color-scheme: light) {

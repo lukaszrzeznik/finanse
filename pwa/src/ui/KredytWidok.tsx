@@ -67,7 +67,7 @@ export function KredytWidok({ kredyt, otworzEdycje }: Props) {
           <div className="metryka-kafel">
             <small>Rata bieżąca</small>
             <b className="liczby">{kwota(kredyt.rataMiesieczna)}</b>
-            <span className="drobny-opis">Kapitał: {kwota(wynik.kapitalPierwszejRaty)} · Odsetki: {kwota(wynik.odsetkiPierwszejRaty)}</span>
+            <span className="drobny-opis">Kapitał: <span className="plus">{kwota(wynik.kapitalPierwszejRaty)}</span> · Odsetki: <span className="minus">{kwota(wynik.odsetkiPierwszejRaty)}</span></span>
           </div>
           <div className="metryka-kafel">
             <small>Oprocentowanie</small>
