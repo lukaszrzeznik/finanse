@@ -6,6 +6,7 @@ import { DOMYSLNA_NADPLATA, PRESETY_NADPLAT } from '../lib/kredyt/stale.ts';
 import { symulujNadplate } from '../lib/kredyt/symulujNadplate.ts';
 import type { OpcjeNadplaty, ParametryKredytu, TypNadplaty } from '../lib/kredyt/typy.ts';
 import { Segmenty } from './Segmenty.tsx';
+import { KamienieMiloweKredytu } from './KamienieMiloweKredytu.tsx';
 
 type Props = {
   kredyt: ParametryKredytu;
@@ -152,6 +153,9 @@ export function KredytWidok({ kredyt, otworzEdycje }: Props) {
           </div>
         </div>
       </section>
+
+      {/* 3. Kamienie milowe i trofea (Gra o Kredyt) */}
+      <KamienieMiloweKredytu kredyt={kredyt} opcje={opcje} />
     </div>
   );
 }

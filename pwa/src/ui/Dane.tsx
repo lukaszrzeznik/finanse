@@ -35,6 +35,7 @@ import { PrzeplywyKapitalu } from './PrzeplywyKapitalu.tsx';
 import { KredytWidok } from './KredytWidok.tsx';
 import { FormularzKredytu } from './FormularzKredytu.tsx';
 import { AlokacjaWidok } from './AlokacjaWidok.tsx';
+import { RytualWyplaty } from './RytualWyplaty.tsx';
 import { KokpitModulowy } from './KokpitModulowy.tsx';
 import { DostosujKokpit } from './DostosujKokpit.tsx';
 import { wczytajKredyt } from '../lib/kredyt/wczytajKredyt.ts';
@@ -86,6 +87,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
   const [edycjaKredytu, setEdycjaKredytu] = useState(false);
   const [kokpit, setKokpit] = useState<KonfiguracjaKokpitu>(() => wczytajKokpit());
   const [dostosujOtwarte, setDostosujOtwarte] = useState(false);
+  const [rytualOtwarte, setRytualOtwarte] = useState(false);
 
   const saldo = useMemo(() => konta.filter((k) => !wybrane || k.uid === wybrane).reduce((s, k) => s + k.saldo, 0), [konta, wybrane]);
   const widoczne = useMemo(() => (stan?.transakcje ?? []).filter((t) => !wybrane || t.kontoUid === wybrane), [stan, wybrane]);
@@ -108,7 +110,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
 
   const poprzedniPelny = analiza.miesiace[4];
   const poWkrotce = wkrotce.length > 0 ? saldo + wkrotce.reduce((s, c) => s + c.kwota, 0) : null;
-  const blokada = otwarta !== null || dodawanie || budzetKategorii !== null || ustawieniaOtwarte || edytorKategorii || edycjaKredytu || dostosujOtwarte;
+  const blokada = otwarta !== null || dodawanie || budzetKategorii !== null || ustawieniaOtwarte || edytorKategorii || edycjaKredytu || dostosujOtwarte || rytualOtwarte;
   const { sekcje } = ustawienia;
 
   return (
@@ -124,6 +126,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
               <KokpitModulowy
                 konfiguracja={kokpit}
                 otworzDostosuj={() => setDostosujOtwarte(true)}
+                otworzRytual={() => setRytualOtwarte(true)}
                 usunWlasny={(id) => {
                   const noweWlasne = kokpit.wlasne.filter((k) => k.id !== id);
                   const nowaKolejnosc = kokpit.kolejnosc.filter((kId) => kId !== id);
@@ -148,7 +151,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
             <div hidden={ekran !== 'analiza'}><PrzeplywyKapitalu kapital={kapital} analiza={analiza}/><EkranAnalizy analiza={analiza} kategorie={wszystkieKategorie} otworzKategorie={id=>{ ustawFiltrKategorii(id); ustawWejscieHistorii(n=>n+1); zmienEkran('transakcje'); }}/></div>
             <div hidden={ekran !== 'plan'}>
               <KredytWidok kredyt={kredyt} otworzEdycje={() => setEdycjaKredytu(true)} />
-              <AlokacjaWidok transakcje={transakcjePLN} konta={konta} miesiac={miesiac} kredyt={kredyt} />
+              <AlokacjaWidok transakcje={transakcjePLN} konta={konta} miesiac={miesiac} kredyt={kredyt} otworzRytual={() => setRytualOtwarte(true)} />
               <PortfelMajatku />
               <ScenariuszKapitalu key={miesiac} kapital={kapital.netto} wplywy={poprzedniPelny?.wplywy ?? 0} koszty={Math.abs(poprzedniPelny?.wydatki ?? 0)} />
             </div>
@@ -170,6 +173,9 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
       </Szuflada>
       <Szuflada otwarta={edycjaKredytu} zamknij={() => setEdycjaKredytu(false)} tytul="Kredyt i Nieruchomość">
         <FormularzKredytu kredyt={kredyt} zapisz={(k) => { setKredyt(k); zapiszKredyt(k); }} zamknij={() => setEdycjaKredytu(false)} />
+      </Szuflada>
+      <Szuflada otwarta={rytualOtwarte} zamknij={() => setRytualOtwarte(false)} tytul="Rytuał Wypłaty">
+        <RytualWyplaty kredyt={kredyt} zamknij={() => setRytualOtwarte(false)} />
       </Szuflada>
       <Szuflada otwarta={ustawieniaOtwarte} zamknij={() => setUstawieniaOtwarte(false)} tytul="Ustawienia"><Ustawienia edytujKategorie={() => { setUstawieniaOtwarte(false); setEdytorKategorii(true); }} /></Szuflada>
       <Szuflada otwarta={edytorKategorii} zamknij={() => setEdytorKategorii(false)} tytul="Kategorie"><EdytorKategorii kategorie={ustawienia.kategorie} zapisz={(kategorie) => zmien({ kategorie })} /></Szuflada>

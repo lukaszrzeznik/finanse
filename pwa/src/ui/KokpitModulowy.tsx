@@ -16,6 +16,7 @@ import { Nadchodzace } from './Nadchodzace.tsx';
 type Props = {
   konfiguracja: KonfiguracjaKokpitu;
   otworzDostosuj: () => void;
+  otworzRytual?: () => void;
   usunWlasny: (id: string) => void;
   netWorth: PodsumowanieNetWorth;
   kredyt: ParametryKredytu;
@@ -33,6 +34,7 @@ type Props = {
 export function KokpitModulowy({
   konfiguracja,
   otworzDostosuj,
+  otworzRytual,
   usunWlasny,
   netWorth,
   kredyt,
@@ -53,9 +55,16 @@ export function KokpitModulowy({
     <div className="kokpit-modulowy">
       <div className="kokpit-pasek-akcji">
         <span className="cichy">Twój Spersonalizowany Pulpit</span>
-        <button type="button" className="link drobny" onClick={otworzDostosuj}>
-          ⚙️ Dostosuj kafelki
-        </button>
+        <div className="kokpit-akcje-prawa">
+          {otworzRytual && (
+            <button type="button" className="link akcent drobny" onClick={otworzRytual}>
+              ⚡ Rytuał Wypłaty
+            </button>
+          )}
+          <button type="button" className="link drobny" onClick={otworzDostosuj}>
+            ⚙️ Dostosuj kafelki
+          </button>
+        </div>
       </div>
 
       <div className="kokpit-siatka">
