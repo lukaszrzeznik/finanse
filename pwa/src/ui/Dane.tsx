@@ -151,10 +151,6 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
               <AlokacjaWidok transakcje={transakcjePLN} konta={konta} miesiac={miesiac} kredyt={kredyt} />
               <PortfelMajatku />
               <ScenariuszKapitalu key={miesiac} kapital={kapital.netto} wplywy={poprzedniPelny?.wplywy ?? 0} koszty={Math.abs(poprzedniPelny?.wydatki ?? 0)} />
-              <details className="budzety-szczegoly">
-                <summary>Szczegółowe budżety kategorii (opcjonalnie)</summary>
-                <EkranPlanu budzety={wszystkieBudzety} tempo={tempo.udzial} cykliczne={wszystkieCykliczne} edytuj={kategoria=>setBudzetKategorii({kategoria})} />
-              </details>
             </div>
           </>
         )}

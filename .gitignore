@@ -9,3 +9,6 @@ node_modules/
 supabase/.temp/
 supabase/.branches/
 dist/
+
+.vercel/
+/work/

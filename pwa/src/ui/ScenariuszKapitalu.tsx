@@ -12,6 +12,5 @@ export function ScenariuszKapitalu({kapital,wplywy,koszty}:{kapital:number;wplyw
   <label className="suwak"><span>Jednorazowy wydatek <b className="liczby">{kwota(zakup)}</b></span><input type="range" aria-label="Jednorazowy wydatek w scenariuszu" min="0" max="300000" step="5000" value={zakup} onChange={e=>ustawZakup(Number(e.target.value))}/></label>
   <div className="szybkie-opcje" aria-label="Horyzont scenariusza">{[12,24,36].map(n=><button type="button" aria-pressed={miesiace===n} className={miesiace===n?'wybrana-opcja':''} key={n} onClick={()=>ustawMiesiace(n)}>{n} mies.</button>)}</div>
   <div className="wynik-scenariusza" role="status"><span className="cichy">Kapitał po {miesiace} miesiącach</span><strong className={wynik<0?'metryka minus liczby':'metryka liczby'}>{kwota(wynik)}</strong><span className="cichy">Zmiana: {kwota(wynik-kapital)}</span></div>
-  <p className="cichy">Punkt startowy: {kwota(kapital)} ujętego majątku. Stałe wpływy i koszty; bez stopy zwrotu, zmian wycen i inflacji. Uwzględnij podatki w swoich kosztach. Zakup traktujemy jako wydatek, nie dodajemy wartości zakupionego aktywa.</p>
  </div></section>;
 }
