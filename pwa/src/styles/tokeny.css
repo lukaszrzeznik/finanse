@@ -38,3 +38,14 @@
     --linie-moc:.10; --ziarno:.05; --winieta:.10;
   }
 }
+
+/* Cztery ekrany: wspólne wymiary nawigacji i paneli. */
+:root {
+  --dolny-zapas:116px; --nav-szer:500px; --nav-wys:66px; --nav-ikona:23px;
+  --nav-etykieta:10px; --nav-gap:8px; --nav-krawedz:12px; --nav-kolo:54px;
+  --soczewka:color-mix(in srgb,var(--tekst) 11%,transparent);
+  --linia-wykresu:color-mix(in srgb,var(--tekst) 9%,transparent);
+  --wykres-wydatki:color-mix(in srgb,var(--akcent) 36%,var(--karta));
+  --f-ekran:clamp(27px,7vw,34px); --f-metryka:clamp(25px,6vw,34px);
+  --panel-odstep:16px; --tabela-min:370px; --waska-kwota:14px;
+}

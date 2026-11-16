@@ -1,6 +1,5 @@
 // Główny widok z danymi: składa małe komponenty i liczy widoki pochodne.
-import { motion } from 'motion/react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDane } from '../hooks/useDane.ts';
 import { useMiesiac } from '../hooks/useMiesiac.ts';
 import { useUstawienia } from '../hooks/useUstawienia.ts';
@@ -16,13 +15,18 @@ import { dodajRegule } from '../lib/kategorie/dodajRegule.ts';
 import { kategoria } from '../lib/kategorie/kategoria.ts';
 import type { IdKategorii } from '../lib/kategorie/typy.ts';
 import { wydatkiWgKategorii } from '../lib/kategorie/wydatkiWgKategorii.ts';
-import { ZMIANA_MIESIACA } from '../lib/ruch/ustawienia.ts';
+import { analizaMiesiecy } from '../lib/analiza/analizaMiesiecy.ts';
+import { useEkran } from '../hooks/useEkran.ts';
+import { EkranTransakcji } from './EkranTransakcji.tsx';
+import { EkranAnalizy } from './EkranAnalizy.tsx';
+import { EkranPlanu } from './EkranPlanu.tsx';
+import { NaglowekEkranu } from './NaglowekEkranu.tsx';
+import type { Ekran } from '../lib/nawigacja/typy.ts';
 import { DolnyPasek } from './DolnyPasek.tsx';
 import { EdytorKategorii } from './EdytorKategorii.tsx';
 import { FormularzBudzetu } from './FormularzBudzetu.tsx';
 import { FormularzPozycji } from './FormularzPozycji.tsx';
 import { Hero } from './Hero.tsx';
-import { Kategorie } from './Kategorie.tsx';
 import { Konta } from './Konta.tsx';
 import { Lista } from './Lista.tsx';
 import { Miesiac } from './Miesiac.tsx';
@@ -38,6 +42,20 @@ type Props = { zrodlo: Zrodlo; wyloguj: () => void; demo: boolean };
 export function Dane({ zrodlo, wyloguj, demo }: Props) {
   const { stan, konta, blad, ponow, dodaj, usun, ustawBudzet } = useDane(zrodlo);
   const { miesiac, poprzedni, nastepny } = useMiesiac();
+  const { ekran, zmien: przejdz } = useEkran();
+  const [filtrKategorii, ustawFiltrKategorii] = useState('');
+  const [wejscieHistorii, ustawWejscieHistorii] = useState(0);
+  const przewiniecia = useRef<Partial<Record<Ekran, number>>>({});
+  const poprzedniEkran = useRef(ekran);
+  const zmienEkran = (nowy: Ekran) => {
+    przewiniecia.current[ekran] = window.scrollY;
+    przejdz(nowy);
+  };
+  useEffect(() => {
+    if (poprzedniEkran.current === ekran) return;
+    poprzedniEkran.current = ekran;
+    window.scrollTo({ top: przewiniecia.current[ekran] ?? 0, behavior: 'instant' });
+  }, [ekran]);
   const [wybrane, setWybrane] = useState<string | null>(null);
   const [otwarta, setOtwarta] = useState<Transakcja | null>(null);
   const [dodawanie, setDodawanie] = useState(false);
@@ -52,8 +70,12 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
   const suma = useMemo(() => podsumowanie(widoczne, konta, miesiac), [widoczne, konta, miesiac]);
   const kategorie = useMemo(() => wydatkiWgKategorii(widoczne, konta, miesiac, ustawienia.kategorie, ustawienia.reguly), [widoczne, konta, miesiac, ustawienia.kategorie, ustawienia.reguly]);
   const tempo = useMemo(() => tempoMiesiaca(miesiac, new Date()), [miesiac]);
-  const wierszeBudzetow = useMemo(() => polaczZBudzetami(kategorie, stan?.budzety ?? [], tempo, ustawienia.kategorie), [kategorie, stan, tempo]);
+  const wierszeBudzetow = useMemo(() => polaczZBudzetami(kategorie, stan?.budzety ?? [], tempo, ustawienia.kategorie), [kategorie, stan, tempo, ustawienia.kategorie]);
   const wkrotce = useMemo(() => nadchodzace(wykryjCykliczne(widoczne, konta, new Date()), new Date(), ustawienia.horyzontNadchodzacych), [widoczne, konta, ustawienia.horyzontNadchodzacych]);
+  const analiza = useMemo(() => analizaMiesiecy(stan?.transakcje ?? [], konta, miesiac, new Date()), [stan, konta, miesiac]);
+  const wszystkieKategorie = useMemo(() => wydatkiWgKategorii(stan?.transakcje ?? [], konta, miesiac, ustawienia.kategorie, ustawienia.reguly), [stan, konta, miesiac, ustawienia.kategorie, ustawienia.reguly]);
+  const wszystkieBudzety = useMemo(() => polaczZBudzetami(wszystkieKategorie, stan?.budzety ?? [], tempo, ustawienia.kategorie), [wszystkieKategorie, stan, tempo, ustawienia.kategorie]);
+  const wszystkieCykliczne = useMemo(() => nadchodzace(wykryjCykliczne(stan?.transakcje ?? [], konta, new Date()), new Date(), ustawienia.horyzontNadchodzacych), [stan, konta, ustawienia.horyzontNadchodzacych]);
   const poWkrotce = wkrotce.length > 0 ? saldo + wkrotce.reduce((s, c) => s + c.kwota, 0) : null;
   const blokada = otwarta !== null || dodawanie || budzetKategorii !== null || ustawieniaOtwarte || edytorKategorii;
   const { sekcje } = ustawienia;
@@ -66,18 +88,23 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
         {!stan && !blad && <Szkielet />}
         {stan && (
           <>
-            <Hero saldo={saldo} poWkrotce={poWkrotce} konto={wybrane !== null} />
-            <Konta konta={konta} wybrane={wybrane} wybierz={setWybrane} />
-            {sekcje.nadchodzace && <Nadchodzace lista={wkrotce} />}
-            <motion.div key={miesiac} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={ZMIANA_MIESIACA}>
-              {sekcje.podsumowanie && <Miesiac suma={suma} />}
-              {sekcje.kategorie && <Kategorie wiersze={wierszeBudzetow} tempo={tempo.udzial} edytuj={(kategoria) => setBudzetKategorii({ kategoria })} />}
-              {sekcje.lista && <Lista lista={lista} konta={konta} otworz={setOtwarta} />}
-            </motion.div>
+            <NaglowekEkranu ekran={ekran} miesiac={miesiac} poprzedni={poprzedni} nastepny={nastepny}/>
+            <div hidden={ekran !== 'start'}>
+              <Hero saldo={saldo} poWkrotce={poWkrotce} konto={wybrane !== null}/>
+              <Konta konta={konta} wybrane={wybrane} wybierz={setWybrane}/>
+              <p className="uwaga-danych">Salda są aktualne, niezależnie od wybranego miesiąca. Kwota po płatnościach jest szacunkiem.</p>
+              {sekcje.podsumowanie && <Miesiac suma={suma}/>}
+              {sekcje.nadchodzace && <Nadchodzace lista={wkrotce}/>}
+              {sekcje.kategorie && <section className="panel skrot-budzetow"><h2>Budżet pod kontrolą</h2><p className="cichy">{wierszeBudzetow.filter(b=>b.przekroczony).length > 0 ? `Kategorie ponad limitem: ${wierszeBudzetow.filter(b=>b.przekroczony).length}. Sprawdź plan i dopasuj wydatki.` : 'Zaplanuj wydatki w kategoriach i sprawdź, ile zostało.'}</p><button className="link" onClick={()=>zmienEkran('plan')}>Przejdź do planu <span aria-hidden="true">↗</span></button></section>}
+              {sekcje.lista && <><div className="tytul-sekcji wiersz-tytulu"><h2>Ostatnie transakcje</h2><button className="link" onClick={()=>{ ustawFiltrKategorii(''); ustawWejscieHistorii(n=>n+1); zmienEkran('transakcje'); }}>Wszystkie ›</button></div><Lista lista={lista.slice(0,5)} konta={konta} otworz={setOtwarta}/></>}
+            </div>
+            <div hidden={ekran !== 'transakcje'}><EkranTransakcji key={wejscieHistorii} lista={(stan?.transakcje ?? []).filter(t=>t.data.startsWith(miesiac))} konta={konta} kategorie={ustawienia.kategorie} reguly={ustawienia.reguly} otworz={setOtwarta} kategoria={filtrKategorii} zmienKategorie={ustawFiltrKategorii}/></div>
+            <div hidden={ekran !== 'analiza'}><EkranAnalizy analiza={analiza} kategorie={wszystkieKategorie} otworzKategorie={id=>{ ustawFiltrKategorii(id); ustawWejscieHistorii(n=>n+1); zmienEkran('transakcje'); }}/></div>
+            <div hidden={ekran !== 'plan'}><EkranPlanu budzety={wszystkieBudzety} tempo={tempo.udzial} cykliczne={wszystkieCykliczne} edytuj={kategoria=>setBudzetKategorii({kategoria})}/></div>
           </>
         )}
       </main>
-      <DolnyPasek miesiac={miesiac} poprzedni={poprzedni} nastepny={nastepny} dodaj={() => setDodawanie(true)} ukryty={blokada} />
+      <DolnyPasek ekran={ekran} zmien={zmienEkran} dodaj={() => setDodawanie(true)} ukryty={blokada} />
       <Szuflada otwarta={otwarta !== null} zamknij={() => setOtwarta(null)} tytul="Szczegóły transakcji">
         {otwarta && <Szczegoly t={otwarta}
           usun={czyReczna(otwarta) ? async () => { const ok = await usun(otwarta.id); if (ok) setOtwarta(null); return ok; } : undefined}

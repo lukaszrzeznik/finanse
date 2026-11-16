@@ -43,6 +43,7 @@ export function Szuflada({ otwarta, zamknij, tytul, children }: Props) {
             drag="y" dragListener={false} dragControls={kontrola} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0.04, bottom: 0.7 }} dragMomentum={false}
             onDrag={(_, i) => przeciagniecie.set(Math.max(0, i.offset.y))} onDragEnd={koniec}>
             <div className="uchwyt-strefa" onPointerDown={(e) => kontrola.start(e)}><div className="uchwyt" aria-hidden="true" /></div>
+            <button type="button" className="zamknij-szuflade" aria-label="Zamknij" onClick={zamknij}>×</button>
             {children}
           </motion.div>
         </>

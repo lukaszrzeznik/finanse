@@ -11,9 +11,9 @@ export function Konta({ konta, wybrane, wybierz }: Props) {
       {konta.map((k) => {
         const aktywne = k.uid === wybrane;
         return (
-          <motion.button key={k.uid} type="button" role="listitem" className={aktywne ? 'konto aktywne' : 'konto'}
+          <motion.button key={k.uid} type="button" aria-pressed={aktywne} className={aktywne ? 'konto aktywne' : 'konto'}
             whileTap={{ scale: SKALA_PRESS }} transition={PRESS} onClick={() => wybierz(aktywne ? null : k.uid)}>
-            <span className="konto-nazwa">{k.nazwa} · {k.ibanKoniec}</span>
+            <span className="konto-nazwa">{k.nazwa}{k.ibanKoniec ? ` · ${k.ibanKoniec}` : ''}</span>
             <strong className="liczby">{kwota(k.saldo)}</strong>
           </motion.button>
         );

@@ -1,14 +1,19 @@
-// Pływający dolny pasek: wybór miesiąca + dodawanie. Znika (i jest nieaktywny) pod otwartą szufladą.
+import { motion } from 'motion/react';
+import type { Ekran } from '../lib/nawigacja/typy.ts';
 import { DodajPrzycisk } from './DodajPrzycisk.tsx';
-import { Pigulka } from './Pigulka.tsx';
+import { IkonaEkranu } from './IkonaEkranu.tsx';
 
-type Props = { miesiac: string; poprzedni: () => void; nastepny: (() => void) | null; dodaj: () => void; ukryty: boolean };
+const ZAKLADKI: [Ekran, string][] = [['start', 'Start'], ['transakcje', 'Transakcje'], ['analiza', 'Analiza'], ['plan', 'Plan']];
+type Props = { ekran: Ekran; zmien: (e: Ekran) => void; dodaj: () => void; ukryty: boolean };
 
-export function DolnyPasek({ miesiac, poprzedni, nastepny, dodaj, ukryty }: Props) {
-  return (
-    <div className={ukryty ? 'dolny ukryty' : 'dolny'} inert={ukryty}>
-      <Pigulka miesiac={miesiac} poprzedni={poprzedni} nastepny={nastepny} />
-      <DodajPrzycisk dodaj={dodaj} />
-    </div>
-  );
+export function DolnyPasek({ ekran, zmien, dodaj, ukryty }: Props) {
+  return <div className={ukryty ? 'dolny nawigacja-dolna ukryty' : 'dolny nawigacja-dolna'} inert={ukryty}>
+    <nav className="zakladki szklo" aria-label="Nawigacja główna">
+      {ZAKLADKI.map(([id, nazwa]) => <button key={id} type="button" className={ekran === id ? 'zakladka wybrana' : 'zakladka'} aria-current={ekran === id ? 'page' : undefined} onClick={() => zmien(id)}>
+        {ekran === id && <motion.span className="soczewka" layoutId="aktywna-zakladka" transition={{ type: 'spring', stiffness: 440, damping: 36 }} />}
+        <IkonaEkranu ekran={id} /><span>{nazwa}</span>
+      </button>)}
+    </nav>
+    <DodajPrzycisk dodaj={dodaj} />
+  </div>;
 }

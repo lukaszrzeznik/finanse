@@ -12,3 +12,7 @@ Klucz publiczny Supabase: `.env.local` (wzór: `.env.example`). Tryb demo dział
 ## Układ
 `lib/<temat>/<funkcja>.ts` (format, dane, analiza, kategorie, demo, klient, miesiac, ruch), `hooks/`, `ui/` (jeden komponent na plik), `styles/`.
 Testy logiki: `node --test tests/analiza.test.ts` w katalogu głównym repo.
+
+## Lokalne ekrany
+`VITE_DEMO_PREVIEW=true` w lokalnym `.env.local` otwiera demo od razu przy uruchomieniu serwera deweloperskiego. Flaga nie działa w buildzie produkcyjnym i nie zmienia logowania ani uprawnień.
+Nawigacja: `#start`, `#transakcje`, `#analiza`, `#plan`. Wybrany miesiąc jest wspólny; filtry historii są niezależne od wyboru konta na ekranie Start.

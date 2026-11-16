@@ -7,7 +7,7 @@ import { Dane } from './ui/Dane.tsx';
 import { Logowanie } from './ui/Logowanie.tsx';
 
 export default function App() {
-  const [demo, setDemo] = useState(false);
+  const [demo, setDemo] = useState(import.meta.env.DEV && import.meta.env.VITE_DEMO_PREVIEW === 'true');
   const zalogowany = useSesja();
   const zrodloZywe = useMemo(() => (klient ? zrodloSupabase(klient) : zrodloDemo), []);
 
