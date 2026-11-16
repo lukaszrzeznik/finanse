@@ -149,11 +149,13 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
             </div>
             <div hidden={ekran !== 'transakcje'}><EkranTransakcji key={wejscieHistorii} lista={(stan?.transakcje ?? []).filter(t=>t.data.startsWith(miesiac) && (!filtrKategorii || konta.some(k=>k.uid===t.kontoUid && k.waluta==='PLN')))} konta={konta} kategorie={ustawienia.kategorie} reguly={ustawienia.reguly} otworz={setOtwarta} kategoria={filtrKategorii} zmienKategorie={ustawFiltrKategorii}/></div>
             <div hidden={ekran !== 'analiza'}><PrzeplywyKapitalu kapital={kapital} analiza={analiza}/><EkranAnalizy analiza={analiza} kategorie={wszystkieKategorie} otworzKategorie={id=>{ ustawFiltrKategorii(id); ustawWejscieHistorii(n=>n+1); zmienEkran('transakcje'); }}/></div>
-            <div hidden={ekran !== 'plan'}>
+            <div hidden={ekran !== 'plan'} className="ekran-planu-siatka">
               <KredytWidok kredyt={kredyt} otworzEdycje={() => setEdycjaKredytu(true)} />
               <AlokacjaWidok transakcje={transakcjePLN} konta={konta} miesiac={miesiac} kredyt={kredyt} otworzRytual={() => setRytualOtwarte(true)} />
-              <PortfelMajatku />
-              <ScenariuszKapitalu key={miesiac} kapital={kapital.netto} wplywy={poprzedniPelny?.wplywy ?? 0} koszty={Math.abs(poprzedniPelny?.wydatki ?? 0)} />
+              <div className="plan-para-modulow">
+                <PortfelMajatku />
+                <ScenariuszKapitalu key={miesiac} kapital={kapital.netto} wplywy={poprzedniPelny?.wplywy ?? 0} koszty={Math.abs(poprzedniPelny?.wydatki ?? 0)} />
+              </div>
             </div>
           </>
         )}

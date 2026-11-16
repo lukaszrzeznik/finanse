@@ -77,8 +77,9 @@ export function KredytWidok({ kredyt, otworzEdycje }: Props) {
         </div>
       </section>
 
-      {/* 2. Symulator Nadpłat (Mortgage Destroyer) */}
-      <section className="karta-modul symulator">
+      <div className="kredyt-kolumny">
+        {/* 2. Symulator Nadpłat (Mortgage Destroyer) */}
+        <section className="karta-modul symulator">
         <div className="naglowek-sekcji">
           <div>
             <span className="etykieta-kicker ogien">Kalkulator Nadpłat · Akcelerator</span>
@@ -154,8 +155,9 @@ export function KredytWidok({ kredyt, otworzEdycje }: Props) {
         </div>
       </section>
 
-      {/* 3. Kamienie milowe i trofea (Gra o Kredyt) */}
-      <KamienieMiloweKredytu kredyt={kredyt} opcje={opcje} />
+        {/* 3. Kamienie milowe i trofea (Gra o Kredyt) */}
+        <KamienieMiloweKredytu kredyt={kredyt} opcje={opcje} />
+      </div>
     </div>
   );
 }

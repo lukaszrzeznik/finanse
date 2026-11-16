@@ -59,8 +59,9 @@ export function AlokacjaWidok({ transakcje, konta, miesiac, kredyt, otworzRytual
         </div>
       </section>
 
-      {/* 2. Podział na 3 Filary */}
-      <section className="karta-modul">
+      <div className="alokacja-kolumny">
+        {/* 2. Podział na 3 Filary */}
+        <section className="karta-modul filary-sekcja">
         <span className="etykieta-kicker">Alokacja Miesięczna · 3 Filary</span>
         <h3 className="tytul-sekcji">Gdzie płynie Twój kapitał?</h3>
 
@@ -140,6 +141,7 @@ export function AlokacjaWidok({ transakcje, konta, miesiac, kredyt, otworzRytual
           </div>
         </section>
       )}
+      </div>
     </div>
   );
 }

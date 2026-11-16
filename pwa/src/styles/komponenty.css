@@ -534,3 +534,105 @@ textarea { padding:14px; border-radius:var(--r-pole); border:1px solid var(--lin
 .glowny-akcent-przycisk { width:100%; padding:14px; border-radius:var(--r-pole); background:var(--akcent); color:var(--na-akcencie); font-size:var(--f-tekst); font-weight:700; text-align:center; transition:opacity var(--t-press); }
 .glowny-akcent-przycisk:disabled { opacity:.4; cursor:not-allowed; }
 
+/* =========================================================
+   RESPONSYWNOŚĆ DESKTOP / TABLET (WAR ROOM EXPERIENCE)
+   ========================================================= */
+
+@media (min-width: 768px) {
+  :root {
+    --szer-ekranu: 940px;
+    --s5: 24px;
+    --s6: 28px;
+  }
+
+  .pasek {
+    padding-left: max(var(--s5), calc((100% - var(--szer-ekranu)) / 2 + var(--s5)));
+    padding-right: max(var(--s5), calc((100% - var(--szer-ekranu)) / 2 + var(--s5)));
+  }
+
+  .naglowek-ekranu {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: var(--s6) var(--s5) var(--s4);
+    gap: var(--s4);
+  }
+  .naglowek-teksty h1 {
+    margin: 0;
+    max-width: none;
+  }
+  .naglowek-ekranu .pigulka {
+    width: auto;
+    min-width: 260px;
+  }
+
+  /* Kokpit 2 kolumny */
+  .kokpit-siatka {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .kafelek-majatek { grid-column: span 2; }
+  .kafelek-rachunki { grid-column: 1 / -1; }
+  .kafelek-transakcje { grid-column: 1 / -1; }
+
+  .kafelek-rachunki .konta {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    overflow-x: visible;
+    padding: 0;
+  }
+  .kafelek-rachunki .konto {
+    flex: auto;
+  }
+
+  /* Plan 2 kolumny */
+  .kredyt-kolumny,
+  .alokacja-kolumny,
+  .plan-para-modulow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4);
+    align-items: start;
+    padding: 0 var(--s5);
+  }
+  .kredyt-kolumny .karta-modul,
+  .alokacja-kolumny .karta-modul,
+  .plan-para-modulow .karta-modul {
+    margin: var(--s4) 0 0;
+  }
+
+  /* Szuflada jako floating modal */
+  .szuflada {
+    max-width: 640px;
+    border-radius: 24px;
+    bottom: 6vh;
+    max-height: 86vh;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.7);
+    border: 1px solid var(--linia);
+  }
+}
+
+@media (min-width: 1080px) {
+  :root {
+    --szer-ekranu: 1200px;
+  }
+
+  /* Kokpit 3 kolumny */
+  .kokpit-siatka {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .kafelek-majatek { grid-column: span 2; }
+  .kafelek-kredyt { grid-column: span 1; }
+  .kafelek-nadwyzka { grid-column: span 1; }
+  .kafelek-retencja { grid-column: span 1; }
+  .kafelek-platnosci { grid-column: span 1; }
+  .kafelek-rachunki { grid-column: 1 / -1; }
+  .kafelek-transakcje { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1320px) {
+  :root {
+    --szer-ekranu: 1280px;
+  }
+}
+
+
