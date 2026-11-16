@@ -14,13 +14,15 @@ export function generujTransakcje(dzis: Date): Transakcja[] {
   for (let m = 0; m < 4; m++) {
     for (const [dzien, kwota, kontrahent, opis] of CO_MIESIAC) {
       dodaj('demo-1', dataMiesiaca(dzis, m, dzien), kwota, kontrahent, opis);
-      if (kontrahent === 'Oszczędności') dodaj('demo-2', dataMiesiaca(dzis, m, dzien), 1000, 'Konto osobiste', opis);
+      if (kontrahent === 'Oszczędności') {
+        dodaj('demo-2', dataMiesiaca(dzis, m, dzien), Math.abs(kwota), 'Millennium Konto 360°', opis);
+      }
     }
     for (let i = 0; i < 9; i++) {
       const [kontrahent, opis] = ZAKUPY[(i + m * 3) % ZAKUPY.length] ?? ['Sklep', ''];
-      dodaj('demo-1', dataMiesiaca(dzis, m, 1 + ((i * 3 + m * 2) % 27)), -Math.round((18 + ((i * 37 + m * 11) % 140) + (i % 3) * 0.9) * 100) / 100, kontrahent, opis);
+      dodaj('demo-1', dataMiesiaca(dzis, m, 1 + ((i * 3 + m * 2) % 27)), -Math.round((35 + ((i * 47 + m * 19) % 280) + (i % 3) * 0.9) * 100) / 100, kontrahent, opis);
     }
   }
-  dodaj('demo-1', dzisIso, -42.9, 'Biedronka', 'Zakupy spożywcze');
+  dodaj('demo-1', dzisIso, -85.50, 'Lidl', 'Zakupy spożywcze');
   return wynik;
 }
