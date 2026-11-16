@@ -1,7 +1,10 @@
 export type IdKafelkaSystemowego =
   | 'majatek'
+  | 'runway'
   | 'kredyt'
+  | 'podatki'
   | 'nadwyzka'
+  | 'czas_wolnosc'
   | 'rachunki'
   | 'retencja'
   | 'platnosci'

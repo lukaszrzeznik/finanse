@@ -25,10 +25,11 @@ import { DolnyPasek } from './DolnyPasek.tsx';
 import { EdytorKategorii } from './EdytorKategorii.tsx';
 import { FormularzBudzetu } from './FormularzBudzetu.tsx';
 import { FormularzPozycji } from './FormularzPozycji.tsx';
-import { UkladStart } from './UkladStart.tsx';
-import { PanelInteligencji } from './PanelInteligencji.tsx';
-import { PanelKapitalu } from './PanelKapitalu.tsx';
-import { PlanKapitalu } from './PlanKapitalu.tsx';
+import { ArbitrazKredytInwestycje } from './ArbitrazKredytInwestycje.tsx';
+import { obliczRunway } from '../lib/executive/obliczRunway.ts';
+import { obliczPodatkiB2B } from '../lib/executive/obliczPodatkiB2B.ts';
+import { wczytajProfilB2B, zapiszProfilB2B } from '../lib/executive/zarzadzajProfilemB2B.ts';
+import type { ProfilB2B } from '../lib/executive/typy.ts';
 import { PortfelMajatku } from './PortfelMajatku.tsx';
 import { ScenariuszKapitalu } from './ScenariuszKapitalu.tsx';
 import { PrzeplywyKapitalu } from './PrzeplywyKapitalu.tsx';
@@ -47,7 +48,6 @@ import { obliczNetWorth } from '../lib/majatek/obliczNetWorth.ts';
 import { obliczAlokacje } from '../lib/alokacja/obliczAlokacje.ts';
 import { liczKapital } from '../lib/kapital/liczKapital.ts';
 import { kwota } from '../lib/format/kwota.ts';
-import { Hero } from './Hero.tsx';
 import { Konta } from './Konta.tsx';
 import { Lista } from './Lista.tsx';
 import { Nadchodzace } from './Nadchodzace.tsx';
@@ -88,6 +88,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
   const [kokpit, setKokpit] = useState<KonfiguracjaKokpitu>(() => wczytajKokpit());
   const [dostosujOtwarte, setDostosujOtwarte] = useState(false);
   const [rytualOtwarte, setRytualOtwarte] = useState(false);
+  const [profilB2B, setProfilB2B] = useState<ProfilB2B>(() => wczytajProfilB2B());
 
   const saldo = useMemo(() => konta.filter((k) => !wybrane || k.uid === wybrane).reduce((s, k) => s + k.saldo, 0), [konta, wybrane]);
   const widoczne = useMemo(() => (stan?.transakcje ?? []).filter((t) => !wybrane || t.kontoUid === wybrane), [stan, wybrane]);
@@ -107,11 +108,12 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
     const rataKapitalowa = Math.max(0, kredyt.rataMiesieczna - odsetki);
     return obliczAlokacje(transakcjePLN, konta, miesiac, rataKapitalowa);
   }, [transakcjePLN, konta, miesiac, kredyt]);
+  const runway = useMemo(() => obliczRunway(saldo, alokacja.staleKwota, kredyt.rataMiesieczna), [saldo, alokacja.staleKwota, kredyt.rataMiesieczna]);
+  const podatkiB2B = useMemo(() => obliczPodatkiB2B(alokacja.wplywy || 30000, profilB2B), [alokacja.wplywy, profilB2B]);
 
   const poprzedniPelny = analiza.miesiace[4];
   const poWkrotce = wkrotce.length > 0 ? saldo + wkrotce.reduce((s, c) => s + c.kwota, 0) : null;
   const blokada = otwarta !== null || dodawanie || budzetKategorii !== null || ustawieniaOtwarte || edytorKategorii || edycjaKredytu || dostosujOtwarte || rytualOtwarte;
-  const { sekcje } = ustawienia;
 
   return (
     <>
@@ -137,6 +139,10 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
                 netWorth={netWorth}
                 kredyt={kredyt}
                 alokacja={alokacja}
+                runway={runway}
+                podatkiB2B={podatkiB2B}
+                profilB2B={profilB2B}
+                zmienProfilB2B={(p) => { setProfilB2B(p); zapiszProfilB2B(p); }}
                 konta={konta}
                 wybraneKonto={wybrane}
                 wybierzKonto={setWybrane}
@@ -151,6 +157,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
             <div hidden={ekran !== 'analiza'}><PrzeplywyKapitalu kapital={kapital} analiza={analiza}/><EkranAnalizy analiza={analiza} kategorie={wszystkieKategorie} otworzKategorie={id=>{ ustawFiltrKategorii(id); ustawWejscieHistorii(n=>n+1); zmienEkran('transakcje'); }}/></div>
             <div hidden={ekran !== 'plan'} className="ekran-planu-siatka">
               <KredytWidok kredyt={kredyt} otworzEdycje={() => setEdycjaKredytu(true)} />
+              <ArbitrazKredytInwestycje oprocentowanieKredytu={kredyt.oprocentowanieRoczne} />
               <AlokacjaWidok transakcje={transakcjePLN} konta={konta} miesiac={miesiac} kredyt={kredyt} otworzRytual={() => setRytualOtwarte(true)} />
               <div className="plan-para-modulow">
                 <PortfelMajatku />

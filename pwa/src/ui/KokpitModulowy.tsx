@@ -9,6 +9,10 @@ import { KafelekMajatek } from './KafelekMajatek.tsx';
 import { KafelekNadwyzka } from './KafelekNadwyzka.tsx';
 import { KafelekRetencja } from './KafelekRetencja.tsx';
 import { KafelekWlasny } from './KafelekWlasny.tsx';
+import { KartaRunway } from './KartaRunway.tsx';
+import { KartaPodatkiB2B } from './KartaPodatkiB2B.tsx';
+import { FreedomMultiplier } from './FreedomMultiplier.tsx';
+import type { ProfilB2B, WynikPodatkowB2B, WynikRunway } from '../lib/executive/typy.ts';
 import { Konta } from './Konta.tsx';
 import { Lista } from './Lista.tsx';
 import { Nadchodzace } from './Nadchodzace.tsx';
@@ -21,6 +25,10 @@ type Props = {
   netWorth: PodsumowanieNetWorth;
   kredyt: ParametryKredytu;
   alokacja: PodsumowanieAlokacji;
+  runway: WynikRunway;
+  podatkiB2B: WynikPodatkowB2B;
+  profilB2B: ProfilB2B;
+  zmienProfilB2B: (p: ProfilB2B) => void;
   konta: Konto[];
   wybraneKonto: string | null;
   wybierzKonto: (uid: string | null) => void;
@@ -39,6 +47,10 @@ export function KokpitModulowy({
   netWorth,
   kredyt,
   alokacja,
+  runway,
+  podatkiB2B,
+  profilB2B,
+  zmienProfilB2B,
   konta,
   wybraneKonto,
   wybierzKonto,
@@ -73,8 +85,34 @@ export function KokpitModulowy({
             return <KafelekMajatek key={id} netWorth={netWorth} przejdzDoPlanu={przejdzDoPlanu} />;
           }
 
+          if (id === 'runway') {
+            return <KartaRunway key={id} runway={runway} otworzRytual={otworzRytual} />;
+          }
+
           if (id === 'kredyt') {
             return <KafelekKredyt key={id} kredyt={kredyt} przejdzDoPlanu={przejdzDoPlanu} />;
+          }
+
+          if (id === 'podatki') {
+            return (
+              <KartaPodatkiB2B
+                key={id}
+                wynik={podatkiB2B}
+                profil={profilB2B}
+                zmienProfil={zmienProfilB2B}
+              />
+            );
+          }
+
+          if (id === 'czas_wolnosc') {
+            return (
+              <FreedomMultiplier
+                key={id}
+                rataKredytu={kredyt.rataMiesieczna}
+                kosztyBazy={alokacja.staleKwota}
+                dniowkaPoczatkowa={profilB2B.stawkaDniowka}
+              />
+            );
           }
 
           if (id === 'nadwyzka') {
