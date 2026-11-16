@@ -1,3 +1,4 @@
+import type { ProfilKapitalu } from '../kapital/typy.ts';
 import type { DefinicjaKategorii, Regula } from '../kategorie/typy.ts';
 
 export type Gestosc = 'zwarta' | 'standard' | 'luzna';
@@ -6,6 +7,7 @@ export type IdSekcji = 'nadchodzace' | 'podsumowanie' | 'kategorie' | 'lista';
 /** Wszystko, co użytkownik może dostosować. Nowe opcje dodawaj tutaj i w domyslne.ts, z rozsądną wartością domyślną. */
 export type Ustawienia = {
   wersja: 1;
+  kapital: ProfilKapitalu;
   motyw: 'systemowy' | 'jasny' | 'ciemny';
   /** Indywidualne kategorie zapisane na tym urządzeniu. */
   kategoriePozycji: Record<string, string>;

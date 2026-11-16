@@ -14,7 +14,7 @@ export function Konta({ konta, wybrane, wybierz }: Props) {
           <motion.button key={k.uid} type="button" aria-pressed={aktywne} className={aktywne ? 'konto aktywne' : 'konto'}
             whileTap={{ scale: SKALA_PRESS }} transition={PRESS} onClick={() => wybierz(aktywne ? null : k.uid)}>
             <span className="konto-nazwa">{k.nazwa}{k.ibanKoniec ? ` · ${k.ibanKoniec}` : ''}</span>
-            <strong className="liczby">{kwota(k.saldo)}</strong>
+            <strong className="liczby">{kwota(k.saldo,k.waluta)}</strong>
           </motion.button>
         );
       })}

@@ -12,6 +12,7 @@ export const MAX_MNOZNIK = 1.5;
 
 export const DOMYSLNE: Ustawienia = {
   wersja: 1,
+  kapital: {celDochodu:50000,rezerwa:0,inwestycjeProcent:0,celeProcent:0,pozycje:[]},
   motyw: 'systemowy',
   kategoriePozycji: {},
   akcent: null,

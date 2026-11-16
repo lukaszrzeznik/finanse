@@ -59,3 +59,4 @@
   --f-ekran:clamp(27px,7vw,34px); --f-metryka:clamp(25px,6vw,34px);
   --panel-odstep:16px; --tabela-min:370px; --waska-kwota:14px;
 }
+:root { --f-kapital:clamp(30px,9vw,46px); }

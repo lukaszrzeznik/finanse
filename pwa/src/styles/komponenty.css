@@ -257,3 +257,23 @@ textarea { padding:14px; border-radius:var(--r-pole); border:1px solid var(--lin
 .style-motywu button { border-radius:var(--r-pole); text-align:center; }
 .szybki-wpis h2 { padding-right:var(--dotyk); }
 .data-wpisu { font-size:var(--f-drobna); }
+/* Kapitał: główny widok majątku i świadomego podziału wpływów. */
+.kapital-hero { text-align:left; }
+.kapital-hero .saldo { margin-block:var(--s3); font-size:var(--f-kapital); overflow-wrap:anywhere; }
+.kapital-hero > .cichy:last-of-type { margin-top:var(--s3); font-size:var(--f-drobna); }
+.kapital-podzial { display:grid; gap:var(--s3); }
+.kapital-podzial > div { display:flex; align-items:baseline; justify-content:space-between; gap:var(--s3); padding-block:var(--s2); border-bottom:1px solid var(--linia); }
+.kapital-podzial span { min-width:0; font-size:var(--f-drobna); color:var(--cichy); }
+.kapital-podzial b { flex:none; font-size:var(--f-baza); }
+.postep-kapitalu { width:100%; height:var(--s2); accent-color:var(--akcent); margin-block:var(--s3); border:0; border-radius:var(--r-pigulka); overflow:hidden; }
+.postep-kapitalu::-webkit-progress-bar { background:var(--linia); }
+.postep-kapitalu::-webkit-progress-value { background:var(--akcent); border-radius:var(--r-pigulka); }
+.postep-kapitalu::-moz-progress-bar { background:var(--akcent); }
+.plan-kapitalu { margin-top:var(--s5); }
+.plan-kapitalu .suwak span { flex-wrap:wrap; gap:var(--s2); }
+.pozycje-majatku { margin-block:var(--s4); }
+.pozycje-majatku .wiersz { padding-inline:0; }
+.wynik-scenariusza { border-top:1px solid var(--linia); padding-top:var(--s4); }
+.budzety-szczegoly > summary { margin:var(--s5); min-height:var(--dotyk); cursor:pointer; color:var(--akcent-tekst); }
+@media(max-width:360px){ .kapital-podzial > div { flex-direction:column; gap:var(--s1); } }
+.kapital-metryki { grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); }

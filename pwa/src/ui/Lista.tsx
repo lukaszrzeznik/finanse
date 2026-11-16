@@ -31,7 +31,7 @@ export function Lista({ lista, konta, otworz }: Props) {
                   <button type="button" className="wiersz" onClick={() => otworz(t)}>
                     <span className="awatar" aria-hidden="true">{(t.kontrahent || '?').slice(0, 1).toUpperCase()}</span>
                     <span className="opis"><b>{t.kontrahent || ustawienia.kategorie.find(k=>k.id===t.kategoriaId)?.nazwa || 'Transakcja'}</b><small>{wlasny ? 'Przelew własny' : czyReczna(t) ? `Gotówka${t.opis ? ` · ${t.opis}` : ''}` : t.opis}</small></span>
-                    <span className={wlasny || t.kwota < 0 ? 'kwota liczby' : 'kwota plus liczby'}>{t.kwota > 0 ? '+' : ''}{kwota(t.kwota)}</span>
+                    <span className={wlasny || t.kwota < 0 ? 'kwota liczby' : 'kwota plus liczby'}>{t.kwota > 0 ? '+' : ''}{kwota(t.kwota,konta.find(k=>k.uid===t.kontoUid)?.waluta ?? 'PLN')}</span>
                   </button>
                 </li>
               );

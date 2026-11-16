@@ -13,7 +13,7 @@ export function generujTransakcje(dzis: Date): Transakcja[] {
   };
   for (let m = 0; m < 4; m++) {
     for (const [dzien, kwota, kontrahent, opis] of CO_MIESIAC) {
-      dodaj('demo-1', dataMiesiaca(dzis, m, dzien), kwota, kontrahent, opis);
+      dodaj('demo-1', dataMiesiaca(dzis, m, dzien), opis === 'Wynagrodzenie' ? 25000-m*1500 : kwota, kontrahent, opis);
       if (kontrahent === 'Oszczędności') dodaj('demo-2', dataMiesiaca(dzis, m, dzien), 1000, 'Konto osobiste', opis);
     }
     for (let i = 0; i < 9; i++) {

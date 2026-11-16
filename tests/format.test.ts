@@ -28,3 +28,8 @@ test('odmiana "słowo": 1, 2-4, 5+, nastki i 22', () => {
   assert.equal(liczbaSlow(22), '22 słowa');
   assert.equal(liczbaSlow(0), '0 słów');
 });
+
+test('kwota zachowuje walutę rachunku zamiast podpisywać EUR jako złote', () => {
+ assert.match(kwota(100,'EUR'),/EUR|€/);
+ assert.doesNotMatch(kwota(100,'EUR'),/zł/);
+});

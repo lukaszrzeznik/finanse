@@ -5,13 +5,14 @@ import type { DefinicjaKategorii, IdKategorii } from '../lib/kategorie/typy.ts';
 
 type Props = {
   t: Transakcja;
+  waluta?: string;
   usun?: () => Promise<boolean>;
   /** Wybór kategorii; undefined = pozycja bez kategorii (wpływ, przelew własny). */
   kategoria?: { lista: DefinicjaKategorii[]; aktualna: IdKategorii; zmien: (id: IdKategorii) => void };
 };
 
 /** Szczegóły transakcji; zmiana kategorii zapamiętuje regułę dla kontrahenta; ręczne pozycje można usunąć (dwa kroki). */
-export function Szczegoly({ t, usun, kategoria }: Props) {
+export function Szczegoly({ t, usun, kategoria, waluta = 'PLN' }: Props) {
   const [pewny, setPewny] = useState(false);
   const [blad, setBlad] = useState(false);
   const [zapamietano, setZapamietano] = useState('');
@@ -31,7 +32,7 @@ export function Szczegoly({ t, usun, kategoria }: Props) {
   return (
     <div className="szczegoly">
       <p className="cichy">{t.kontrahent || 'Transakcja'}</p>
-      <h2 className={t.kwota < 0 ? 'liczby' : 'plus liczby'}>{kwota(t.kwota)}</h2>
+      <h2 className={t.kwota < 0 ? 'liczby' : 'plus liczby'}>{kwota(t.kwota,waluta)}</h2>
       <dl><dt>Opis</dt><dd>{t.opis || '—'}</dd><dt>Data</dt><dd>{t.data}</dd><dt>Status</dt><dd>{t.status || '—'}</dd></dl>
       {kategoria && (
         <label className="pole-tekstowe">

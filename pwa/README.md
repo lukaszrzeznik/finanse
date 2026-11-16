@@ -19,3 +19,6 @@ Nawigacja: `#start`, `#transakcje`, `#analiza`, `#plan`. Wybrany miesiąc jest w
 
 ## Personalizacja i szybkie wpisy
 Ustawienia pozwalają wybrać jasny, ciemny lub systemowy motyw oraz presety Liquid Glass, Ocean, Lawenda i Minimal. Kategorie ręcznych wydatków wybiera się bez wpisywania nazwy sklepu; ostatnie wpisy można powtórzyć jednym przyciskiem. Indywidualne kategorie są przechowywane w ustawieniach tej przeglądarki i nie są jeszcze synchronizowane między urządzeniami. Schemat bankowy i integracja Open Banking pozostają bez zmian.
+
+## Kapitał i rozwój
+Start pokazuje ujęty majątek netto w PLN i osobno przepływy wybranego miesiąca. Plan pozwala zapisać cel wpływów, rezerwę, proporcje alokacji i ręczne aktywa/zobowiązania poza saldami kont. Scenariusz jest prostym rachunkiem przy stałych założeniach, bez przewidywania zwrotów. Profil i wyceny są zapisywane lokalnie w tej przeglądarce. Demo zawiera fikcyjne wpływy25tys. zł w bieżącym miesiącu.
