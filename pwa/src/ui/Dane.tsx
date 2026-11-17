@@ -72,6 +72,9 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
                 celOszczedzania={ustawienia.celOszczedzania}
                 otworzNaDzis={() => otworz('naDzis')}
                 zmiany={zmiany}
+                analiza={analiza}
+                kategorie={kategorieMiesiaca}
+                otworzKategorie={(id) => { ustawFiltrKategorii(id); ustawWejscieHistorii((n) => n + 1); zmienEkran('transakcje'); }}
                 koperty={koperty}
                 tempoMiesiaca={tempo.udzial}
                 edytujBudzet={(kategoria) => ustawSzuflade({ rodzaj: 'budzet', kategoria })}

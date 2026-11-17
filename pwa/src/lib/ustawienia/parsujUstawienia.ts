@@ -34,7 +34,7 @@ export function parsujUstawienia(surowe: unknown): Ustawienia {
     horyzontNadchodzacych: HORYZONTY.find((h) => h === surowe.horyzontNadchodzacych) ?? DOMYSLNE.horyzontNadchodzacych,
     kategorie: parsujKategorie(surowe.kategorie),
     reguly: parsujReguly(surowe.reguly),
-    gotowka: surowe.gotowka === true,
+    gotowka: typeof surowe.gotowka === 'boolean' ? surowe.gotowka : DOMYSLNE.gotowka,
     celRetencji: ogranicz(surowe.celRetencji, 1, DOMYSLNE.celRetencji),
     podzialRytualu: parsujPodzialRytualu(surowe.podzialRytualu),
     celOszczedzania: ogranicz(surowe.celOszczedzania, MAX_CEL_OSZCZEDZANIA, DOMYSLNE.celOszczedzania),

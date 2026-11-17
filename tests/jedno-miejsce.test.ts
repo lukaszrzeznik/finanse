@@ -75,5 +75,5 @@ test('układ Startu: kafelek nieznany w zapisie dostaje domyślną widoczność 
   const k = parsujKokpit({ kolejnosc: ['na_dzis', 'rachunki'], ukryte: ['rachunki'], wlasne: [] });
   assert.ok(k.ukryte.includes('rachunki'));
   assert.ok(k.ukryte.includes('subskrypcje'));
-  assert.ok(!k.ukryte.includes('koperty') && !k.ukryte.includes('na_dzis'));
+  assert.ok(!k.ukryte.includes('kategorie') && !k.ukryte.includes('majatek'));
 });

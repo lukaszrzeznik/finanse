@@ -13,7 +13,13 @@ import type { WierszBudzetu } from '../lib/budzety/typy.ts';
 import type { IdKategorii } from '../lib/kategorie/typy.ts';
 import { KafelekKoperty } from './KafelekKoperty.tsx';
 import { KafelekSubskrypcje } from './KafelekSubskrypcje.tsx';
+import type { AnalizaMiesiecy } from '../lib/analiza/typy.ts';
+import type { WierszKategorii } from '../lib/kategorie/typy.ts';
+import { KafelekCashflow } from './KafelekCashflow.tsx';
+import { KafelekKategorie } from './KafelekKategorie.tsx';
 import { KafelekNaDzis } from './KafelekNaDzis.tsx';
+import { PasekAkcjiStartu } from './PasekAkcjiStartu.tsx';
+import { UkryteKafelki } from './UkryteKafelki.tsx';
 import { RamkaEdycji } from './RamkaEdycji.tsx';
 import { KafelekKredyt } from './KafelekKredyt.tsx';
 import { KafelekMajatek } from './KafelekMajatek.tsx';
@@ -35,6 +41,9 @@ type Props = {
   celOszczedzania: number;
   otworzNaDzis: () => void;
   zmiany: ZmianyOkresow;
+  analiza: AnalizaMiesiecy;
+  kategorie: WierszKategorii[];
+  otworzKategorie: (kategoria: IdKategorii) => void;
   koperty: WierszBudzetu[];
   tempoMiesiaca: number;
   edytujBudzet: (kategoria: IdKategorii | null) => void;
@@ -67,6 +76,9 @@ export function KokpitModulowy({
   celOszczedzania,
   otworzNaDzis,
   zmiany,
+  analiza,
+  kategorie,
+  otworzKategorie,
   koperty,
   tempoMiesiaca,
   edytujBudzet,
@@ -98,24 +110,7 @@ export function KokpitModulowy({
 
   return (
     <div className="kokpit-modulowy">
-      <div className="kokpit-pasek-akcji">
-        <span className="cichy">{edycja ? 'Przesuń lub ukryj kafelki' : ''}</span>
-        <div className="kokpit-akcje-prawa">
-          {!edycja && otworzRytual && widoczne.includes('runway') && (
-            <button type="button" className="link akcent drobny" onClick={otworzRytual}>
-              ⚡ Rytuał Wypłaty
-            </button>
-          )}
-          {edycja && (
-            <button type="button" className="link drobny" onClick={otworzDostosuj}>
-              + Własny kafelek
-            </button>
-          )}
-          <button type="button" className="link drobny" onClick={() => ustawEdycje(!edycja)}>
-            {edycja ? 'Gotowe' : 'Edytuj układ'}
-          </button>
-        </div>
-      </div>
+      <PasekAkcjiStartu edycja={edycja} przelacz={() => ustawEdycje(!edycja)} rytual={widoczne.includes('runway') ? otworzRytual : undefined} wlasny={otworzDostosuj} />
 
       <div className="kokpit-siatka">
         {widoczne.map((id, i) => {
@@ -123,6 +118,10 @@ export function KokpitModulowy({
           if (id === 'na_dzis') {
             return <KafelekNaDzis key={id} wynik={naDzis} celOszczedzania={celOszczedzania} otworzUstawienia={otworzNaDzis} />;
           }
+
+          if (id === 'kategorie') return <KafelekKategorie key={id} wiersze={kategorie} otworz={otworzKategorie} />;
+
+          if (id === 'cashflow') return <KafelekCashflow key={id} wplywy={analiza.biezacy.wplywy} wydatki={analiza.biezacy.wydatki} bilans={analiza.biezacy.bilans} stopa={analiza.stopaOszczedzania} zmiana={zmiany.mm?.bilans ?? null} />;
 
           if (id === 'koperty') {
             return <KafelekKoperty key={id} wiersze={koperty} tempo={tempoMiesiaca} edytuj={edytujBudzet} />;
@@ -184,7 +183,7 @@ export function KokpitModulowy({
 
           if (id === 'rachunki') return <KafelekRachunki key={id} konta={konta} wybrane={wybraneKonto} wybierz={wybierzKonto} />;
 
-          if (id === 'platnosci') return <KafelekPlatnosci key={id} wkrotce={wkrotce} />;
+          if (id === 'platnosci') return <KafelekPlatnosci key={id} wkrotce={wkrotce} cykliczne={wszystkieCykliczne} />;
 
           if (id === 'transakcje') return <KafelekTransakcje key={id} ostatnie={ostatnie} konta={konta} otworz={otworzTransakcje} wszystkie={przejdzDoTransakcji} />;
 
@@ -211,19 +210,7 @@ export function KokpitModulowy({
         })}
       </div>
 
-      {edycja && ukryte.length > 0 && (
-        <div className="kafelki-ukryte">
-          <span className="cichy">Ukryte, dotknij aby dodać</span>
-          <div className="kafelki-ukryte-lista">
-            {ukryte.map((id) => (
-              <button key={id} type="button" className="odznaka-drobna" onClick={() => zmienKonfiguracje(przelaczKafelek(konfiguracja, id, true))}>
-                + {nazwa(id)}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
+      {edycja && <UkryteKafelki ukryte={ukryte} nazwa={nazwa} dodaj={(id) => zmienKonfiguracje(przelaczKafelek(konfiguracja, id, true))} />}
     </div>
   );
 }

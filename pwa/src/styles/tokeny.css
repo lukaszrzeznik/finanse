@@ -5,6 +5,8 @@
   --tlo:#080A0F; --karta:#121622; --karta2:#181F2E; --linia:rgba(255,255,255,0.08); --tekst:#F8FAFC; --cichy:#94A3B8;
   --akcent-tekst:var(--akcent); --akcent:#A3E635; --na-akcencie:#080A0F; --plus:#34D399; --minus:#F87171; --ostrzezenie:#FBBF24; --zaslona:rgba(0,0,0,.7);
   --swiatlo:255,255,255; --cien:0,0,0;
+  /* kolory kategorii (wykres kołowy i legenda) */
+  --kat-1:#A3E635; --kat-2:#38BDF8; --kat-3:#F472B6; --kat-4:#FBBF24; --kat-5:#818CF8; --kat-6:#34D399; --kat-7:#FB923C; --kat-8:#94A3B8;
   /* promienie: karty 16, pola 10, pigułki pełne, szuflada 24, kreska 5 */
   --r-karta:16px; --r-pole:10px; --r-pigulka:999px; --r-szuflada:24px; --r-kreska:5px; --r-kolo:50%;
   /* odstępy (skala 4) */

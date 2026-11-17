@@ -4,3 +4,5 @@ export type DefinicjaKategorii = { id: IdKategorii; nazwa: string; slowa: string
 /** Reguła z poprawki użytkownika: kontrahent (znormalizowany) -> kategoria. Ma pierwszeństwo przed słowami kluczowymi. */
 export type Regula = { kontrahent: string; kategoria: IdKategorii };
 export type WierszKategorii = { kategoria: IdKategorii; nazwa: string; suma: number; udzial: number };
+/** Wycinek wykresu kołowego; kategoria = null dla zbiorczych "Pozostałe". */
+export type WierszKola = { klucz: string; nazwa: string; suma: number; udzial: number; kategoria: IdKategorii | null };

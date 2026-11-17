@@ -1,5 +1,7 @@
 export type IdKafelkaSystemowego =
   | 'na_dzis'
+  | 'kategorie'
+  | 'cashflow'
   | 'koperty'
   | 'subskrypcje'
   | 'majatek'

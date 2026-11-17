@@ -35,7 +35,7 @@ export type Ustawienia = {
   /** Własne kategorie (kolejność = priorytet dopasowania) i reguły nauczone z poprawek. */
   kategorie: DefinicjaKategorii[];
   reguly: Regula[];
-  /** Ręczne wpisy gotówkowe (konto Gotówka i przycisk wpisu). Domyślnie wyłączone: bank i tak czyta resztę. */
+  /** Ręczne wpisy gotówkowe (konto Gotówka i przycisk wpisu). Domyślnie włączone, żeby Gotówka była widoczna obok kont. */
   gotowka: boolean;
   /** Ułamek przychodu odkładany co miesiąc; reszta daje dzienny limit w kafelku "Na dziś". */
   celOszczedzania: number;

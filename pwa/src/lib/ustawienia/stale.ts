@@ -39,7 +39,7 @@ export const DOMYSLNE: Ustawienia = {
   horyzontNadchodzacych: 14,
   kategorie: KATEGORIE_DOMYSLNE,
   reguly: [],
-  gotowka: false,
+  gotowka: true,
   celOszczedzania: DOMYSLNY_CEL_OSZCZEDZANIA,
   celRetencji: DOMYSLNY_CEL_RETENCJI,
   podzialRytualu: DOMYSLNY_PODZIAL_RYTUALU,
