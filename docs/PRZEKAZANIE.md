@@ -27,15 +27,21 @@ Podpis zapytań do Enable Banking: JWT RS256 (`kid` = id aplikacji, `iss` = `ena
 ## 4. Co jest zrobione
 - Konto Enable Banking, aplikacja zarejestrowana i aktywna, konto Millennium podpięte w panelu EB (to NIE jest sesja API, patrz pułapki).
 - Baza `finanse`: wgrana tylko funkcja `public.ping()` (migracja `20261115120000_ping.sql`).
-- **Wdrożone 15.11.2026** na projekt `finanse`: migracja `bank` (tabele, RLS; audyt = 0 wierszy), funkcje Edge `bank-start`, `bank-callback`, `bank-sync` (`verify_jwt = false`), sekrety funkcji `EB_APP_ID`, `EB_PRIVATE_KEY`, `ADMIN_TOKEN` (ustawione przez właściciela; wartości widać tylko po stronie właściciela). Przetestowane: odmowy bez tokenu (401), zły state w callbacku (400), `bank-start` z tokenem zwraca prawdziwy adres logowania Enable Banking (podpis kluczem z sekretów jest akceptowany). **Nie przetestowane na prawdziwych danych**: `bank-callback` po zalogowaniu w banku i `bank-sync`. Tabele są puste, nikt jeszcze nie logował się w banku przez `bank-start`.
+- **Wdrożone 15.11.2026** na projekt `finanse`: migracja `bank` (tabele, RLS; audyt = 0 wierszy), funkcje Edge `bank-start`, `bank-callback`, `bank-sync` (`verify_jwt = false`), sekrety funkcji `EB_APP_ID`, `EB_PRIVATE_KEY`, `ADMIN_TOKEN` (ustawione przez właściciela; wartości widać tylko po stronie właściciela). Przetestowane: odmowy bez tokenu (401), zły state w callbacku (400), `bank-start` z tokenem zwraca prawdziwy adres logowania Enable Banking (podpis kluczem z sekretów jest akceptowany). **Nie przetestowane na prawdziwych danych**: `bank-callback` po zalogowaniu w banku i `bank-sync`. (Stan z 15.11. Od 17.11.2026 właściciel zalogował się w banku, pierwszy `bank-sync` przeszedł: 1 konto, 481 transakcji z 90 dni, dane demo usunięte.)
 - Strony prawne i strona startowa wdrożone na Vercel (źródła w `web/`).
 - Dzienny ping utrzymujący obie bazy właściciela przy życiu: workflow `ping-supabase` w **innym repo** (`lukaszrzeznik/rozliczenia-kb`, `.github/workflows/ping.yml`). Patrz pułapki.
+
+## Harmonogram synchronizacji (17.11.2026)
+- Migracja `20261117180000_cron_bank_sync.sql`: funkcja `public.uruchom_bank_sync()` (security definer, brak dostępu dla anon/authenticated) woła `bank-sync` przez `pg_net`, trzy joby `pg_cron`: `bank-sync-rano` (06:00 UTC), `bank-sync-poludnie` (13:00), `bank-sync-wieczor` (20:00). Odstępy 7 h, 7 h, 10 h; limit 4 odczytów na dobę zostawia 1 na ręczne odświeżenie.
+- Token `ADMIN_TOKEN` leży w Vault pod nazwą `admin_token_sync` (nie w repo, nie w komendzie crona). **Rotacja tokenu = zmiana w dwóch miejscach**: sekret funkcji Edge `ADMIN_TOKEN` oraz sekret Vault (`vault.update_secret`). Po rotacji w jednym miejscu cron dostanie 401 po cichu.
+- Odmowa z `bank-sync` (429 odstęp/limit) nie zużywa budżetu odczytów. Ręczny odczyt przesuwa najbliższy cron (musi minąć 6 h).
+- Wynik uruchomień: `select * from net._http_response order by id desc;` (czyszczone po kilku godzinach), `select * from cron.job_run_details order by start_time desc;` i `bank_sync_log`. **Brak alertu**: sprawdź, czy `bank_sync_log` ma wpis `ok` z ostatnich 24 h, i wygasła zgoda (ok. 13.05.2027) da ciche błędy.
 
 ## 5. Co zostało do zrobienia (kolejność)
 1. Dostęp do wszystkiego z sekcji 7 (zgoda właściciela). **Kroki 2-4 (sekrety, migracja, funkcje) są już zrobione, patrz sekcja 4.**
 5. `POST bank-start` -> otwórz zwrócony `url` -> zaloguj się w Millennium (**robi właściciel**, hasła do banku nikt inny nie zna) -> sprawdź tabele `bank_sesje` i `konta`.
 6. `POST bank-sync` -> sprawdź `konta.saldo` i `transakcje`. **Nie wołaj częściej niż 4x na dobę.**
-7. Harmonogram: `pg_cron` albo workflow GitHub, 1-2 razy na dobę wołający `bank-sync` (nagłówek `x-admin-token` z sekretu).
+7. ~~Harmonogram~~ **zrobione 17.11.2026**: `pg_cron` 3 razy na dobę (06:00, 13:00, 20:00 UTC), patrz „Harmonogram synchronizacji” niżej.
 8. Frontend: strona do podglądu sald i transakcji. Odczyt przez zalogowanego właściciela z politykami RLS (obecnie brak polityk, brak logowania w projekcie). Wygląd i zakres to decyzja właściciela.
 9. Pamiętaj o odnowieniu zgody (sekcja 8).
 
