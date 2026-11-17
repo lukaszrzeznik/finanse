@@ -62,3 +62,16 @@
   --panel-odstep:16px; --tabela-min:370px; --waska-kwota:14px;
 }
 :root { --f-kapital:clamp(30px,9vw,46px); }
+
+/* Wspólne wykończenie powierzchni i sterowania; motywy nadal korzystają z ustawień. */
+:root {
+  --r-karta:22px; --r-pole:14px; --r-szuflada:28px;
+  --f-kicker:11px; --f-hero:clamp(32px,5vw,54px); --f-panel:24px;
+  --cien-karty:0 2px 8px rgba(var(--cien),.08);
+  --cien-panelu:0 24px 100px rgba(var(--cien),.32);
+  --powierzchnia:color-mix(in srgb,var(--karta) 96%,var(--tekst));
+  --powierzchnia-hover:color-mix(in srgb,var(--karta2) 92%,var(--tekst));
+  --obrys-akcentu:color-mix(in srgb,var(--akcent) 28%,var(--linia));
+  --szuflada-szer:680px; --szuflada-wys:88dvh; --probka:32px;
+  --prasa:.98; --suwak-tor:4px; --suwak-kciuk:18px;
+}

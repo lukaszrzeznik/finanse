@@ -112,7 +112,7 @@ export function KokpitModulowy({
     <div className="kokpit-modulowy">
       <PasekAkcjiStartu edycja={edycja} przelacz={() => ustawEdycje(!edycja)} rytual={widoczne.includes('runway') ? otworzRytual : undefined} wlasny={otworzDostosuj} />
 
-      <div className="kokpit-siatka">
+      <div className={edycja ? "kokpit-siatka kokpit-siatka-edycja" : "kokpit-siatka"}>
         {widoczne.map((id, i) => {
           const zawartosc = (() => {
           if (id === 'na_dzis') {

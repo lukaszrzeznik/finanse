@@ -30,8 +30,10 @@ export function EkranAnalizy({ transakcje, konta }: Props) {
       <NawigatorOkresu gran={gran} zmienGran={(g) => { ustawGran(g); ustawWstecz(0); }} etykieta={analiza.etykieta}
         poprzedni={() => ustawWstecz((n) => n + 1)} nastepny={wstecz > 0 ? () => ustawWstecz((n) => n - 1) : null} />
       <ZestawienieOkresu zestawienie={analiza.zestawienie} gran={gran} />
+      <div className="analiza-szczegoly">
       <KierunekOkresow seria={analiza.seria} kierunek={analiza.kierunek} />
       <CoSieZmienilo rozjazdy={analiza.rozjazdy} ruchy={analiza.ruchy} />
+      </div>
     </>
   );
 }
