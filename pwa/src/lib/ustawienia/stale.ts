@@ -1,11 +1,11 @@
-import { parsujUklad } from './uklad.ts';
+import { PRESET_MINIMALNY } from '../kafelki/presety.ts';
+import { DOMYSLNY_PROFIL_B2B } from '../executive/stale.ts';
 import { parsujPreferencjeAI } from '../inteligencja/parsujPreferencjeAI.ts';
 import { KATEGORIE_DOMYSLNE } from '../kategorie/domyslne.ts';
 import { DOMYSLNY_CEL_OSZCZEDZANIA } from '../naDzis/stale.ts';
-import type { IdSekcji, Gestosc, Ustawienia } from './typy.ts';
+import type { Gestosc, Ustawienia } from './typy.ts';
 
 export const KLUCZ_USTAWIEN = 'finanse.ustawienia';
-export const SEKCJE: [IdSekcji, string][] = [['nadchodzace', 'Nadchodzące płatności'], ['podsumowanie', 'Podsumowanie miesiąca'], ['kategorie', 'Rezerwa i płynność'], ['lista', 'Lista transakcji']];
 export const GESTOSCI: [Gestosc, string][] = [['zwarta', 'Zwarta'], ['standard', 'Standard'], ['luzna', 'Luźna']];
 export const MNOZNIK_GESTOSCI: Record<Gestosc, number> = { zwarta: 0.85, standard: 1, luzna: 1.15 };
 export const HORYZONTY = [7, 14, 30, 60];
@@ -23,8 +23,10 @@ export const STYLE_MOTYWU: [string, Pick<Ustawienia, 'akcent' | 'aura' | 'szklo'
 
 export const DOMYSLNE: Ustawienia = {
   wersja: 1,
-  ukladStart: parsujUklad(null),
-  ukryteBloki: [],
+  kokpit: PRESET_MINIMALNY,
+  kredyt: null,
+  profilB2B: DOMYSLNY_PROFIL_B2B,
+  rytual: null,
   inteligencja: parsujPreferencjeAI(null),
   kapital: {celDochodu:50000,rezerwa:0,inwestycjeProcent:0,celeProcent:0,pozycje:[]},
   motyw: 'systemowy',
@@ -33,7 +35,6 @@ export const DOMYSLNE: Ustawienia = {
   aura: 1,
   szklo: 1,
   gestosc: 'standard',
-  sekcje: { nadchodzace: true, podsumowanie: true, kategorie: true, lista: true },
   horyzontNadchodzacych: 14,
   kategorie: KATEGORIE_DOMYSLNE,
   reguly: [],

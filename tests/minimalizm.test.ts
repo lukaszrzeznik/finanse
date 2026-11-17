@@ -100,11 +100,11 @@ import { czyPustyKredyt } from '../pwa/src/lib/kredyt/czyPustyKredyt.ts';
 import { obliczRate } from '../pwa/src/lib/kredyt/obliczRate.ts';
 import { DOMYSLNY_KREDYT, PUSTY_KREDYT } from '../pwa/src/lib/kredyt/stale.ts';
 import { symulujNadplate } from '../pwa/src/lib/kredyt/symulujNadplate.ts';
-import { wczytajKredyt } from '../pwa/src/lib/kredyt/wczytajKredyt.ts';
+import { wybierzKredyt } from '../pwa/src/lib/kredyt/wybierzKredyt.ts';
 
 test('kredyt: w trybie rzeczywistym domyślnie pusty (bez zmyślonych liczb), w demo przykładowy', () => {
-  assert.equal(wczytajKredyt(false), PUSTY_KREDYT);
-  assert.equal(wczytajKredyt(true), DOMYSLNY_KREDYT);
+  assert.equal(wybierzKredyt(null, false), PUSTY_KREDYT);
+  assert.equal(wybierzKredyt(null, true), DOMYSLNY_KREDYT);
   assert.equal(czyPustyKredyt(PUSTY_KREDYT), true);
   assert.equal(czyPustyKredyt(DOMYSLNY_KREDYT), false);
 });

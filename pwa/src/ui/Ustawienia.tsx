@@ -1,15 +1,15 @@
-// Ekran ustawień (szuflada): wygląd, układ ekranu głównego i parametry analizy. Zmiany działają od razu i są zapamiętywane.
+// Centrum sterowania (szuflada): wygląd, ekran główny, pieniądze, kategorie, AI. Wszystko zapisuje się w jednym miejscu (ustawienia). Zmiany działają od razu i są zapamiętywane.
 import { UstawieniaInteligencji } from './UstawieniaInteligencji.tsx';
 import { useUstawienia } from '../hooks/useUstawienia.ts';
+import { MAX_CEL_OSZCZEDZANIA } from '../lib/naDzis/stale.ts';
 import { GESTOSCI, HORYZONTY, MAX_MNOZNIK, STYLE_MOTYWU } from '../lib/ustawienia/stale.ts';
-import { PrzelacznikiSekcji } from './PrzelacznikiSekcji.tsx';
 import { Segmenty } from './Segmenty.tsx';
 import { Suwak } from './Suwak.tsx';
 import { WyborAkcentu } from './WyborAkcentu.tsx';
 
-type Props = { edytujKategorie: () => void; dostosujKokpit: () => void; presetKokpitu: (p: 'minimalny' | 'pelny') => void };
+type Props = { edytujKategorie: () => void; dostosujKokpit: () => void; presetKokpitu: (p: 'minimalny' | 'pelny') => void; otworzKredyt: () => void };
 
-export function Ustawienia({ edytujKategorie, dostosujKokpit, presetKokpitu }: Props) {
+export function Ustawienia({ edytujKategorie, dostosujKokpit, presetKokpitu, otworzKredyt }: Props) {
   const { ustawienia: u, zmien, resetuj, synchronizacja } = useUstawienia();
   return (
     <div className="formularz ustawienia">
@@ -32,9 +32,11 @@ export function Ustawienia({ edytujKategorie, dostosujKokpit, presetKokpitu }: P
         <button type="button" onClick={() => presetKokpitu('pelny')}>Pełny</button>
       </div>
       <button type="button" className="glowny" onClick={dostosujKokpit}>Dostosuj kafelki</button>
+      <h3 className="podtytul">Pieniądze</h3>
+      <Suwak etykieta="Cel oszczędzania (część przychodu)" wartosc={u.celOszczedzania} max={MAX_CEL_OSZCZEDZANIA} zmien={(celOszczedzania) => zmien({ celOszczedzania })} />
+      <button type="button" className="glowny" onClick={otworzKredyt}>Kredyt i nieruchomość</button>
       <h3 className="podtytul">Gotówka</h3>
       <ul className="sekcje-lista"><li><label><span>Ręczne wpisy gotówkowe</span><input type="checkbox" role="switch" checked={u.gotowka} onChange={(e) => zmien({ gotowka: e.target.checked })} /></label></li></ul>
-      <details className="szczegoly-wpisu"><summary>Skróty wewnątrz widżetów</summary><PrzelacznikiSekcji sekcje={u.sekcje} zmien={(id, widoczna) => zmien({ sekcje: { ...u.sekcje, [id]: widoczna } })}/></details>
       <h3 className="podtytul">Kategorie</h3>
       <button type="button" className="glowny" onClick={edytujKategorie}>Edytuj kategorie ({u.kategorie.length})</button>
       <UstawieniaInteligencji/>

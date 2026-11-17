@@ -2,8 +2,7 @@ import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { kwota } from '../lib/format/kwota.ts';
 import { obliczRytual } from '../lib/alokacja/obliczRytual.ts';
-import { wczytajRytual } from '../lib/alokacja/wczytajRytual.ts';
-import { zapiszRytual } from '../lib/alokacja/zapiszRytual.ts';
+import { useUstawienia } from '../hooks/useUstawienia.ts';
 import type { ParametryKredytu } from '../lib/kredyt/typy.ts';
 
 type Props = {
@@ -14,6 +13,7 @@ type Props = {
 const PRESETY_WPLYWU = [20000, 25000, 30000, 35000, 40000];
 
 export function RytualWyplaty({ kredyt, zamknij }: Props) {
+  const { zmien } = useUstawienia();
   const [wplyw, setWplyw] = useState<number>(30000);
   const [kosztyBazy, setKosztyBazy] = useState<number>(8500);
   const [procentNadplaty, setProcentNadplaty] = useState<number>(50);
@@ -28,14 +28,14 @@ export function RytualWyplaty({ kredyt, zamknij }: Props) {
   const zatwierdzAlokacje = () => {
     const dzis = new Date();
     const miesiac = dzis.toISOString().slice(0, 7);
-    zapiszRytual({
+    zmien({ rytual: {
       dataZatwierdzenia: dzis.toISOString(),
       miesiac,
       wplyw: wynik.wplyw,
       nadplataKredytu: wynik.nadplataKredytu,
       inwestycjePoduszka: wynik.inwestycjePoduszka,
       portfelWolny: wynik.portfelWolny,
-    });
+    } });
     setZapisanoKomunikat(true);
     setTimeout(() => {
       setZapisanoKomunikat(false);

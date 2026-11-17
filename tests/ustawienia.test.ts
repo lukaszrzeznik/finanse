@@ -9,14 +9,12 @@ test('śmieci i brak danych dają ustawienia domyślne', () => {
 });
 
 test('poprawne pola są zachowane, błędne wracają do domyślnych (każde osobno)', () => {
-  const u = parsujUstawienia({ akcent: '#112233', aura: 0.5, szklo: 'dużo', gestosc: 'luzna', horyzontNadchodzacych: 30, sekcje: { lista: false, kategorie: 'tak' } });
+  const u = parsujUstawienia({ akcent: '#112233', aura: 0.5, szklo: 'dużo', gestosc: 'luzna', horyzontNadchodzacych: 30 });
   assert.equal(u.akcent, '#112233');
   assert.equal(u.aura, 0.5);
   assert.equal(u.szklo, DOMYSLNE.szklo);
   assert.equal(u.gestosc, 'luzna');
   assert.equal(u.horyzontNadchodzacych, 30);
-  assert.equal(u.sekcje.lista, false);
-  assert.equal(u.sekcje.kategorie, true);
 });
 
 test('akcent musi być #RRGGBB, mnożniki są ograniczone, nieznany horyzont wraca do domyślnego', () => {

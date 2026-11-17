@@ -1,16 +1,23 @@
-import type { BlokStart } from './uklad.ts';
+import type { ZapisanyRytual } from '../alokacja/typy.ts';
+import type { ProfilB2B } from '../executive/typy.ts';
+import type { KonfiguracjaKokpitu } from '../kafelki/typy.ts';
+import type { ParametryKredytu } from '../kredyt/typy.ts';
 import type { PreferencjeAI } from '../inteligencja/typy.ts';
 import type { ProfilKapitalu } from '../kapital/typy.ts';
 import type { DefinicjaKategorii, Regula } from '../kategorie/typy.ts';
 
 export type Gestosc = 'zwarta' | 'standard' | 'luzna';
-export type IdSekcji = 'nadchodzace' | 'podsumowanie' | 'kategorie' | 'lista';
 
 /** Wszystko, co użytkownik może dostosować. Nowe opcje dodawaj tutaj i w domyslne.ts, z rozsądną wartością domyślną. */
 export type Ustawienia = {
   wersja: 1;
-  ukladStart: BlokStart[];
-  ukryteBloki: BlokStart[];
+  /** Układ ekranu Start (kolejność, ukryte i własne kafelki). */
+  kokpit: KonfiguracjaKokpitu;
+  /** Kredyt użytkownika; null = domyślny dla trybu (demo: przykładowy, rzeczywisty: pusty). */
+  kredyt: ParametryKredytu | null;
+  profilB2B: ProfilB2B;
+  /** Ostatnio zatwierdzony rytuał wypłaty. */
+  rytual: ZapisanyRytual | null;
   inteligencja: PreferencjeAI;
   kapital: ProfilKapitalu;
   motyw: 'systemowy' | 'jasny' | 'ciemny';
@@ -23,7 +30,6 @@ export type Ustawienia = {
   /** Mnożnik siły szkła (0 = płaskie). */
   szklo: number;
   gestosc: Gestosc;
-  sekcje: Record<IdSekcji, boolean>;
   /** Ile dni do przodu pokazywać nadchodzące płatności. */
   horyzontNadchodzacych: number;
   /** Własne kategorie (kolejność = priorytet dopasowania) i reguły nauczone z poprawek. */

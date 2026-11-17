@@ -34,7 +34,6 @@ test('odpowiedź modelu nie może wskazywać nieistniejących dowodów, kategori
 import {walidujZapytanie} from '../shared/inteligencja/walidujZapytanie.ts';
 import {dopasujReguly} from '../pwa/src/lib/inteligencja/dopasujReguly.ts';
 import {parsujRegule} from '../shared/inteligencja/parsujRegule.ts';
-import {parsujUklad} from '../pwa/src/lib/ustawienia/uklad.ts';
 test('reguły nie alokują wydatków i nie przypisują kategorii wpływom',()=>{
  const r={id:'r',nazwa:'Test',wlaczona:true,warunek:'kontrahent' as const,prog:0,kontrahent:'Sklep',akcja:'kategoria' as const,kategoria:'inne',inwestycje:30,cele:10};
  assert.equal(dopasujReguly([t('1','2026-11-01',100)],konta,[r],'2026-11').length,0);
@@ -52,9 +51,6 @@ test('walidacja żądania odrzuca próby podniesienia limitu i nie kopiuje niezn
  const kontekst=zbudujKontekst([],konta,'2026-11',50000,[],[],false);
  assert.throws(()=>walidujZapytanie({tryb:'brief',pytanie:'',kontekst,limitDzienny:999}));
  const z=walidujZapytanie({tryb:'brief',pytanie:'',kontekst:{...kontekst,secret:'nie wolno kopiować'},limitDzienny:10});assert.doesNotMatch(JSON.stringify(z),/secret/);
-});
-test('własna kolejność widżetów zachowuje każdy znany blok dokładnie raz',()=>{
- const u=parsujUklad(['kapital','fake','kapital','asystent']);assert.equal(u[0],'kapital');assert.equal(u.length,6);assert.equal(new Set(u).size,6);
 });
 
 import {wczytajUstawienia} from '../pwa/src/lib/ustawienia/wczytajUstawienia.ts';

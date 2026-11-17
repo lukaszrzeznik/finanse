@@ -29,9 +29,12 @@ export function parsujKokpit(x: unknown): KonfiguracjaKokpitu {
     ...new Set([...kolejnosc, ...znane, ...wlasneIds]),
   ];
 
-  const ukryte = Array.isArray(obj.ukryte)
+  const zapisaneUkryte = Array.isArray(obj.ukryte)
     ? obj.ukryte.filter((id): id is string => typeof id === 'string')
     : [];
+  // Kafelek nieznany w zapisie (np. dodany w nowej wersji) startuje tak, jak w układzie domyślnym: ukryty, jeśli domyślnie jest ukryty.
+  const nowe = znane.filter((id) => !kolejnosc.includes(id) && DOMYSLNA_KONFIGURACJA_KOKPITU.ukryte.includes(id));
+  const ukryte = [...new Set([...zapisaneUkryte, ...nowe])];
 
   return { kolejnosc: unikalnaKolejnosc, ukryte, wlasne };
 }
