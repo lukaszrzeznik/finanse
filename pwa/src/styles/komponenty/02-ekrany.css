@@ -21,6 +21,8 @@
 /* Kontrolki nawigacji i spójny wybór zamiast systemowych list. */
 .przycisk-ikona { display:inline-grid; place-items:center; width:var(--dotyk); height:var(--dotyk); flex:none; border-radius:var(--r-kolo); color:var(--akcent-tekst); font-size:var(--f-duza); transition:background var(--t-press),transform var(--t-press); }
 .przycisk-ikona svg { width:var(--nav-ikona); height:var(--nav-ikona); }
+.przycisk-ikona.pewny { width:auto; padding:0 var(--s3); gap:var(--s1); background:transparent; color:var(--minus); border:1px solid var(--minus); border-radius:var(--r-pigulka); }
+.wylogowanie-pytanie { font-size:var(--f-drobna); font-weight:600; white-space:nowrap; }
 .przycisk-ikona:active { background:var(--soczewka); transform:scale(.94); }
 .wybor-pole { display:flex; align-items:center; justify-content:space-between; gap:var(--s3); min-height:var(--dotyk); width:100%; min-width:0; border:1px solid var(--linia); background:var(--karta); color:var(--tekst); border-radius:var(--r-pole); padding:var(--s3) var(--s4); }
 .wybor-pole > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }

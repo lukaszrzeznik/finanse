@@ -17,6 +17,7 @@ import { NaglowekEkranu } from './NaglowekEkranu.tsx';
 import type { Ekran } from '../lib/nawigacja/typy.ts';
 import { DolnyPasek } from './DolnyPasek.tsx';
 import { PortfelMajatku } from './PortfelMajatku.tsx';
+import { PrzyciskWylogowania } from './PrzyciskWylogowania.tsx';
 import { ScenariuszKapitalu } from './ScenariuszKapitalu.tsx';
 import { EkranHipoteki } from './EkranHipoteki.tsx';
 import { PrzyciskHipoteki } from './PrzyciskHipoteki.tsx';
@@ -58,7 +59,7 @@ export function Dane({ zrodlo, wyloguj }: Props) {
 
   return (
     <>
-      <header className="pasek" inert={blokada}><span>finanse</span><span className="akcje-paska"><button type="button" className="przycisk-ikona" aria-label="Ustawienia" title="Ustawienia" onClick={() => otworz('ustawienia')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16"/><path d="M2 9h6m1 7h6m1-9h6"/></svg></button><button type="button" className="przycisk-ikona" aria-label="Wyloguj" title="Wyloguj" onClick={wyloguj}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 4H5v16h5m4-12 4 4-4 4M9 12h11"/></svg></button></span></header>
+      <header className="pasek" inert={blokada}><span>finanse</span><span className="akcje-paska"><button type="button" className="przycisk-ikona" aria-label="Ustawienia" title="Ustawienia" onClick={() => otworz('ustawienia')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16"/><path d="M2 9h6m1 7h6m1-9h6"/></svg></button><PrzyciskWylogowania wyloguj={wyloguj} /></span></header>
       <main className="ekran" inert={blokada}>
         {blad && <StanBledu ponow={ponow} />}
         {!stan && !blad && <Szkielet />}
