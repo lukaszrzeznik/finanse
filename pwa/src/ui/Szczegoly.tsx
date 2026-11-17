@@ -3,6 +3,8 @@ import { Wybor } from './Wybor.tsx';
 import { useEffect, useState } from 'react';
 import type { Transakcja } from '../lib/dane/typy.ts';
 import { kwota } from '../lib/format/kwota.ts';
+import { ladnaNazwa } from '../lib/format/ladnaNazwa.ts';
+import { etykietaSprzedawcy } from '../lib/kategorie/kluczSprzedawcy.ts';
 import type { DefinicjaKategorii, IdKategorii } from '../lib/kategorie/typy.ts';
 
 type Props = {
@@ -33,7 +35,7 @@ export function Szczegoly({ t, usun, kategoria, waluta = 'PLN' }: Props) {
 
   return (
     <div className="szczegoly">
-      <p className="cichy">{t.kontrahent || 'Transakcja'}</p>
+      <p className="cichy">{ladnaNazwa(etykietaSprzedawcy(t)) || 'Transakcja'}</p>
       <h2 className={t.kwota < 0 ? 'liczby' : 'plus liczby'}>{kwota(t.kwota,waluta)}</h2>
       <dl><dt>Opis</dt><dd>{t.opis || '—'}</dd><dt>Data</dt><dd>{t.data}</dd><dt>Status</dt><dd>{t.status || '—'}</dd></dl>
       {kategoria && (

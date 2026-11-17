@@ -78,6 +78,37 @@ test.describe('Transakcje: lista i wyszukiwanie', () => {
   });
 });
 
+test.describe('Transakcje: czytelne nazwy sprzedawców', () => {
+  const KARTA = [
+    transakcja('2026-11-16', -15, '', { opis: 'McDonalds 072 Rzeszow 1  Rzeszow POL 2026-11-16' }),
+    transakcja('2026-11-16', -34, '', { opis: 'RUBIN CLUB          RZESZOW      POL 2026-11-16' }),
+    transakcja('2026-11-15', -20.43, '', { opis: 'FIREFLIES.AI FIREFLIES.AI  USA 2026-11-15' }),
+    transakcja('2026-11-15', -9, '', { opis: '' }),
+  ];
+
+  test('płatności kartą bez kontrahenta pokazują nazwę sklepu, miasto i awatar z literą (nie "Transakcja" i nie "?")', async ({ page }) => {
+    await otworz(page, { transakcje: KARTA });
+    const lista = page.locator('.kafelek-transakcje');
+    await expect(lista.getByText('McDonalds', { exact: true })).toBeVisible();
+    await expect(lista.getByText('Rubin Club', { exact: true })).toBeVisible();
+    await expect(lista.locator('.awatar').filter({ hasText: '?' })).toHaveCount(0);
+  });
+
+  test('w pełnej liście i w szczegółach też jest nazwa sklepu', async ({ page }) => {
+    await otworz(page, { transakcje: KARTA });
+    await wejdzNa(page, 'Transakcje');
+    const wiersz = page.getByRole('button', { name: /McDonalds/ }).filter({ visible: true }).first();
+    await expect(wiersz).toContainText('Rzeszow');
+    await wiersz.click();
+    await expect(page.getByRole('dialog', { name: 'Szczegóły transakcji' })).toContainText('McDonalds');
+  });
+
+  test('transakcja bez żadnych danych dostaje neutralną nazwę "Transakcja"', async ({ page }) => {
+    await otworz(page, { transakcje: [transakcja('2026-11-15', -9, '', { opis: '' })] });
+    await expect(page.locator('.kafelek-transakcje')).toContainText('Transakcja');
+  });
+});
+
 test.describe('Kategorie: rozstrzyganie sprzedawców', () => {
   test('nieznany sprzedawca czeka na decyzję, a wybór kategorii zapamiętuje regułę i znika z listy', async ({ page }) => {
     await otworz(page, { transakcje: [transakcja('2026-11-10', -80, 'Tajemniczy Sklep XYZ'), transakcja('2026-10-10', -60, 'Tajemniczy Sklep XYZ')] });

@@ -1,10 +1,10 @@
 import { useUstawienia } from '../hooks/useUstawienia.ts';
 import { useMemo } from 'react';
 import { czyWlasny } from '../lib/analiza/czyWlasny.ts';
-import { czyReczna } from '../lib/gotowka/czyReczna.ts';
 import type { Konto, Transakcja } from '../lib/dane/typy.ts';
 import { dzienDlugi } from '../lib/format/dzienDlugi.ts';
 import { kwota } from '../lib/format/kwota.ts';
+import { opisWiersza } from '../lib/transakcje/opisWiersza.ts';
 import { PustaLista } from './PustaLista.tsx';
 
 type Props = { lista: Transakcja[]; konta: Konto[]; otworz: (t: Transakcja) => void };
@@ -26,12 +26,13 @@ export function Lista({ lista, konta, otworz }: Props) {
           <ul className="grupa">
             {wiersze.map((t) => {
               const wlasny = czyWlasny(t, konta);
+              const o = opisWiersza(t, konta, ustawienia.kategorie, ustawienia.reguly);
               return (
                 <li key={t.id}>
                   <button type="button" className="wiersz" onClick={() => otworz(t)}>
-                    <span className="awatar" aria-hidden="true">{(t.kontrahent || '?').slice(0, 1).toUpperCase()}</span>
-                    <span className="opis"><b>{t.kontrahent || ustawienia.kategorie.find(k=>k.id===t.kategoriaId)?.nazwa || 'Transakcja'}</b><small>{wlasny ? 'Przelew własny' : czyReczna(t) ? `Gotówka${t.opis ? ` · ${t.opis}` : ''}` : t.opis}</small></span>
-                    <span className={wlasny || t.kwota < 0 ? 'kwota liczby' : 'kwota plus liczby'}>{t.kwota > 0 ? '+' : ''}{kwota(t.kwota,konta.find(k=>k.uid===t.kontoUid)?.waluta ?? 'PLN')}</span>
+                    <span className={o.kolor === null ? 'awatar' : `awatar awatar-kat-${o.kolor}`} aria-hidden="true">{o.awatar}</span>
+                    <span className="opis"><b>{o.tytul}</b><small>{o.podtytul}</small></span>
+                    <span className={wlasny || t.kwota < 0 ? 'kwota liczby' : 'kwota plus liczby'}>{t.kwota > 0 ? '+' : ''}{kwota(t.kwota, konta.find((k) => k.uid === t.kontoUid)?.waluta ?? 'PLN')}</span>
                   </button>
                 </li>
               );
