@@ -39,3 +39,13 @@ Całość lokalnie: `npm run check`. Agent `gate-fixer` ([.claude/agents/gate-fi
 2. Brak ręcznie utrzymywanych liczników, dat „zweryfikowano" i kopii stanu; stały fakt trzymaj w kodzie albo generuj.
 3. Nieaktualny dokument naprawiasz albo usuwasz w tej samej zmianie, bez bannerów „STALE".
 4. Otwarte punkty żyją w `BACKLOG.md`, historia w Git.
+
+## Start sesji
+
+```bash
+npm ci && npm --prefix pwa ci     # zależności (katalog główny: lint i hooki; pwa: aplikacja)
+npm run check                      # eslint + tsc + testy; ma być zielone przed i po pracy
+VITE_DEMO_PREVIEW=true npm --prefix pwa run dev   # lokalnie: http://127.0.0.1:5174, tryb demo bez bazy
+```
+
+Wdrożenie (Vercel `finanse-lukasz`, wersja demo bez logowania) i jego pułapki: [pwa/README.md](pwa/README.md), [lessons.md](lessons.md). Zmiany idą przez gałąź i PR do `main`.
