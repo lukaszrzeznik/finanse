@@ -1,0 +1,6 @@
+/* Plan: przycisk hipoteki i jej podwidok. Wartości z tokenów. */
+.przycisk-hipoteki { display:flex; justify-content:space-between; align-items:center; gap:var(--s3); width:100%; padding:var(--s4); border-radius:var(--r-karta); background:var(--karta); border:1px solid var(--linia); color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.przycisk-hipoteki-opis { display:grid; gap:2px; }
+.przycisk-hipoteki-akcja { color:var(--akcent-tekst); font-weight:600; white-space:nowrap; }
+.ekran-hipoteki { display:grid; gap:var(--s3); }
+.wroc-do-planu { justify-self:start; }

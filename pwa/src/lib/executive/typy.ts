@@ -27,12 +27,3 @@ export type WynikRunway = {
   kolejnyCelMiesiace: number;
 };
 
-export type WynikArbitrazu = {
-  oprocentowanieKredytu: number;
-  ekwiwalentGieldowyBrutto: number;
-  oczekiwanaStopaETF: number;
-  realnaStopaETFPoBelce: number;
-  przewagaNadplatyProcent: number;
-  rekomendacja: 'nadplacaj_kredyt' | 'inwestuj_rynek' | 'balans';
-  uzasadnienie: string;
-};

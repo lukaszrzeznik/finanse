@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { obliczPodatkiB2B } from '../pwa/src/lib/executive/obliczPodatkiB2B.ts';
 import { obliczRunway } from '../pwa/src/lib/executive/obliczRunway.ts';
-import { obliczArbitraz } from '../pwa/src/lib/executive/obliczArbitraz.ts';
 import { DOMYSLNY_PROFIL_B2B } from '../pwa/src/lib/executive/stale.ts';
 
 test('obliczPodatkiB2B: precyzyjnie liczy bufor skarbówki i realne czyste pieniądze', () => {
@@ -30,14 +29,3 @@ test('obliczRunway: liczy miesiące spokoju i brakujący kapitał do wyższego p
   assert.equal(wynik.brakDoKolejnegoPoziomu, 16720);
 });
 
-test('obliczArbitraz: wylicza przewagę nadpłaty nad giełdą z uwzględnieniem podatku Belki', () => {
-  const wynik = obliczArbitraz(7.4, 8.5);
-
-  assert.equal(wynik.oprocentowanieKredytu, 7.4);
-  // 7.4 / (1 - 0.19) ~= 9.1%
-  assert.equal(wynik.ekwiwalentGieldowyBrutto, 9.1);
-  // 8.5 * (1 - 0.19) ~= 6.9%
-  assert.equal(wynik.realnaStopaETFPoBelce, 6.9);
-  assert.equal(wynik.rekomendacja, 'nadplacaj_kredyt');
-  assert.equal(wynik.przewagaNadplatyProcent, 0.5);
-});

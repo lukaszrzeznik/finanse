@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { useMemo } from 'react';
+import { useUstawienia } from '../hooks/useUstawienia.ts';
 import { obliczAlokacje } from '../lib/alokacja/obliczAlokacje.ts';
 import { obliczTrendy } from '../lib/alokacja/obliczTrendy.ts';
 import type { Konto, Transakcja } from '../lib/dane/typy.ts';
@@ -15,6 +16,8 @@ type Props = {
 };
 
 export function AlokacjaWidok({ transakcje, konta, miesiac, kredyt, otworzRytual }: Props) {
+  const { ustawienia } = useUstawienia();
+  const celRetencji = Math.round(ustawienia.celRetencji * 100);
   const alokacja = useMemo(() => {
     // Część kapitałowa raty bazowej
     const r = (kredyt.oprocentowanieRoczne / 100) / 12;
@@ -51,9 +54,9 @@ export function AlokacjaWidok({ transakcje, konta, miesiac, kredyt, otworzRytual
             />
           </div>
           <div className="retencja-prog">
-            <span>Cel dla poziomu 20k-40k/msc: <b>min. 50%</b></span>
-            <span className={alokacja.retencjaProcent >= 50 ? 'plus' : 'cichy'}>
-              {alokacja.retencjaProcent >= 50 ? 'Świetne tempo akumulacji!' : 'Warto zoptymalizować koszty bazy'}
+            <span>Twój cel: <b>min. {celRetencji}%</b></span>
+            <span className={alokacja.retencjaProcent >= celRetencji ? 'plus' : 'cichy'}>
+              {alokacja.retencjaProcent >= celRetencji ? 'Świetne tempo akumulacji!' : 'Warto zoptymalizować koszty bazy'}
             </span>
           </div>
         </div>

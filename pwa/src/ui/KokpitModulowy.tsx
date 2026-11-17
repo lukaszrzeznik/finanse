@@ -57,6 +57,7 @@ type Props = {
   otworzTransakcje: (t: Transakcja) => void;
   przejdzDoTransakcji: () => void;
   przejdzDoPlanu: () => void;
+  przejdzDoHipoteki: () => void;
 };
 
 export function KokpitModulowy({
@@ -88,6 +89,7 @@ export function KokpitModulowy({
   otworzTransakcje,
   przejdzDoTransakcji,
   przejdzDoPlanu,
+  przejdzDoHipoteki,
 }: Props) {
   const { kolejnosc, ukryte, wlasne } = konfiguracja;
   const widoczne = kolejnosc.filter((id) => !ukryte.includes(id));
@@ -139,7 +141,7 @@ export function KokpitModulowy({
           }
 
           if (id === 'kredyt') {
-            return <KafelekKredyt key={id} kredyt={kredyt} przejdzDoPlanu={przejdzDoPlanu} />;
+            return <KafelekKredyt key={id} kredyt={kredyt} przejdzDoHipoteki={przejdzDoHipoteki} />;
           }
 
           if (id === 'podatki') {

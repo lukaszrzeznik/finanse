@@ -14,11 +14,11 @@ import { EkranAnalizy } from './EkranAnalizy.tsx';
 import { NaglowekEkranu } from './NaglowekEkranu.tsx';
 import type { Ekran } from '../lib/nawigacja/typy.ts';
 import { DolnyPasek } from './DolnyPasek.tsx';
-import { ArbitrazKredytInwestycje } from './ArbitrazKredytInwestycje.tsx';
 import { PortfelMajatku } from './PortfelMajatku.tsx';
 import { ScenariuszKapitalu } from './ScenariuszKapitalu.tsx';
 import { PrzeplywyKapitalu } from './PrzeplywyKapitalu.tsx';
-import { KredytWidok } from './KredytWidok.tsx';
+import { EkranHipoteki } from './EkranHipoteki.tsx';
+import { PrzyciskHipoteki } from './PrzyciskHipoteki.tsx';
 import { AlokacjaWidok } from './AlokacjaWidok.tsx';
 import { KokpitModulowy } from './KokpitModulowy.tsx';
 import { StanBledu } from './StanBledu.tsx';
@@ -97,16 +97,14 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
                 otworzTransakcje={(transakcja) => ustawSzuflade({ rodzaj: 'transakcja', transakcja })}
                 przejdzDoTransakcji={() => zmienEkran('transakcje')}
                 przejdzDoPlanu={() => zmienEkran('plan')}
+                przejdzDoHipoteki={() => zmienEkran('hipoteka')}
               />
             </div>
             <div hidden={ekran !== 'transakcje'}><EkranTransakcji key={wejscieHistorii} lista={(stan?.transakcje ?? []).filter(t=>t.data.startsWith(miesiac) && (!filtrKategorii || konta.some(k=>k.uid===t.kontoUid && k.waluta==='PLN')))} konta={konta} kategorie={ustawienia.kategorie} reguly={ustawienia.reguly} otworz={(transakcja) => ustawSzuflade({ rodzaj: 'transakcja', transakcja })} kategoria={filtrKategorii} zmienKategorie={ustawFiltrKategorii} dodajGotowke={ustawienia.gotowka ? () => otworz('dodaj') : undefined}/></div>
             <div hidden={ekran !== 'analiza'}><PrzeplywyKapitalu kapital={kapital} analiza={analiza}/><EkranAnalizy analiza={analiza} zmiany={zmiany} kategorie={kategorieMiesiaca} otworzKategorie={id=>{ ustawFiltrKategorii(id); ustawWejscieHistorii(n=>n+1); zmienEkran('transakcje'); }}/></div>
+            <div hidden={ekran !== 'hipoteka'}><EkranHipoteki kredyt={kredyt} wroc={() => zmienEkran('plan')} edytuj={() => otworz('kredyt')} /></div>
             <div hidden={ekran !== 'plan'} className="ekran-planu-siatka">
-              <KredytWidok
-                kredyt={kredyt}
-                otworzEdycje={() => otworz('kredyt')}
-                arbitraz={<ArbitrazKredytInwestycje oprocentowanieKredytu={kredyt.oprocentowanieRoczne} />}
-              />
+              <PrzyciskHipoteki kredyt={kredyt} otworz={() => zmienEkran('hipoteka')} />
               <AlokacjaWidok transakcje={m.pln} konta={konta} miesiac={miesiac} kredyt={kredyt} otworzRytual={() => otworz('rytual')} />
               <div className="plan-para-modulow">
                 <PortfelMajatku />

@@ -17,6 +17,8 @@ type Props = {
 };
 
 export function DolnyPasek({ ekran, zmien, ukryty }: Props) {
+  // Hipoteka to podwidok Planu: zakładka Plan zostaje podświetlona.
+  const aktywna: Ekran = ekran === 'hipoteka' ? 'plan' : ekran;
   return (
     <div className={ukryty ? 'dolny nawigacja-dolna ukryty' : 'dolny nawigacja-dolna'} inert={ukryty}>
       <nav className="zakladki szklo" aria-label="Nawigacja główna">
@@ -24,11 +26,11 @@ export function DolnyPasek({ ekran, zmien, ukryty }: Props) {
           <button
             key={id}
             type="button"
-            className={ekran === id ? 'zakladka wybrana' : 'zakladka'}
-            aria-current={ekran === id ? 'page' : undefined}
+            className={aktywna === id ? 'zakladka wybrana' : 'zakladka'}
+            aria-current={aktywna === id ? 'page' : undefined}
             onClick={() => zmien(id)}
           >
-            {ekran === id && (
+            {aktywna === id && (
               <motion.span
                 className="soczewka"
                 layoutId="aktywna-zakladka"

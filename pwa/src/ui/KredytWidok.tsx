@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState } from 'react';
 import { kwota } from '../lib/format/kwota.ts';
 import { sformatujCzas } from '../lib/format/sformatujCzas.ts';
 import { czyPustyKredyt } from '../lib/kredyt/czyPustyKredyt.ts';
@@ -13,10 +13,9 @@ import { KamienieMiloweKredytu } from './KamienieMiloweKredytu.tsx';
 type Props = {
   kredyt: ParametryKredytu;
   otworzEdycje: () => void;
-  arbitraz?: ReactNode;
 };
 
-export function KredytWidok({ kredyt, otworzEdycje, arbitraz }: Props) {
+export function KredytWidok({ kredyt, otworzEdycje }: Props) {
   const [opcje, setOpcje] = useState<OpcjeNadplaty>(DOMYSLNA_NADPLATA);
 
   const ltv = useMemo(
@@ -91,7 +90,6 @@ export function KredytWidok({ kredyt, otworzEdycje, arbitraz }: Props) {
             </div>
           </div>
         </section>
-        {arbitraz}
       </div>
 
       <div className="kredyt-kolumny">
