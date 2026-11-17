@@ -3,9 +3,10 @@
 Osobista aplikacja finansowa jednej osoby (właściciel: Łukasz Rzeźnik). Pobiera salda i transakcje z konta w Banku Millennium
 przez **Enable Banking** (PSD2, tylko odczyt) i zapisuje je w **Supabase**. Strony prawne stoją na **Vercel**.
 
-**Status: backend napisany i przetestowany lokalnie, jeszcze niewdrożony. Zacznij od [docs/PRZEKAZANIE.md](docs/PRZEKAZANIE.md).**
+**Backend (Supabase, Enable Banking) jest wdrożony; aplikacja PWA z `pwa/` działa na Vercelu w trybie demo (bank podłączamy na końcu). Praca idzie na gałęzi `main`. Zacznij od [AGENTS.md](AGENTS.md), potem [docs/PRZEKAZANIE.md](docs/PRZEKAZANIE.md) i [BACKLOG.md](BACKLOG.md).**
 
 ```
+pwa/                     aplikacja React + Vite + TypeScript (Start, Transakcje, Analiza, Plan), zob. pwa/README.md
 web/                     statyczne strony (start, polityka prywatności, regulamin), wdrażane na Vercel
 supabase/migrations/     schemat bazy (ping, tabele bankowe, RLS)
 supabase/functions/      funkcje Edge (Deno, TypeScript): bank-start, bank-callback, bank-sync, _shared

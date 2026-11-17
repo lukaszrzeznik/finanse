@@ -6,10 +6,10 @@ import type { ParametryKredytu } from '../lib/kredyt/typy.ts';
 
 type Props = {
   kredyt: ParametryKredytu;
-  przejdzDoPlanu: () => void;
+  przejdzDoHipoteki: () => void;
 };
 
-export function KafelekKredyt({ kredyt, przejdzDoPlanu }: Props) {
+export function KafelekKredyt({ kredyt, przejdzDoHipoteki }: Props) {
   const ltv = obliczLtv(kredyt.pozostalyKapital, kredyt.wartoscNieruchomosci);
 
   if (czyPustyKredyt(kredyt)) {
@@ -17,7 +17,7 @@ export function KafelekKredyt({ kredyt, przejdzDoPlanu }: Props) {
       <article className="kafelek-kokpitu kafelek-kredyt">
         <div className="kafelek-naglowek">
           <span className="etykieta-kicker ogien">{nazwaKafelka('kredyt')}</span>
-          <button type="button" className="link drobny" onClick={przejdzDoPlanu}>Dodaj kredyt ↗</button>
+          <button type="button" className="link drobny" onClick={przejdzDoHipoteki}>Dodaj kredyt ↗</button>
         </div>
         <p className="cichy">Nie dodano kredytu.</p>
       </article>
@@ -28,7 +28,7 @@ export function KafelekKredyt({ kredyt, przejdzDoPlanu }: Props) {
     <article className="kafelek-kokpitu kafelek-kredyt">
       <div className="kafelek-naglowek">
         <span className="etykieta-kicker ogien">{nazwaKafelka('kredyt')}</span>
-        <button type="button" className="link drobny" onClick={przejdzDoPlanu}>Kalkulator nadpłat ↗</button>
+        <button type="button" className="link drobny" onClick={przejdzDoHipoteki}>Kalkulator nadpłat ↗</button>
       </div>
 
       <div className="kafelek-wartosc-grupa">

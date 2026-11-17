@@ -16,14 +16,14 @@ import { parsujUstawienia } from '../pwa/src/lib/ustawienia/parsujUstawienia.ts'
 const konta: Konto[] = [{ uid: 'a', nazwa: 'Konto', ibanKoniec: '1', waluta: 'PLN', saldo: 0, saldoData: null }];
 const t = (data: string, kwota: number, kontrahent = 'X'): Transakcja => ({ id: `${data}${kwota}`, kontoUid: 'a', data, kwota, kontrahent, opis: '', status: 'BOOK' });
 
-test('domyślny Start jest minimalny: widoczne tylko Na dziś, koperty, konta, płatności i ostatnie operacje; brak fałszywego celu', () => {
+test('domyślny Start jest minimalny: widoczne tylko wartość netto, konta, kategorie, cashflow, płatności i ostatnie operacje; brak fałszywego celu', () => {
   const widoczne = DOMYSLNA_KONFIGURACJA_KOKPITU.kolejnosc.filter((id) => !DOMYSLNA_KONFIGURACJA_KOKPITU.ukryte.includes(id));
-  assert.deepEqual(widoczne, ['na_dzis', 'koperty', 'rachunki', 'platnosci', 'transakcje']);
+  assert.deepEqual(widoczne, ['majatek', 'rachunki', 'kategorie', 'cashflow', 'platnosci', 'transakcje']);
   assert.equal(DOMYSLNA_KONFIGURACJA_KOKPITU, PRESET_MINIMALNY);
   assert.deepEqual(DOMYSLNA_KONFIGURACJA_KOKPITU.wlasne, []);
   assert.equal(PRESET_PELNY.ukryte.length, 0);
-  assert.equal(new Set(PRESET_PELNY.kolejnosc).size, 13);
-  assert.match(KLUCZ_KOKPITU, /v6$/); // nowy klucz: wszyscy dostają minimalny Start
+  assert.equal(new Set(PRESET_PELNY.kolejnosc).size, 15);
+  assert.match(KLUCZ_KOKPITU, /v7$/); // nowy klucz: wszyscy dostają minimalny Start
 });
 
 test('zmiana procentowa: wzrost, spadek, zero i brak odniesienia', () => {
@@ -67,11 +67,11 @@ test('wyjścia w demo nie udają płatności cyklicznych (zmienna kwota)', () =>
   assert.ok(new Set(kwoty).size > 1);
 });
 
-test('ręczne wpisy gotówkowe są domyślnie wyłączone i włączają się tylko jawnie', () => {
-  assert.equal(DOMYSLNE.gotowka, false);
-  assert.equal(parsujUstawienia({}).gotowka, false);
-  assert.equal(parsujUstawienia({ gotowka: 'tak' }).gotowka, false);
-  assert.equal(parsujUstawienia({ gotowka: true }).gotowka, true);
+test('ręczne wpisy gotówkowe są domyślnie włączone (Gotówka obok kont) i da się je wyłączyć', () => {
+  assert.equal(DOMYSLNE.gotowka, true);
+  assert.equal(parsujUstawienia({}).gotowka, true);
+  assert.equal(parsujUstawienia({ gotowka: 'tak' }).gotowka, true); // nie-boolean wraca do domyślnej
+  assert.equal(parsujUstawienia({ gotowka: false }).gotowka, false);
 });
 
 import { klasyfikujFilar } from '../pwa/src/lib/alokacja/klasyfikujFilar.ts';

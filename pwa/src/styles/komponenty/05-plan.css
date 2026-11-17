@@ -1,0 +1,22 @@
+/* Plan: przycisk hipoteki i jej podwidok. Wartości z tokenów. */
+.przycisk-hipoteki { display:flex; justify-content:space-between; align-items:center; gap:var(--s3); width:100%; padding:var(--s4); border-radius:var(--r-karta); background:var(--karta); border:1px solid var(--linia); color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.przycisk-hipoteki-opis { display:grid; gap:2px; }
+.przycisk-hipoteki-akcja { color:var(--akcent-tekst); font-weight:600; white-space:nowrap; }
+.ekran-hipoteki { display:grid; gap:var(--s3); }
+.wroc-do-planu { justify-self:start; }
+
+/* Analiza: nawigator okresu, zestawienie, kierunek i zmiany */
+.nawigator-okresu { display:grid; gap:var(--s3); margin:var(--s4) var(--s5) 0; justify-items:center; }
+.nawigator-okresu .przelacznik { width:100%; }
+.zestawienie-lista { list-style:none; margin:0; padding:0; }
+.zestawienie-wiersz { display:grid; grid-template-columns:1fr auto; column-gap:var(--s3); row-gap:2px; padding:var(--s3) 0; align-items:baseline; }
+.zestawienie-wiersz + .zestawienie-wiersz { border-top:1px solid var(--linia); }
+.zestawienie-wiersz b { font-size:var(--f-duza); text-align:right; }
+.zestawienie-wiersz small { font-size:var(--f-mala); }
+.zmiany-komorka { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--s1) var(--s2); font-size:var(--f-mala); }
+.okres-niepelny { opacity:.55; }
+.werdykt { margin:var(--s3) 0 0; font-weight:600; }
+.werdykt.dobry { color:var(--plus); } .werdykt.zly { color:var(--minus); } .werdykt.neutralny { color:var(--cichy); }
+.ruchy-kategorii { list-style:none; margin:var(--s3) 0 0; padding:0; display:grid; gap:var(--s2); }
+.ruchy-kategorii li { display:grid; grid-template-columns:1fr auto 4.5ch; gap:var(--s3); align-items:baseline; }
+.ruchy-kategorii small { text-align:right; }

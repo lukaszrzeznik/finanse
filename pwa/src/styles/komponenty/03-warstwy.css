@@ -154,24 +154,6 @@
 
 .jednostka { font-size:16px; font-weight:500; color:var(--cichy); }
 
-/* Arbitraż */
-.arbitraz-porownanie { display:grid; grid-template-columns:1fr; gap:var(--s3); }
-@media (min-width: 768px) {
-  .arbitraz-porownanie { grid-template-columns:1fr 1fr; }
-}
-.arbitraz-kafel { background:var(--karta2); border:1px solid var(--linia); border-radius:var(--r-pole); padding:var(--s4); display:grid; gap:var(--s2); }
-.arbitraz-kafel.zwyciezca { border-color:color-mix(in srgb,var(--plus) 35%,transparent); box-shadow:0 0 24px color-mix(in srgb,var(--plus) 8%,transparent); }
-.arbitraz-naglowek-karty { display:flex; justify-content:space-between; align-items:center; }
-.tag-strategii { font-size:var(--f-tekst); font-weight:700; color:var(--tekst); }
-.arbitraz-procent { font-size:clamp(28px,6vw,36px); font-weight:800; letter-spacing:-.03em; }
-.arbitraz-ekwiwalent { margin-top:var(--s2); padding-top:var(--s2); border-top:1px solid var(--linia); font-size:var(--f-drobna); color:var(--cichy); }
-.arbitraz-suwak-kontener { margin-top:var(--s2); display:grid; gap:4px; }
-.arbitraz-podsumowanie-banner { background:rgba(var(--swiatlo),.04); border:1px solid var(--linia); border-radius:var(--r-pole); padding:var(--s3) var(--s4); }
-.uzasadnienie-tekst { margin:0; font-size:var(--f-drobna); color:var(--tekst); line-height:1.5; }
-
-
-
-
 /* odznaki zmiany m/m i r/r pod liczbami podsumowania */
 .odznaki-zmiany { display:flex; flex-wrap:wrap; gap:var(--s1) var(--s2); margin-top:var(--s1); }
 .odznaka-zmiany { font-size:var(--f-mala); font-weight:600; color:var(--cichy); font-variant-numeric:tabular-nums; white-space:nowrap; }

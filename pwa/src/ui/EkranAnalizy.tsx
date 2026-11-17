@@ -1,20 +1,37 @@
-import type { AnalizaMiesiecy, ZmianyOkresow } from '../lib/analiza/typy.ts';
-import type { WierszKategorii } from '../lib/kategorie/typy.ts';
-import { kwota } from '../lib/format/kwota.ts';
-import { Miesiac } from './Miesiac.tsx';
-import { WykresMiesiecy } from './WykresMiesiecy.tsx';
+import { useMemo, useState } from 'react';
+import { useUstawienia } from '../hooks/useUstawienia.ts';
+import { dataIso } from '../lib/analiza/dataIso.ts';
+import type { Konto, Transakcja } from '../lib/dane/typy.ts';
+import { analizaOkresu } from '../lib/okres/analizaOkresu.ts';
+import { okresDla } from '../lib/okres/okresDla.ts';
+import { przesunOkres } from '../lib/okres/przesunOkres.ts';
+import type { Granulacja } from '../lib/okres/typy.ts';
+import { CoSieZmienilo } from './CoSieZmienilo.tsx';
+import { KierunekOkresow } from './KierunekOkresow.tsx';
+import { NawigatorOkresu } from './NawigatorOkresu.tsx';
+import { ZestawienieOkresu } from './ZestawienieOkresu.tsx';
 
-type Props = { analiza: AnalizaMiesiecy; zmiany: ZmianyOkresow; kategorie: WierszKategorii[]; otworzKategorie: (id: string) => void };
-export function EkranAnalizy({ analiza: a, zmiany, kategorie, otworzKategorie }: Props) {
- const roznica = Math.round((Math.abs(a.biezacy.wydatki)-Math.abs(a.poprzedni.wydatki))*100)/100;
- return <>
-   <Miesiac suma={a.biezacy} zmiany={zmiany}/>
-   <div className="metryki"><section className="panel"><p className="cichy">Zmiana wydatków</p><strong className={roznica > 0 ? 'metryka minus liczby' : 'metryka plus liczby'}>{a.zmianaProcent === null ? '—' : `${a.zmianaProcent > 0 ? '+' : ''}${a.zmianaProcent.toLocaleString('pl-PL')}%`}</strong><p className="cichy">{a.zmianaProcent === null ? 'Brak wydatków w okresie porównawczym.' : `${kwota(Math.abs(roznica))} ${roznica > 0 ? 'więcej' : 'mniej'} niż poprzednio.`}</p></section>
-   <section className="panel"><p className="cichy">Stopa oszczędzania</p><strong className="metryka liczby">{a.stopaOszczedzania === null ? '—' : `${a.stopaOszczedzania.toLocaleString('pl-PL')}%`}</strong><p className="cichy">{a.stopaOszczedzania === null ? 'Pojawi się po zapisaniu wpływów.' : 'Bilans jako część wpływów w miesiącu.'}</p></section></div>
-   <p className="uwaga-danych">{a.niepelny ? 'Porównujemy te same dni obu miesięcy. Bieżący miesiąc jeszcze trwa.' : 'Porównujemy pełne miesiące.'} Wyniki dotyczą dostępnej historii; puste miesiące mogą oznaczać brak danych.</p>
-   <WykresMiesiecy miesiace={a.miesiace}/>
-   <section className="sekcja-analizy"><div className="tytul-sekcji"><h2>Gdzie trafiają pieniądze</h2><p className="cichy">Dotknij kategorii, by zobaczyć transakcje.</p></div>
-     {kategorie.length ? <ul className="grupa">{kategorie.map(k=><li key={k.kategoria}><button className="wiersz" onClick={()=>otworzKategorie(k.kategoria)}><span className="kropka" aria-hidden="true"/><span className="opis"><b>{k.nazwa}</b><small>{Math.round(k.udzial*100)}% wydatków</small></span><span className="kwota liczby">{kwota(k.suma)}</span><span aria-hidden="true">›</span></button></li>)}</ul> : <p className="pusto">Brak wydatków w tym miesiącu.</p>}
-   </section>
- </>;
+type Props = { transakcje: Transakcja[]; konta: Konto[] };
+
+/** Analiza: skala (tydzień, miesiąc, rok), zestawienie z porównaniem, kierunek oraz to, co się zmieniło. */
+export function EkranAnalizy({ transakcje, konta }: Props) {
+  const { ustawienia } = useUstawienia();
+  const [gran, ustawGran] = useState<Granulacja>('miesiac');
+  const [wstecz, ustawWstecz] = useState(0);
+  const dzis = new Date();
+  const dzisIso = dataIso(dzis);
+  const okres = useMemo(() => przesunOkres(okresDla(gran, new Date()), -wstecz), [gran, wstecz]);
+  const analiza = useMemo(
+    () => analizaOkresu({ transakcje, konta, kategorie: ustawienia.kategorie, reguly: ustawienia.reguly, okres, dzisIso, progRozjazdu: ustawienia.progRozjazdu }),
+    [transakcje, konta, ustawienia.kategorie, ustawienia.reguly, ustawienia.progRozjazdu, okres, dzisIso],
+  );
+  return (
+    <>
+      <NawigatorOkresu gran={gran} zmienGran={(g) => { ustawGran(g); ustawWstecz(0); }} etykieta={analiza.etykieta}
+        poprzedni={() => ustawWstecz((n) => n + 1)} nastepny={wstecz > 0 ? () => ustawWstecz((n) => n - 1) : null} />
+      <ZestawienieOkresu zestawienie={analiza.zestawienie} gran={gran} />
+      <KierunekOkresow seria={analiza.seria} kierunek={analiza.kierunek} />
+      <CoSieZmienilo rozjazdy={analiza.rozjazdy} ruchy={analiza.ruchy} />
+    </>
+  );
 }

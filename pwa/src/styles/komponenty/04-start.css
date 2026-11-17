@@ -24,3 +24,30 @@
 .koperta .kwota { grid-column:2; grid-row:1; white-space:nowrap; }
 .subskrypcje-lista li { display:flex; justify-content:space-between; gap:var(--s3); font-size:var(--f-tekst); }
 .regula-wiersz { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:var(--s2); }
+
+/* Koperty: pasek pod wierszem, wyrównany do jego lewej krawędzi (bez wcięcia z listy kategorii) */
+.koperty-lista .budzet { margin:0; }
+/* Kategorie: wykres kołowy i legenda */
+.kategorie-uklad { display:grid; gap:var(--s4); justify-items:center; }
+@media (min-width:600px) { .kategorie-uklad { grid-template-columns:200px 1fr; justify-items:stretch; align-items:center; } }
+.kolo-wykres { width:min(220px,70vw); height:auto; }
+.kolo-tlo, .kolo-segment { fill:none; stroke-width:16; }
+.kolo-tlo { stroke:rgba(var(--swiatlo),.06); }
+.kolo-etykieta { fill:var(--cichy); font-size:8px; }
+.kolo-suma { fill:var(--tekst); font-size:13px; font-weight:800; }
+.kolo-segment.kat-1, .kropka-kategorii.kat-1 { stroke:var(--kat-1); background:var(--kat-1); }
+.kolo-segment.kat-2, .kropka-kategorii.kat-2 { stroke:var(--kat-2); background:var(--kat-2); }
+.kolo-segment.kat-3, .kropka-kategorii.kat-3 { stroke:var(--kat-3); background:var(--kat-3); }
+.kolo-segment.kat-4, .kropka-kategorii.kat-4 { stroke:var(--kat-4); background:var(--kat-4); }
+.kolo-segment.kat-5, .kropka-kategorii.kat-5 { stroke:var(--kat-5); background:var(--kat-5); }
+.kolo-segment.kat-6, .kropka-kategorii.kat-6 { stroke:var(--kat-6); background:var(--kat-6); }
+.kolo-segment.kat-7, .kropka-kategorii.kat-7 { stroke:var(--kat-7); background:var(--kat-7); }
+.kolo-segment.kat-8, .kropka-kategorii.kat-8 { stroke:var(--kat-8); background:var(--kat-8); }
+.kolo-segment { fill:none; }
+.kropka-kategorii { width:10px; height:10px; border-radius:var(--r-kolo); flex:none; stroke:none; }
+.kategorie-legenda { list-style:none; margin:0; padding:0; display:grid; gap:var(--s1); width:100%; }
+.kategoria-wiersz { display:flex; align-items:center; gap:var(--s2); width:100%; padding:var(--s2) 0; background:none; border:0; color:inherit; font:inherit; text-align:left; }
+button.kategoria-wiersz { cursor:pointer; }
+.kategoria-nazwa { flex:1; }
+.kategoria-procent { min-width:3ch; text-align:right; }
+.platnosci-suma { margin:0; font-size:var(--f-drobna); }
