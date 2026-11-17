@@ -17,11 +17,3 @@ export function wczytajProfilB2B(): ProfilB2B {
     return DOMYSLNY_PROFIL_B2B;
   }
 }
-
-export function zapiszProfilB2B(profil: ProfilB2B): void {
-  try {
-    localStorage.setItem(KLUCZ_PROFILU_B2B, JSON.stringify(profil));
-  } catch {
-    // ignoruj błędy pamięci
-  }
-}

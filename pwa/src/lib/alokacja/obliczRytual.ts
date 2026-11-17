@@ -1,28 +1,6 @@
 import { symulujNadplate } from '../kredyt/symulujNadplate.ts';
 import type { ParametryKredytu } from '../kredyt/typy.ts';
-
-export const KLUCZ_RYTUALU = 'finanse.rytual.alokacja';
-
-export type ZapisanyRytual = {
-  dataZatwierdzenia: string;
-  miesiac: string;
-  wplyw: number;
-  nadplataKredytu: number;
-  inwestycjePoduszka: number;
-  portfelWolny: number;
-};
-
-export type WynikRytualu = {
-  wplyw: number;
-  kosztyBazy: number;
-  nadwyzka: number;
-  nadplataKredytu: number;
-  inwestycjePoduszka: number;
-  portfelWolny: number;
-  zaoszczedzoneOdsetki: number;
-  zaoszczedzoneMiesiace: number;
-  zaoszczedzonyCzasTekst: string;
-};
+import type { WynikRytualu } from './typy.ts';
 
 export function obliczRytual(
   wplyw: number,
@@ -63,22 +41,4 @@ export function obliczRytual(
     zaoszczedzoneMiesiace,
     zaoszczedzonyCzasTekst,
   };
-}
-
-export function wczytajRytual(): ZapisanyRytual | null {
-  try {
-    const raw = localStorage.getItem(KLUCZ_RYTUALU);
-    if (!raw) return null;
-    return JSON.parse(raw) as ZapisanyRytual;
-  } catch {
-    return null;
-  }
-}
-
-export function zapiszRytual(r: ZapisanyRytual): void {
-  try {
-    localStorage.setItem(KLUCZ_RYTUALU, JSON.stringify(r));
-  } catch {
-    // ignoruj błąd pamięci
-  }
 }

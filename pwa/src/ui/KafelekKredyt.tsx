@@ -1,4 +1,5 @@
 import { kwota } from '../lib/format/kwota.ts';
+import { czyPustyKredyt } from '../lib/kredyt/czyPustyKredyt.ts';
 import { obliczLtv } from '../lib/kredyt/obliczLtv.ts';
 import type { ParametryKredytu } from '../lib/kredyt/typy.ts';
 
@@ -9,6 +10,18 @@ type Props = {
 
 export function KafelekKredyt({ kredyt, przejdzDoPlanu }: Props) {
   const ltv = obliczLtv(kredyt.pozostalyKapital, kredyt.wartoscNieruchomosci);
+
+  if (czyPustyKredyt(kredyt)) {
+    return (
+      <article className="kafelek-kokpitu kafelek-kredyt">
+        <div className="kafelek-naglowek">
+          <span className="etykieta-kicker ogien">Kredyt hipoteczny</span>
+          <button type="button" className="link drobny" onClick={przejdzDoPlanu}>Dodaj kredyt ↗</button>
+        </div>
+        <p className="cichy">Nie dodano kredytu.</p>
+      </article>
+    );
+  }
 
   return (
     <article className="kafelek-kokpitu kafelek-kredyt">

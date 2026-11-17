@@ -73,3 +73,61 @@ test('ręczne wpisy gotówkowe są domyślnie wyłączone i włączają się tyl
   assert.equal(parsujUstawienia({ gotowka: 'tak' }).gotowka, false);
   assert.equal(parsujUstawienia({ gotowka: true }).gotowka, true);
 });
+
+import { klasyfikujFilar } from '../pwa/src/lib/alokacja/klasyfikujFilar.ts';
+import { sformatujCzas } from '../pwa/src/lib/format/sformatujCzas.ts';
+
+test('filary: bez fałszywych trafień po podciągu, z polskimi znakami (ł)', () => {
+  const f = (kontrahent: string) => klasyfikujFilar({ id: 'x', kontoUid: 'a', data: '2026-11-01', kwota: -10, kontrahent, opis: '', status: 'BOOK' });
+  assert.equal(f('Bankomat PKO'), 'zycie'); // wypłata gotówki to nie koszt stały
+  assert.equal(f('Mediaplus'), 'zycie');
+  assert.equal(f('Giełda Papierów Wartościowych'), 'majatek');
+  assert.equal(f('Spółdzielnia Mieszkaniowa'), 'stale');
+  assert.equal(f('Rata kredytu'), 'stale');
+  assert.equal(f('Lidl'), 'zycie');
+});
+
+test('czas po polsku: 1 rok, 2-4 lata, 22 lata, 25 lat, miesiące', () => {
+  assert.equal(sformatujCzas(12), '1 rok');
+  assert.equal(sformatujCzas(24), '2 lata');
+  assert.equal(sformatujCzas(22 * 12), '22 lata');
+  assert.equal(sformatujCzas(25 * 12 + 3), '25 lat i 3 mies.');
+  assert.equal(sformatujCzas(8), '8 mies.');
+  assert.equal(sformatujCzas(0), '0 mies.');
+});
+
+import { czyPustyKredyt } from '../pwa/src/lib/kredyt/czyPustyKredyt.ts';
+import { obliczRate } from '../pwa/src/lib/kredyt/obliczRate.ts';
+import { DOMYSLNY_KREDYT, PUSTY_KREDYT } from '../pwa/src/lib/kredyt/stale.ts';
+import { symulujNadplate } from '../pwa/src/lib/kredyt/symulujNadplate.ts';
+import { wczytajKredyt } from '../pwa/src/lib/kredyt/wczytajKredyt.ts';
+
+test('kredyt: w trybie rzeczywistym domyślnie pusty (bez zmyślonych liczb), w demo przykładowy', () => {
+  assert.equal(wczytajKredyt(false), PUSTY_KREDYT);
+  assert.equal(wczytajKredyt(true), DOMYSLNY_KREDYT);
+  assert.equal(czyPustyKredyt(PUSTY_KREDYT), true);
+  assert.equal(czyPustyKredyt(DOMYSLNY_KREDYT), false);
+});
+
+test('symulacja "obniżenie raty": okres bez zmian, nowa rata = annuitet po nadpłacie, oszczędność dodatnia i realistyczna', () => {
+  const w = symulujNadplate(DOMYSLNY_KREDYT, { miesiecznie: 3000, jednorazowo: 0, strategia: 'obnizenie_raty' });
+  const k = DOMYSLNY_KREDYT;
+  assert.equal(w.nowyOkresMiesiecy, k.pozostaloMiesiecy);
+  assert.equal(w.zaoszczedzoneMiesiace, 0);
+  assert.equal(w.nowaRata, Math.round(obliczRate(k.pozostalyKapital - 3000, k.oprocentowanieRoczne, k.pozostaloMiesiecy)));
+  assert.ok(w.nowaRata < obliczRate(k.pozostalyKapital, k.oprocentowanieRoczne, k.pozostaloMiesiecy));
+  assert.ok(w.zaoszczedzoneOdsetki > 0 && w.zaoszczedzoneOdsetki < 20000); // jedna nadpłata 3000 zł, a nie 330 tys.
+});
+
+test('symulacja "skrócenie okresu": +3000/mies. skraca do 102 mies. (13 lat i 6 mies. szybciej)', () => {
+  const w = symulujNadplate(DOMYSLNY_KREDYT, { miesiecznie: 3000, jednorazowo: 0, strategia: 'skrocenie_okresu' });
+  assert.equal(w.nowyOkresMiesiecy, 102);
+  assert.equal(w.zaoszczedzonyCzasTekst, '13 lat i 6 mies.');
+});
+
+test('symulacja bez nadpłat i dla pustego kredytu nie daje śmieci (NaN)', () => {
+  const zero = symulujNadplate(PUSTY_KREDYT, { miesiecznie: 1000, jednorazowo: 0, strategia: 'obnizenie_raty' });
+  assert.ok(Object.values(zero).every((x) => typeof x !== 'number' || Number.isFinite(x)));
+  const brak = symulujNadplate(DOMYSLNY_KREDYT, { miesiecznie: 0, jednorazowo: 0, strategia: 'obnizenie_raty' });
+  assert.equal(brak.zaoszczedzoneOdsetki, 0);
+});

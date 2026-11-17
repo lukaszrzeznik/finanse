@@ -1,4 +1,4 @@
-import { DEFINICJE_KAFELKOW, DOMYSLNA_KONFIGURACJA_KOKPITU, KLUCZ_KOKPITU } from './stale.ts';
+import { DEFINICJE_KAFELKOW, DOMYSLNA_KONFIGURACJA_KOKPITU } from './stale.ts';
 import type { IdKafelkaSystemowego, KonfiguracjaKokpitu, WlasnyKafelek } from './typy.ts';
 
 export function parsujKokpit(x: unknown): KonfiguracjaKokpitu {
@@ -34,22 +34,4 @@ export function parsujKokpit(x: unknown): KonfiguracjaKokpitu {
     : [];
 
   return { kolejnosc: unikalnaKolejnosc, ukryte, wlasne };
-}
-
-export function wczytajKokpit(): KonfiguracjaKokpitu {
-  try {
-    const raw = localStorage.getItem(KLUCZ_KOKPITU);
-    if (!raw) return DOMYSLNA_KONFIGURACJA_KOKPITU;
-    return parsujKokpit(JSON.parse(raw));
-  } catch {
-    return DOMYSLNA_KONFIGURACJA_KOKPITU;
-  }
-}
-
-export function zapiszKokpit(k: KonfiguracjaKokpitu): void {
-  try {
-    localStorage.setItem(KLUCZ_KOKPITU, JSON.stringify(k));
-  } catch {
-    // ignoruj błąd zapisu
-  }
 }

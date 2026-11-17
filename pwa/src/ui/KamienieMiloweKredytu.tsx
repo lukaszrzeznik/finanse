@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { useMemo } from 'react';
 import { kwota } from '../lib/format/kwota.ts';
-import { obliczStanGryKredytu } from '../lib/kredyt/graOKredyt.ts';
+import { obliczStanGryKredytu } from '../lib/kredyt/obliczStanGryKredytu.ts';
 import type { OpcjeNadplaty, ParametryKredytu } from '../lib/kredyt/typy.ts';
 
 type Props = {

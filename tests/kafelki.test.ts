@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parsujKokpit } from '../pwa/src/lib/kafelki/zarzadzajKokpitem.ts';
+import { parsujKokpit } from '../pwa/src/lib/kafelki/parsujKokpit.ts';
 import { DOMYSLNA_KONFIGURACJA_KOKPITU } from '../pwa/src/lib/kafelki/stale.ts';
 
 test('parsujKokpit: brak danych daje domyślną konfigurację', () => {

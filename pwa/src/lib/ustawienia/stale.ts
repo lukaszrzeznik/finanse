@@ -12,6 +12,14 @@ export const DOMYSLNY_AKCENT = '#B6F36A';
 export const AKCENTY = ['#B6F36A', '#5EEAD4', '#7DD3FC', '#FBBF24', '#FB7185', '#C4B5FD'];
 export const MAX_MNOZNIK = 1.5;
 
+/** Gotowe style wyglądu jednym dotknięciem (akcent, poświata tła, szkło). */
+export const STYLE_MOTYWU: [string, Pick<Ustawienia, 'akcent' | 'aura' | 'szklo'>][] = [
+  ['Liquid Glass', { akcent: null, aura: 1, szklo: 1 }],
+  ['Ocean', { akcent: '#7DD3FC', aura: 0.45, szklo: 0.8 }],
+  ['Lawenda', { akcent: '#C4B5FD', aura: 0.7, szklo: 1.2 }],
+  ['Minimal', { akcent: null, aura: 0, szklo: 0 }],
+];
+
 export const DOMYSLNE: Ustawienia = {
   wersja: 1,
   ukladStart: parsujUklad(null),

@@ -1,37 +1,6 @@
+import { dodajMiesiaceDoDaty } from '../format/dodajMiesiaceDoDaty.ts';
 import { symulujNadplate } from './symulujNadplate.ts';
-import type { OpcjeNadplaty, ParametryKredytu } from './typy.ts';
-
-export type KamienMilowy = {
-  id: string;
-  nazwa: string;
-  opis: string;
-  osiagniety: boolean;
-  procentPostepu: number;
-  brakujacaKwota: number;
-};
-
-export type StanGryKredytu = {
-  /** Całkowite odsetki, które bank chciałby zarobić bez Twoich nadpłat (PLN). */
-  odsetkiBankuBazowe: number;
-  /** Ile czystych odsetek odbierasz bankowi dzięki nadpłatom (PLN). */
-  odebraneOdsetki: number;
-  /** Procent odebranych odsetek (np. 45%). */
-  procentOdebranychOdsetek: number;
-  /** Oficjalna data końca kredytu w banku (np. "Kwiecień 2049"). */
-  dataBazowaKonca: string;
-  /** Twoja przyspieszona data wolności finansowej (np. "Październik 2030"). */
-  dataWolnosci: string;
-  /** O ile lat i miesięcy szybciej będziesz wolny od długu. */
-  zaoszczedzonyCzasTekst: string;
-  /** Lista kamieni milowych w drodze do spłaty mieszkania. */
-  kamienieMilowe: KamienMilowy[];
-};
-
-function dodajMiesiaceDoDaty(dataStart: Date, miesiace: number): string {
-  const d = new Date(dataStart);
-  d.setMonth(d.getMonth() + miesiace);
-  return d.toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' });
-}
+import type { KamienMilowy, OpcjeNadplaty, ParametryKredytu, StanGryKredytu } from './typy.ts';
 
 export function obliczStanGryKredytu(
   kredyt: ParametryKredytu,

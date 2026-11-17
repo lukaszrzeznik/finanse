@@ -1,7 +1,9 @@
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { kwota } from '../lib/format/kwota.ts';
-import { obliczRytual, wczytajRytual, zapiszRytual } from '../lib/alokacja/rytualWyplaty.ts';
+import { obliczRytual } from '../lib/alokacja/obliczRytual.ts';
+import { wczytajRytual } from '../lib/alokacja/wczytajRytual.ts';
+import { zapiszRytual } from '../lib/alokacja/zapiszRytual.ts';
 import type { ParametryKredytu } from '../lib/kredyt/typy.ts';
 
 type Props = {

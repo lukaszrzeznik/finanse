@@ -3,7 +3,7 @@ import { ID_REFRAKCJI, REFRAKCJA } from '../lib/szklo/ustawienia.ts';
 
 export function FiltrySzkla() {
   return (
-    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
+    <svg className="filtry-szkla" width="0" height="0" aria-hidden="true" focusable="false">
       <filter id={ID_REFRAKCJI} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency={REFRAKCJA.czestotliwosc} numOctaves={REFRAKCJA.oktawy} seed={REFRAKCJA.ziarno} result="szum" />
         <feGaussianBlur in="szum" stdDeviation={REFRAKCJA.wygladzenie} result="mapa" />

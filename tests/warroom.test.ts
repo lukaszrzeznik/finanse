@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { obliczStanGryKredytu } from '../pwa/src/lib/kredyt/graOKredyt.ts';
-import { obliczRytual } from '../pwa/src/lib/alokacja/rytualWyplaty.ts';
+import { obliczStanGryKredytu } from '../pwa/src/lib/kredyt/obliczStanGryKredytu.ts';
+import { obliczRytual } from '../pwa/src/lib/alokacja/obliczRytual.ts';
 import type { ParametryKredytu } from '../pwa/src/lib/kredyt/typy.ts';
 
 const testKredyt: ParametryKredytu = {

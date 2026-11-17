@@ -1,14 +1,7 @@
+import { sformatujCzas } from '../format/sformatujCzas.ts';
 import { obliczRate } from './obliczRate.ts';
+import { odsetkiHarmonogramu } from './odsetkiHarmonogramu.ts';
 import type { OpcjeNadplaty, ParametryKredytu, WynikSymulacji } from './typy.ts';
-
-function sformatujCzas(miesiace: number): string {
-  if (miesiace <= 0) return '0 mies.';
-  const lata = Math.floor(miesiace / 12);
-  const reszta = miesiace % 12;
-  if (lata === 0) return `${reszta} mies.`;
-  if (reszta === 0) return `${lata} ${lata === 1 ? 'rok' : lata < 5 ? 'lata' : 'lat'}`;
-  return `${lata} ${lata === 1 ? 'rok' : lata < 5 ? 'lata' : 'lat'} i ${reszta} mies.`;
-}
 
 export function symulujNadplate(kredyt: ParametryKredytu, opcje: OpcjeNadplaty): WynikSymulacji {
   const { pozostalyKapital, oprocentowanieRoczne, pozostaloMiesiecy, rataMiesieczna } = kredyt;
@@ -46,24 +39,14 @@ export function symulujNadplate(kredyt: ParametryKredytu, opcje: OpcjeNadplaty):
       saldo -= czescKapitalowa;
     }
   } else {
-    // Obniżenie raty przy zachowaniu okresu
-    miesiaceDoKonca = pozostaloMiesiecy;
-    let pozostalo = pozostaloMiesiecy;
-
-    for (let m = 0; m < pozostaloMiesiecy && saldo > 0.01; m++) {
-      const ekstra = (m === 0 ? opcje.jednorazowo : 0) + opcje.miesiecznie;
-      saldo = Math.max(0, saldo - ekstra);
-      if (saldo <= 0.01) {
-        miesiaceDoKonca = m + 1;
-        break;
-      }
-      nowaRata = obliczRate(saldo, oprocentowanieRoczne, pozostalo);
-      const ods = saldo * r;
-      sumaOdsetekNadplata += ods;
-      const kap = Math.min(saldo, Math.max(0, nowaRata - ods));
-      saldo -= kap;
-      pozostalo--;
-    }
+    // Obniżenie raty: jedna nadpłata teraz (jednorazowa + miesięczna), rata przeliczona na ten sam okres.
+    // Oszczędność liczona względem harmonogramu annuitetowego tych samych parametrów (spójnie z nową ratą).
+    const nowySaldo = Math.max(0, pozostalyKapital - opcje.jednorazowo - opcje.miesiecznie);
+    const rataBazowa = obliczRate(pozostalyKapital, oprocentowanieRoczne, pozostaloMiesiecy);
+    sumaOdsetekBazowych = odsetkiHarmonogramu(pozostalyKapital, r, rataBazowa, pozostaloMiesiecy);
+    nowaRata = nowySaldo > 0 ? obliczRate(nowySaldo, oprocentowanieRoczne, pozostaloMiesiecy) : 0;
+    miesiaceDoKonca = nowySaldo > 0 ? pozostaloMiesiecy : 0;
+    sumaOdsetekNadplata = odsetkiHarmonogramu(nowySaldo, r, nowaRata, pozostaloMiesiecy);
   }
 
   const zaoszczedzoneOdsetki = Math.max(0, Math.round((sumaOdsetekBazowych - sumaOdsetekNadplata) * 100) / 100);

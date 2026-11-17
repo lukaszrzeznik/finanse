@@ -1,6 +1,8 @@
 import { motion } from 'motion/react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { kwota } from '../lib/format/kwota.ts';
+import { sformatujCzas } from '../lib/format/sformatujCzas.ts';
+import { czyPustyKredyt } from '../lib/kredyt/czyPustyKredyt.ts';
 import { obliczLtv } from '../lib/kredyt/obliczLtv.ts';
 import { DOMYSLNA_NADPLATA, PRESETY_NADPLAT } from '../lib/kredyt/stale.ts';
 import { symulujNadplate } from '../lib/kredyt/symulujNadplate.ts';
@@ -31,6 +33,17 @@ export function KredytWidok({ kredyt, otworzEdycje, arbitraz }: Props) {
   const zmienStrategie = (strategia: TypNadplaty) => {
     setOpcje((prev) => ({ ...prev, strategia }));
   };
+
+  if (czyPustyKredyt(kredyt)) {
+    return (
+      <section className="karta-modul pusty-stan">
+        <span className="etykieta-kicker">Kredyt hipoteczny</span>
+        <p><b>Nie dodano kredytu</b></p>
+        <small>Wpisz saldo, oprocentowanie i ratę, a pokażemy LTV, kalkulator nadpłat i kamienie milowe.</small>
+        <button type="button" className="glowny" onClick={otworzEdycje}>Dodaj kredyt</button>
+      </section>
+    );
+  }
 
   return (
     <div className="kredyt-widok">
@@ -146,13 +159,13 @@ export function KredytWidok({ kredyt, otworzEdycje, arbitraz }: Props) {
               <div>
                 <small>Skracasz kredyt o:</small>
                 <b className="plus">{wynik.zaoszczedzonyCzasTekst}</b>
-                <span className="drobny-opis">Nowy czas spłaty: {Math.floor(wynik.nowyOkresMiesiecy / 12)} lat i {wynik.nowyOkresMiesiecy % 12} mies.</span>
+                <span className="drobny-opis">Nowy czas spłaty: {sformatujCzas(wynik.nowyOkresMiesiecy)}</span>
               </div>
             ) : (
               <div>
                 <small>Nowa niższa rata:</small>
                 <b className="plus liczby">{kwota(wynik.nowaRata)}</b>
-                <span className="drobny-opis">Poprzednia rata: {kwota(kredyt.rataMiesieczna)}</span>
+                <span className="drobny-opis">Poprzednia rata: {kwota(kredyt.rataMiesieczna)}. Liczone dla jednej nadpłaty teraz ({kwota(opcje.jednorazowo + opcje.miesiecznie)}), okres bez zmian ({sformatujCzas(wynik.nowyOkresMiesiecy)}).</span>
               </div>
             )}
           </div>
