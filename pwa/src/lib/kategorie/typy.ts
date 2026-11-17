@@ -1,6 +1,9 @@
 /** Stabilny identyfikator kategorii (nie zmienia się po zmianie nazwy, więc budżety i reguły się nie psują). */
 export type IdKategorii = string;
-export type DefinicjaKategorii = { id: IdKategorii; nazwa: string; slowa: string[] };
+/** Grupa główna kategorii (np. "Zdrowie i sport"): kategorie są jej podkategoriami. */
+export type IdGrupy = string;
+export type DefinicjaGrupy = { id: IdGrupy; nazwa: string };
+export type DefinicjaKategorii = { id: IdKategorii; nazwa: string; slowa: string[]; grupa?: IdGrupy };
 /** Reguła z poprawki użytkownika: kontrahent (znormalizowany) -> kategoria. Ma pierwszeństwo przed słowami kluczowymi. */
 export type Regula = { kontrahent: string; kategoria: IdKategorii };
 export type WierszKategorii = { kategoria: IdKategorii; nazwa: string; suma: number; udzial: number };

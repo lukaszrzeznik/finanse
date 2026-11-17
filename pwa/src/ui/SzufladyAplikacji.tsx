@@ -5,6 +5,8 @@ import { czyWlasny } from '../lib/analiza/czyWlasny.ts';
 import { czyReczna } from '../lib/gotowka/czyReczna.ts';
 import type { NowaPozycja } from '../lib/gotowka/typy.ts';
 import { PRESET_MINIMALNY, PRESET_PELNY } from '../lib/kafelki/presety.ts';
+import { KATEGORIE_DOMYSLNE } from '../lib/kategorie/domyslne.ts';
+import { GRUPY_DOMYSLNE } from '../lib/kategorie/grupyDomyslne.ts';
 import { dodajRegule } from '../lib/kategorie/dodajRegule.ts';
 import { kategoria } from '../lib/kategorie/kategoria.ts';
 import { kluczSprzedawcy } from '../lib/kategorie/kluczSprzedawcy.ts';
@@ -14,6 +16,7 @@ import type { ParametryKredytu } from '../lib/kredyt/typy.ts';
 import type { OtwartaSzuflada } from '../lib/nawigacja/szuflada.ts';
 import { useUstawienia } from '../hooks/useUstawienia.ts';
 import { DostosujKokpit } from './DostosujKokpit.tsx';
+import { EdytorGrup } from './EdytorGrup.tsx';
 import { EdytorKategorii } from './EdytorKategorii.tsx';
 import { FormularzBudzetu } from './FormularzBudzetu.tsx';
 import { FormularzKredytu } from './FormularzKredytu.tsx';
@@ -76,7 +79,8 @@ export function SzufladyAplikacji({ szuflada, ustaw, konta, transakcje, transakc
           presetKokpitu={(p) => zmien({ kokpit: p === 'minimalny' ? PRESET_MINIMALNY : PRESET_PELNY })} otworzKredyt={() => ustaw({ rodzaj: 'kredyt' })} />
       </Szuflada>
       <Szuflada otwarta={jest('kategorie')} zamknij={zamknij} tytul="Kategorie">
-        <EdytorKategorii kategorie={ustawienia.kategorie} zapisz={(kategorie) => zmien({ kategorie })} />
+        <EdytorKategorii kategorie={ustawienia.kategorie} grupy={ustawienia.grupy} zapisz={(kategorie) => zmien({ kategorie })} przywroc={() => zmien({ kategorie: KATEGORIE_DOMYSLNE, grupy: GRUPY_DOMYSLNE })} />
+        <EdytorGrup grupy={ustawienia.grupy} zapisz={(grupy) => zmien({ grupy })} />
         <ListaRegulKategorii reguly={ustawienia.reguly} kategorie={ustawienia.kategorie} transakcje={transakcjePLN}
           zmien={(kontrahent, kat) => zmien({ reguly: dodajRegule(ustawienia.reguly, kontrahent, kat) })} usun={(kontrahent) => zmien({ reguly: usunRegule(ustawienia.reguly, kontrahent) })} />
       </Szuflada>

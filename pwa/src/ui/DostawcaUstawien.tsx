@@ -16,7 +16,7 @@ export function DostawcaUstawien({ children, zakres, userId }: { children: React
     ustawienia,
     synchronizacja,
     zmien: (czesc: Partial<Ustawienia>) => setUstawienia((u) => ({ ...u, ...czesc })),
-    resetuj: () => setUstawienia(u=>({...DOMYSLNE,kategoriePozycji:u.kategoriePozycji,kapital:u.kapital,inteligencja:u.inteligencja,kredyt:u.kredyt,profilB2B:u.profilB2B,rytual:u.rytual,kategorie:u.kategorie,reguly:u.reguly})),
+    resetuj: () => setUstawienia(u=>({...DOMYSLNE,kategoriePozycji:u.kategoriePozycji,kapital:u.kapital,inteligencja:u.inteligencja,kredyt:u.kredyt,profilB2B:u.profilB2B,rytual:u.rytual,kategorie:u.kategorie,grupy:u.grupy,reguly:u.reguly})),
   }), [ustawienia,synchronizacja]);
   return <KontekstUstawien.Provider value={wartosc}>{children}</KontekstUstawien.Provider>;
 }

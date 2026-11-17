@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { liczbaSlow } from '../lib/format/liczbaSlow.ts';
-import type { DefinicjaKategorii, IdKategorii } from '../lib/kategorie/typy.ts';
-import { ID_INNE } from '../lib/kategorie/stale.ts';
+import type { DefinicjaGrupy, DefinicjaKategorii, IdKategorii } from '../lib/kategorie/typy.ts';
+import { ID_INNE, NAZWA_GRUPY_INNE } from '../lib/kategorie/stale.ts';
 
-type Props = { kategorie: DefinicjaKategorii[]; edytuj: (id: IdKategorii | null) => void; przesun: (id: IdKategorii, kierunek: -1 | 1) => void; przywroc: () => void };
+type Props = { kategorie: DefinicjaKategorii[]; grupy: DefinicjaGrupy[]; edytuj: (id: IdKategorii | null) => void; przesun: (id: IdKategorii, kierunek: -1 | 1) => void; przywroc: () => void };
 
-export function ListaKategorii({ kategorie, edytuj, przesun, przywroc }: Props) {
+export function ListaKategorii({ kategorie, grupy, edytuj, przesun, przywroc }: Props) {
   const [pewny, setPewny] = useState(false);
   const ruchome = kategorie.filter((k) => k.id !== ID_INNE);
   return (
@@ -18,7 +18,7 @@ export function ListaKategorii({ kategorie, edytuj, przesun, przywroc }: Props) 
           return (
             <li key={k.id} className="wiersz kategoria-edycja">
               <button type="button" className="opis-przycisk" onClick={() => edytuj(k.id)}>
-                <span className="opis"><b>{k.nazwa}</b><small>{k.id === ID_INNE ? 'Reszta transakcji' : liczbaSlow(k.slowa.length)}</small></span>
+                <span className="opis"><b>{k.nazwa}</b><small>{k.id === ID_INNE ? 'Reszta transakcji' : liczbaSlow(k.slowa.length)} · {grupy.find((g) => g.id === k.grupa)?.nazwa ?? NAZWA_GRUPY_INNE}</small></span>
               </button>
               {i >= 0 && (
                 <span className="strzalki">

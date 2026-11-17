@@ -4,7 +4,7 @@ import type { KonfiguracjaKokpitu } from '../kafelki/typy.ts';
 import type { ParametryKredytu } from '../kredyt/typy.ts';
 import type { PreferencjeAI } from '../inteligencja/typy.ts';
 import type { ProfilKapitalu } from '../kapital/typy.ts';
-import type { DefinicjaKategorii, Regula } from '../kategorie/typy.ts';
+import type { DefinicjaKategorii, Regula, DefinicjaGrupy } from '../kategorie/typy.ts';
 
 export type Gestosc = 'zwarta' | 'standard' | 'luzna';
 
@@ -34,6 +34,8 @@ export type Ustawienia = {
   horyzontNadchodzacych: number;
   /** Własne kategorie (kolejność = priorytet dopasowania) i reguły nauczone z poprawek. */
   kategorie: DefinicjaKategorii[];
+  /** Grupy główne kategorii (podkategorie należą do jednej grupy). */
+  grupy: DefinicjaGrupy[];
   reguly: Regula[];
   /** Ręczne wpisy gotówkowe (konto Gotówka i przycisk wpisu). Domyślnie włączone, żeby Gotówka była widoczna obok kont. */
   gotowka: boolean;

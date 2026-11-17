@@ -27,7 +27,7 @@ test('budżet: zostało, wykorzystanie, przekroczenie i kwota dzienna', () => {
 test('kategoria z budżetem, ale bez wydatków, też jest widoczna; limit null gdy brak budżetu', () => {
   const wynik = polaczZBudzetami([w('jedzenie', 10)], [{ kategoria: 'dom', limit: 1000 }], { udzial: 1, dniPozostalo: 0 }, KATEGORIE_DOMYSLNE);
   assert.equal(wynik.find((x) => x.kategoria === 'dom')?.zostalo, 1000);
-  assert.equal(wynik.find((x) => x.kategoria === 'dom')?.nazwa, 'Dom');
+  assert.equal(wynik.find((x) => x.kategoria === 'dom')?.nazwa, 'Dom i opłaty');
   assert.equal(wynik.find((x) => x.kategoria === 'jedzenie')?.limit, null);
 });
 

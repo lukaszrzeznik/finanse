@@ -1,0 +1,13 @@
+.kat-okresu-wiersz { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"nazwa kwota" "pasek pasek" "meta meta"; gap:var(--s1) var(--s3); width:100%; padding:var(--s3) 0; text-align:left; color:inherit; background:none; border:0; font:inherit; cursor:pointer; }
+.kat-okresu-nazwa { grid-area:nazwa; overflow-wrap:anywhere; }
+.kat-okresu-wiersz > .kwota { grid-area:kwota; }
+.kat-okresu-pasek { grid-area:pasek; height:6px; border-radius:var(--r-pigulka); background:color-mix(in srgb,var(--akcent) 18%,transparent); overflow:hidden; }
+.kat-okresu-pasek i { display:block; height:100%; border-radius:inherit; background:var(--akcent); }
+.kat-okresu-meta { grid-area:meta; display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2); }
+li + li > .kat-okresu-wiersz { border-top:1px solid var(--linia); }
+.kat-okresu-wiersz.podkategoria { display:grid; grid-template-areas:"nazwa kwota" "meta meta"; grid-template-columns:minmax(0,1fr) auto; gap:var(--s1) var(--s3); padding:var(--s2) 0; font-size:var(--f-mala); cursor:default; }
+.podkategorie { list-style:none; margin:0 0 var(--s2); padding:0 0 0 var(--s4); border-left:2px solid var(--linia); display:grid; }
+.podkategorie > li + li { border-top:1px solid var(--linia); }
+.sekcje-lista input.pole-grupy, input.pole-grupy { width:100%; height:auto; min-height:var(--dotyk); padding:var(--s2) var(--s3); }
+.kategoria-strzalka { color:var(--cichy); font-size:var(--f-mala); }
+.kategoria-wiersz.podkategoria { padding-block:var(--s1); font-size:var(--f-mala); }

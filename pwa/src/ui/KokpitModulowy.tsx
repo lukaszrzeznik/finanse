@@ -15,6 +15,7 @@ import { KafelekKoperty } from './KafelekKoperty.tsx';
 import { KafelekSubskrypcje } from './KafelekSubskrypcje.tsx';
 import type { AnalizaMiesiecy } from '../lib/analiza/typy.ts';
 import type { WierszKategorii } from '../lib/kategorie/typy.ts';
+import type { WierszGrupy } from '../lib/kategorie/wgGrup.ts';
 import { KafelekCashflow } from './KafelekCashflow.tsx';
 import { KafelekKategorie } from './KafelekKategorie.tsx';
 import { KafelekNaDzis } from './KafelekNaDzis.tsx';
@@ -42,7 +43,7 @@ type Props = {
   otworzNaDzis: () => void;
   zmiany: ZmianyOkresow;
   analiza: AnalizaMiesiecy;
-  kategorie: WierszKategorii[];
+  grupyKategorii: WierszGrupy<WierszKategorii>[];
   otworzKategorie: (kategoria: IdKategorii) => void;
   koperty: WierszBudzetu[];
   tempoMiesiaca: number;
@@ -77,7 +78,7 @@ export function KokpitModulowy({
   otworzNaDzis,
   zmiany,
   analiza,
-  kategorie,
+  grupyKategorii,
   otworzKategorie,
   koperty,
   tempoMiesiaca,
@@ -119,7 +120,7 @@ export function KokpitModulowy({
             return <KafelekNaDzis key={id} wynik={naDzis} celOszczedzania={celOszczedzania} otworzUstawienia={otworzNaDzis} />;
           }
 
-          if (id === 'kategorie') return <KafelekKategorie key={id} wiersze={kategorie} otworz={otworzKategorie} />;
+          if (id === 'kategorie') return <KafelekKategorie key={id} grupy={grupyKategorii} otworz={otworzKategorie} />;
 
           if (id === 'cashflow') return <KafelekCashflow key={id} wplywy={analiza.biezacy.wplywy} wydatki={analiza.biezacy.wydatki} bilans={analiza.biezacy.bilans} stopa={analiza.stopaOszczedzania} zmiana={zmiany.mm?.bilans ?? null} />;
 

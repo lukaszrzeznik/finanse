@@ -53,7 +53,7 @@ export function Dane({ zrodlo, wyloguj }: Props) {
   const kokpit = ustawienia.kokpit;
   const profilB2B = ustawienia.profilB2B;
   const m = useModelFinansowy({ transakcje: stan?.transakcje ?? [], budzety: stan?.budzety ?? [], konta, miesiac, wybrane, ustawienia, kredyt });
-  const { rozstrzygniecia, efektywneReguly, tempo, wkrotce, analiza, zmiany, kategorieMiesiaca, koperty, kapital, netWorth, alokacja, runway, podatkiB2B: wynikB2B, naDzis, poprzedniPelny } = m;
+  const { rozstrzygniecia, efektywneReguly, grupyMiesiaca, tempo, wkrotce, analiza, zmiany, koperty, kapital, netWorth, alokacja, runway, podatkiB2B: wynikB2B, naDzis, poprzedniPelny } = m;
   const blokada = szuflada !== null;
 
   return (
@@ -74,7 +74,7 @@ export function Dane({ zrodlo, wyloguj }: Props) {
                 otworzNaDzis={() => otworz('naDzis')}
                 zmiany={zmiany}
                 analiza={analiza}
-                kategorie={kategorieMiesiaca}
+                grupyKategorii={grupyMiesiaca}
                 otworzKategorie={(id) => { ustawFiltrKategorii(id); ustawWejscieHistorii((n) => n + 1); zmienEkran('transakcje'); }}
                 koperty={koperty}
                 tempoMiesiaca={tempo.udzial}

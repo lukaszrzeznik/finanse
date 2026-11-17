@@ -1,13 +1,15 @@
 import { useState, type FormEvent } from 'react';
-import { ID_INNE, MAX_NAZWA } from '../lib/kategorie/stale.ts';
-import type { DefinicjaKategorii } from '../lib/kategorie/typy.ts';
+import { ID_GRUPY_INNE, ID_INNE, MAX_NAZWA } from '../lib/kategorie/stale.ts';
+import type { DefinicjaGrupy, DefinicjaKategorii } from '../lib/kategorie/typy.ts';
 import { zSzkicuKategorii } from '../lib/kategorie/zSzkicuKategorii.ts';
+import { Wybor } from './Wybor.tsx';
 
-type Props = { poczatkowa: DefinicjaKategorii | null; kategorie: DefinicjaKategorii[]; zapisz: (k: DefinicjaKategorii) => void; usun: (() => void) | null; wroc: () => void };
+type Props = { poczatkowa: DefinicjaKategorii | null; kategorie: DefinicjaKategorii[]; grupy: DefinicjaGrupy[]; zapisz: (k: DefinicjaKategorii) => void; usun: (() => void) | null; wroc: () => void };
 
-export function FormularzKategorii({ poczatkowa, kategorie, zapisz, usun, wroc }: Props) {
+export function FormularzKategorii({ poczatkowa, kategorie, grupy, zapisz, usun, wroc }: Props) {
   const [nazwa, setNazwa] = useState(poczatkowa?.nazwa ?? '');
   const [slowa, setSlowa] = useState(poczatkowa?.slowa.join(', ') ?? '');
+  const [grupa, setGrupa] = useState(poczatkowa?.grupa ?? ID_GRUPY_INNE);
   const [blad, setBlad] = useState('');
   const inne = poczatkowa?.id === ID_INNE;
 
@@ -15,13 +17,14 @@ export function FormularzKategorii({ poczatkowa, kategorie, zapisz, usun, wroc }
     z.preventDefault();
     const wynik = zSzkicuKategorii(nazwa, inne ? '' : slowa, kategorie, poczatkowa?.id ?? null);
     if (!wynik.ok) { setBlad(wynik.blad); return; }
-    zapisz(wynik.kategoria);
+    zapisz({ ...wynik.kategoria, grupa });
   }
 
   return (
     <form className="formularz" onSubmit={wyslij} noValidate>
       <h2>{poczatkowa ? 'Edytuj kategorię' : 'Nowa kategoria'}</h2>
       <input placeholder="Nazwa" maxLength={MAX_NAZWA} value={nazwa} onChange={(e) => setNazwa(e.target.value)} aria-label="Nazwa kategorii" />
+      <Wybor etykieta="Grupa kategorii" wartosc={grupa} zmien={setGrupa} opcje={grupy.map((g): [string, string] => [g.id, g.nazwa])} />
       {!inne && (
         <label className="pole-tekstowe">
           <span className="cichy">Słowa kluczowe (po przecinku). Pasują do początku wyrazu w nazwie kontrahenta lub opisie, bez względu na wielkość liter i polskie znaki.</span>

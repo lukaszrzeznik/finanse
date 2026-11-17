@@ -11,6 +11,7 @@ import type { Konto, Transakcja } from '../lib/dane/typy.ts';
 import { obliczPodatkiB2B } from '../lib/executive/obliczPodatkiB2B.ts';
 import { obliczRunway } from '../lib/executive/obliczRunway.ts';
 import { rozstrzygnij } from '../lib/kategorie/rozstrzygnij.ts';
+import { grupujWgGrup } from '../lib/kategorie/wgGrup.ts';
 import { wydatkiWgKategorii } from '../lib/kategorie/wydatkiWgKategorii.ts';
 import { liczKapital } from '../lib/kapital/liczKapital.ts';
 import type { ParametryKredytu } from '../lib/kredyt/typy.ts';
@@ -43,6 +44,7 @@ export function useModelFinansowy({ transakcje, budzety, konta, miesiac, wybrane
   const rozstrzygniecia = useMemo(() => rozstrzygnij(pln, konta, kategorie, reguly), [pln, konta, kategorie, reguly]);
   const efektywneReguly = useMemo(() => [...reguly, ...rozstrzygniecia.reguly], [reguly, rozstrzygniecia]);
   const kategorieMiesiaca = useMemo(() => wydatkiWgKategorii(pln, konta, miesiac, kategorie, efektywneReguly), [pln, konta, miesiac, kategorie, efektywneReguly]);
+  const grupyMiesiaca = useMemo(() => grupujWgGrup(kategorieMiesiaca, kategorie, ustawienia.grupy), [kategorieMiesiaca, kategorie, ustawienia.grupy]);
   const koperty = useMemo(() => polaczZBudzetami(kategorieMiesiaca, budzety, tempo, kategorie), [kategorieMiesiaca, budzety, tempo, kategorie]);
   const kapital = useMemo(() => liczKapital(transakcje, konta, miesiac, profilKapitalu), [transakcje, konta, miesiac, profilKapitalu]);
   const netWorth = useMemo(() => obliczNetWorth(konta, kredyt), [konta, kredyt]);
@@ -53,5 +55,5 @@ export function useModelFinansowy({ transakcje, budzety, konta, miesiac, wybrane
   const runway = useMemo(() => obliczRunway(saldo, alokacja.staleKwota, kredyt.rataMiesieczna), [saldo, alokacja.staleKwota, kredyt.rataMiesieczna]);
   const podatkiB2B = useMemo(() => obliczPodatkiB2B(alokacja.wplywy, profilB2B), [alokacja.wplywy, profilB2B]);
   const naDzis = useMemo(() => obliczNaDzis({ transakcje: pln, konta, miesiac, dzis: new Date(), celOszczedzania, cykliczne: zaplanowane }), [pln, konta, miesiac, celOszczedzania, zaplanowane]);
-  return { pln, rozstrzygniecia, efektywneReguly, tempo, cykliczne, wkrotce, analiza, zmiany, kategorieMiesiaca, koperty, kapital, netWorth, alokacja, runway, podatkiB2B, naDzis, poprzedniPelny: analiza.miesiace[4] };
+  return { pln, rozstrzygniecia, efektywneReguly, grupyMiesiaca, tempo, cykliczne, wkrotce, analiza, zmiany, kategorieMiesiaca, koperty, kapital, netWorth, alokacja, runway, podatkiB2B, naDzis, poprzedniPelny: analiza.miesiace[4] };
 }

@@ -6,6 +6,7 @@ import { parsujPreferencjeAI } from '../inteligencja/parsujPreferencjeAI.ts';
 import { parsujProfil } from '../kapital/parsujProfil.ts';
 import { jestObiekt } from '../../../../supabase/functions/_shared/guardy.ts';
 import { parsujKategorie } from '../kategorie/parsujKategorie.ts';
+import { parsujGrupy } from '../kategorie/parsujGrupy.ts';
 import { parsujReguly } from '../kategorie/parsujReguly.ts';
 import { czyHex } from './czyHex.ts';
 import { ogranicz } from './ogranicz.ts';
@@ -34,6 +35,7 @@ export function parsujUstawienia(surowe: unknown): Ustawienia {
     gestosc: GESTOSCI.find(([g]) => g === surowe.gestosc)?.[0] ?? DOMYSLNE.gestosc,
     horyzontNadchodzacych: HORYZONTY.find((h) => h === surowe.horyzontNadchodzacych) ?? DOMYSLNE.horyzontNadchodzacych,
     kategorie: parsujKategorie(surowe.kategorie),
+    grupy: parsujGrupy(surowe.grupy),
     reguly: parsujReguly(surowe.reguly),
     gotowka: typeof surowe.gotowka === 'boolean' ? surowe.gotowka : DOMYSLNE.gotowka,
     progRozjazdu: ogranicz(surowe.progRozjazdu, MAX_PROG_ROZJAZDU, DOMYSLNE.progRozjazdu),

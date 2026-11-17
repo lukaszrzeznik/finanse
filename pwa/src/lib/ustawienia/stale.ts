@@ -2,6 +2,7 @@ import { PRESET_MINIMALNY } from '../kafelki/presety.ts';
 import { DOMYSLNY_PROFIL_B2B } from '../executive/stale.ts';
 import { parsujPreferencjeAI } from '../inteligencja/parsujPreferencjeAI.ts';
 import { KATEGORIE_DOMYSLNE } from '../kategorie/domyslne.ts';
+import { GRUPY_DOMYSLNE } from '../kategorie/grupyDomyslne.ts';
 import { DOMYSLNY_CEL_RETENCJI, DOMYSLNY_PODZIAL_RYTUALU } from '../alokacja/stale.ts';
 import { DOMYSLNY_PROG_ROZJAZDU } from '../okres/stale.ts';
 import { DOMYSLNY_CEL_OSZCZEDZANIA } from '../naDzis/stale.ts';
@@ -39,6 +40,7 @@ export const DOMYSLNE: Ustawienia = {
   gestosc: 'standard',
   horyzontNadchodzacych: 14,
   kategorie: KATEGORIE_DOMYSLNE,
+  grupy: GRUPY_DOMYSLNE,
   reguly: [],
   gotowka: true,
   celOszczedzania: DOMYSLNY_CEL_OSZCZEDZANIA,
