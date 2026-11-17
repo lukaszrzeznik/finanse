@@ -11,8 +11,8 @@ type WierszTransakcji = { data: string; kwota: string };
  */
 export async function odtworzHistorie(baza: Baza): Promise<number> {
   const konta = await baza.query<WierszKonta>(
-    `select uid, upper(waluta) as waluta, saldo::text, saldo_data from public.konta
-     where saldo is not null and saldo_data is not null and waluta ~ '^[A-Za-z]{3}$'`,
+    `select uid, upper(waluta) as waluta, saldo::text, coalesce(saldo_data, zaktualizowano) as saldo_data from public.konta
+     where saldo is not null and waluta ~ '^[A-Za-z]{3}$'`,
   );
   let zapisane = 0;
   for (const k of konta.rows) {

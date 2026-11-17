@@ -71,6 +71,13 @@ test('konto bez salda lub z błędną walutą jest pomijane', async () => {
   assert.equal(await odtworzHistorie(baza) > 0, true);
 });
 
+test('konto bez daty salda (bank jej nie podał) jest odtwarzane od dnia ostatniej synchronizacji', async () => {
+  await jakoWlasciciel("insert into public.konta (uid, sesja_id, waluta, saldo, saldo_data, zaktualizowano) values ('k4', 's1', 'PLN', 300, null, '2026-11-17T08:00:00Z'); insert into public.transakcje (konto_uid, klucz, data, kwota, waluta, status) values ('k4', 'x', '2026-11-16', 100, 'PLN', 'BOOK')");
+  await odtworzHistorie(baza);
+  const w = (await pg.query<{ dzien: string; saldo: string }>("select to_char(dzien,'YYYY-MM-DD') as dzien, saldo::text from public.migawki_sald where konto_uid = 'k4' order by dzien")).rows;
+  assert.deepEqual(w, [{ dzien: '2026-11-16', saldo: '300.00' }, { dzien: '2026-11-17', saldo: '300.00' }]);
+});
+
 test('kopia zapasowa: zaszyfrowany plik, odczyt zwraca dane, obejmuje tylko dozwolone tabele i nie zdradza treści', async () => {
   const klucz = randomBytes(32), katalog = mkdtempSync(join(tmpdir(), 'kopie-'));
   const nazwa = await wykonajKopie(baza, klucz, katalog, 3, new Date('2026-11-18T10:00:00Z'));
@@ -80,7 +87,7 @@ test('kopia zapasowa: zaszyfrowany plik, odczyt zwraca dane, obejmuje tylko dozw
   const tabele = new Set(linie.map((l) => l.tabela));
   assert.ok(tabele.has('konta') && tabele.has('transakcje') && tabele.has('migawki_sald'));
   assert.ok(![...tabele].some((t) => t.startsWith('bank_') || t === 'dostep'));
-  assert.equal(linie.filter((l) => l.tabela === 'transakcje').length, 4);
+  assert.equal(linie.filter((l) => l.tabela === 'transakcje').length, 5);
 });
 
 test('kopia zapasowa: zostaje tylko ILE najnowszych, nieznane pliki w katalogu są nietknięte', async () => {

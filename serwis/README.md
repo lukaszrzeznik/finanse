@@ -17,8 +17,9 @@ Serwis łączy się rolą `serwis_finanse` (migracja `20261118100000_migawki_sal
 ## Wdrożenie (po zgodzie właściciela danych)
 1. Właściciel bazy stosuje migrację i ustawia hasło: `alter role serwis_finanse with login password '<losowe>';`.
 2. Na VPS w osobnym katalogu: skopiuj `serwis/` i `.env.example` jako `.env`, uzupełnij `DATABASE_URL` i `KLUCZ_KOPII`.
-3. `docker compose up -d --build`, potem jednorazowo `docker compose run --rm serwis node src/index.ts odtworz`.
-4. Log: `docker compose logs -f`.
+3. Obok `.env` połóż `ca.crt` (korzeń łańcucha TLS bazy, np. `openssl s_client -starttls postgres -connect <host>:5432 -showcerts`, ostatni certyfikat), bo połączenie weryfikuje certyfikat.
+4. `docker compose up -d --build`, potem jednorazowo `docker compose run --rm serwis node src/index.ts odtworz`.
+5. Log: `docker compose logs -f`.
 
 ## Przywracanie kopii
 `docker compose run --rm serwis node src/index.ts odszyfruj /kopie/kopia-RRRR-MM-DD.fwk /kopie/wyjscie.jsonl` – plik JSONL (`{tabela, wiersz}` w linii) do ręcznego wczytania. Klucz `KLUCZ_KOPII` trzymaj osobno od serwera.

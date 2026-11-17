@@ -10,6 +10,7 @@ services:
       KATALOG_KOPII: /kopie
     volumes:
       - kopie:/kopie
+      - ./ca.crt:/ca.crt:ro # certyfikat Supabase Root 2021 CA (BAZA_CA=/ca.crt w .env)
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
