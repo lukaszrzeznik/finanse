@@ -30,6 +30,7 @@ Konstytucja repozytorium. Nawigacja i właściciele informacji: [docs/README.md]
 | Typy (`strict`, nieużywane zmienne) | `npm run typecheck` | pre-commit, CI |
 | Testy, w tym `tests/zasady.test.ts` | `npm test` | pre-commit, CI |
 | Build | `npm run build` | CI |
+| Testy end-to-end (Playwright, Chrome, backend zamockowany: nigdy prawdziwa baza ani konto) | `npm run test:e2e` | CI (job `e2e`) |
 
 Całość lokalnie: `npm run check`. Agent `gate-fixer` ([.claude/agents/gate-fixer.md](.claude/agents/gate-fixer.md)) naprawia czerwone bramki minimalnymi zmianami. Nie wyłączaj reguły, żeby przejść; wyjątek wymaga komentarza z uzasadnieniem przy linii.
 

@@ -11,7 +11,7 @@ const DOSTEP_DO_BAZY = [
 ];
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/node_modules/**', '.vercel/**', 'web/**', 'pwa/vite.config.ts'] },
+  { ignores: ['**/dist/**', '**/node_modules/**', '.vercel/**', 'web/**', 'pwa/vite.config.ts', 'e2e-raport/**', 'test-results/**', 'playwright-report/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

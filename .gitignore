@@ -12,3 +12,8 @@ dist/
 
 .vercel/
 /work/
+
+# Playwright
+test-results/
+e2e-raport/
+playwright-report/
