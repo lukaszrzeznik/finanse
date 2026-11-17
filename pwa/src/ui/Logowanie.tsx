@@ -3,7 +3,7 @@ import { klient } from '../lib/klient/klient.ts';
 import { komunikatBledu } from '../lib/klient/komunikatBledu.ts';
 import { maKlucz } from '../lib/klient/maKlucz.ts';
 
-export function Logowanie({ demo }: { demo: () => void }) {
+export function Logowanie() {
   const [email, setEmail] = useState('');
   const [haslo, setHaslo] = useState('');
   const [blad, setBlad] = useState('');
@@ -30,7 +30,6 @@ export function Logowanie({ demo }: { demo: () => void }) {
           {blad && <p className="blad" role="alert">{blad}</p>}
         </form>
       ) : <p className="blad">Brak VITE_SUPABASE_ANON_KEY w pwa/.env.local.</p>}
-      <button type="button" className="link" onClick={demo}>Tryb demo (dane testowe)</button>
     </main>
   );
 }

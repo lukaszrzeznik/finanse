@@ -4,7 +4,19 @@
     {
       "name": "finanse-pwa",
       "runtimeExecutable": "env",
-      "runtimeArgs": ["VITE_DEMO_PREVIEW=true", "npm", "--prefix", "pwa", "run", "dev", "--", "--port", "5188", "--strictPort", "--host", "localhost"],
+      "runtimeArgs": [
+        "npm",
+        "--prefix",
+        "pwa",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5188",
+        "--strictPort",
+        "--host",
+        "localhost"
+      ],
       "port": 5188
     }
   ]

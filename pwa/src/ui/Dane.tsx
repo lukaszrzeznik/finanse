@@ -11,6 +11,8 @@ import type { Zrodlo } from '../lib/dane/typy.ts';
 import { useEkran } from '../hooks/useEkran.ts';
 import { EkranTransakcji } from './EkranTransakcji.tsx';
 import { EkranAnalizy } from './EkranAnalizy.tsx';
+import { EkranKategorii } from './EkranKategorii.tsx';
+import { dodajRegule } from '../lib/kategorie/dodajRegule.ts';
 import { NaglowekEkranu } from './NaglowekEkranu.tsx';
 import type { Ekran } from '../lib/nawigacja/typy.ts';
 import { DolnyPasek } from './DolnyPasek.tsx';
@@ -23,9 +25,9 @@ import { KokpitModulowy } from './KokpitModulowy.tsx';
 import { StanBledu } from './StanBledu.tsx';
 import { Szkielet } from './Szkielet.tsx';
 
-type Props = { zrodlo: Zrodlo; wyloguj: () => void; demo: boolean };
+type Props = { zrodlo: Zrodlo; wyloguj: () => void };
 
-export function Dane({ zrodlo, wyloguj, demo }: Props) {
+export function Dane({ zrodlo, wyloguj }: Props) {
   const { stan, konta, blad, ponow, dodaj, usun, ustawBudzet } = useDane(zrodlo);
   const { miesiac, poprzedni, nastepny } = useMiesiac();
   const { ekran, zmien: przejdz } = useEkran();
@@ -47,11 +49,11 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
   const otworz = (rodzaj: 'dodaj' | 'ustawienia' | 'uklad' | 'rytual' | 'naDzis' | 'kredyt') => ustawSzuflade({ rodzaj });
   const { ustawienia, zmien } = useUstawienia();
 
-  const kredyt = wybierzKredyt(ustawienia.kredyt, demo);
+  const kredyt = wybierzKredyt(ustawienia.kredyt);
   const kokpit = ustawienia.kokpit;
   const profilB2B = ustawienia.profilB2B;
   const m = useModelFinansowy({ transakcje: stan?.transakcje ?? [], budzety: stan?.budzety ?? [], konta, miesiac, wybrane, ustawienia, kredyt });
-  const { tempo, wkrotce, analiza, zmiany, kategorieMiesiaca, koperty, kapital, netWorth, alokacja, runway, podatkiB2B: wynikB2B, naDzis, poprzedniPelny } = m;
+  const { rozstrzygniecia, efektywneReguly, tempo, wkrotce, analiza, zmiany, kategorieMiesiaca, koperty, kapital, netWorth, alokacja, runway, podatkiB2B: wynikB2B, naDzis, poprzedniPelny } = m;
   const blokada = szuflada !== null;
 
   return (
@@ -62,7 +64,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
         {!stan && !blad && <Szkielet />}
         {stan && (
           <>
-            <NaglowekEkranu ekran={ekran} miesiac={miesiac} poprzedni={poprzedni} nastepny={nastepny}/>{demo&&<p className="uwaga-danych">Dane demonstracyjne · bez połączenia z bankiem</p>}
+            <NaglowekEkranu ekran={ekran} miesiac={miesiac} poprzedni={poprzedni} nastepny={nastepny}/>
             <div hidden={ekran !== 'start'}>
               <KokpitModulowy
                 konfiguracja={kokpit}
@@ -102,8 +104,9 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
                 przejdzDoHipoteki={() => zmienEkran('hipoteka')}
               />
             </div>
-            <div hidden={ekran !== 'transakcje'}><EkranTransakcji key={wejscieHistorii} lista={(stan?.transakcje ?? []).filter(t=>t.data.startsWith(miesiac) && (!filtrKategorii || konta.some(k=>k.uid===t.kontoUid && k.waluta==='PLN')))} konta={konta} kategorie={ustawienia.kategorie} reguly={ustawienia.reguly} otworz={(transakcja) => ustawSzuflade({ rodzaj: 'transakcja', transakcja })} kategoria={filtrKategorii} zmienKategorie={ustawFiltrKategorii} dodajGotowke={ustawienia.gotowka ? () => otworz('dodaj') : undefined}/></div>
-            <div hidden={ekran !== 'analiza'}><EkranAnalizy transakcje={m.pln} konta={konta} /></div>
+            <div hidden={ekran !== 'transakcje'}><EkranTransakcji key={wejscieHistorii} lista={(stan?.transakcje ?? []).filter(t=>t.data.startsWith(miesiac) && (!filtrKategorii || konta.some(k=>k.uid===t.kontoUid && k.waluta==='PLN')))} konta={konta} kategorie={ustawienia.kategorie} reguly={efektywneReguly} otworz={(transakcja) => ustawSzuflade({ rodzaj: 'transakcja', transakcja })} kategoria={filtrKategorii} zmienKategorie={ustawFiltrKategorii} dodajGotowke={ustawienia.gotowka ? () => otworz('dodaj') : undefined}/></div>
+            <div hidden={ekran !== 'kategorie'}><EkranKategorii rozstrzygniecia={rozstrzygniecia} kategorie={ustawienia.kategorie} wybierz={(klucz, kat) => zmien({ reguly: dodajRegule(ustawienia.reguly, klucz, kat) })} edytujKategorie={() => ustawSzuflade({ rodzaj: 'kategorie' })} /></div>
+            <div hidden={ekran !== 'analiza'}><EkranAnalizy transakcje={m.pln} konta={konta} reguly={efektywneReguly} /></div>
             <div hidden={ekran !== 'hipoteka'}><EkranHipoteki kredyt={kredyt} wroc={() => zmienEkran('plan')} edytuj={() => otworz('kredyt')} /></div>
             <div hidden={ekran !== 'plan'} className="ekran-planu-siatka">
               <PrzyciskHipoteki kredyt={kredyt} otworz={() => zmienEkran('hipoteka')} />
@@ -117,7 +120,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
         )}
       </main>
       <DolnyPasek ekran={ekran} zmien={zmienEkran} dodaj={() => otworz('dodaj')} ukryty={blokada} />
-      <SzufladyAplikacji szuflada={szuflada} ustaw={ustawSzuflade} konta={konta} transakcje={stan?.transakcje ?? []} transakcjePLN={m.pln} budzety={stan?.budzety ?? []} kredyt={kredyt} alokacja={alokacja} dodaj={dodaj} usun={usun} ustawBudzet={ustawBudzet} />
+      <SzufladyAplikacji szuflada={szuflada} ustaw={ustawSzuflade} konta={konta} transakcje={stan?.transakcje ?? []} transakcjePLN={m.pln} budzety={stan?.budzety ?? []} reguly={efektywneReguly} kredyt={kredyt} alokacja={alokacja} dodaj={dodaj} usun={usun} ustawBudzet={ustawBudzet} />
     </>
   );
 }

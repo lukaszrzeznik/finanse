@@ -7,7 +7,8 @@ import type { NowaPozycja } from '../lib/gotowka/typy.ts';
 import { PRESET_MINIMALNY, PRESET_PELNY } from '../lib/kafelki/presety.ts';
 import { dodajRegule } from '../lib/kategorie/dodajRegule.ts';
 import { kategoria } from '../lib/kategorie/kategoria.ts';
-import type { IdKategorii } from '../lib/kategorie/typy.ts';
+import { kluczSprzedawcy } from '../lib/kategorie/kluczSprzedawcy.ts';
+import type { IdKategorii, Regula } from '../lib/kategorie/typy.ts';
 import { usunRegule } from '../lib/kategorie/usunRegule.ts';
 import type { ParametryKredytu } from '../lib/kredyt/typy.ts';
 import type { OtwartaSzuflada } from '../lib/nawigacja/szuflada.ts';
@@ -31,6 +32,8 @@ type Props = {
   transakcje: Transakcja[];
   transakcjePLN: Transakcja[];
   budzety: Budzet[];
+  /** Reguły użytkownika razem z nauczonymi automatycznie (do podglądu kategorii). */
+  reguly: Regula[];
   kredyt: ParametryKredytu;
   alokacja: PodsumowanieAlokacji;
   dodaj: (p: NowaPozycja, kategoriaId?: IdKategorii) => Promise<boolean>;
@@ -39,7 +42,7 @@ type Props = {
 };
 
 /** Wszystkie szuflady aplikacji w jednym miejscu; otwarta jest najwyżej jedna (stan z `szuflada`). */
-export function SzufladyAplikacji({ szuflada, ustaw, konta, transakcje, transakcjePLN, budzety, kredyt, alokacja, dodaj, usun, ustawBudzet }: Props) {
+export function SzufladyAplikacji({ szuflada, ustaw, konta, transakcje, transakcjePLN, budzety, reguly, kredyt, alokacja, dodaj, usun, ustawBudzet }: Props) {
   const { ustawienia, zmien } = useUstawienia();
   const zamknij = () => ustaw(null);
   const jest = (rodzaj: OtwartaSzuflada['rodzaj']) => szuflada?.rodzaj === rodzaj;
@@ -51,8 +54,8 @@ export function SzufladyAplikacji({ szuflada, ustaw, konta, transakcje, transakc
       <Szuflada otwarta={t !== null} zamknij={zamknij} tytul="Szczegóły transakcji">
         {t && <Szczegoly t={t} waluta={konta.find((k) => k.uid === t.kontoUid)?.waluta}
           usun={czyReczna(t) ? async () => { const ok = await usun(t.id); if (ok) zamknij(); return ok; } : undefined}
-          kategoria={t.kwota < 0 && !czyWlasny(t, konta) ? { lista: ustawienia.kategorie, aktualna: kategoria(t, ustawienia.kategorie, ustawienia.reguly), zmien: (id) => {
-            zmien({ kategoriePozycji: { ...ustawienia.kategoriePozycji, [t.id]: id }, reguly: czyReczna(t) ? ustawienia.reguly : dodajRegule(ustawienia.reguly, t.kontrahent, id) });
+          kategoria={t.kwota < 0 && !czyWlasny(t, konta) ? { lista: ustawienia.kategorie, aktualna: kategoria(t, ustawienia.kategorie, reguly), zmien: (id) => {
+            zmien({ kategoriePozycji: { ...ustawienia.kategoriePozycji, [t.id]: id }, reguly: czyReczna(t) ? ustawienia.reguly : dodajRegule(ustawienia.reguly, kluczSprzedawcy(t), id) });
             ustaw({ rodzaj: 'transakcja', transakcja: { ...t, kategoriaId: id } });
           } } : undefined} />}
       </Szuflada>
@@ -81,7 +84,7 @@ export function SzufladyAplikacji({ szuflada, ustaw, konta, transakcje, transakc
         {budzet && <FormularzBudzetu poczatkowa={budzet.kategoria} kategorie={ustawienia.kategorie} budzety={budzety} zapisz={ustawBudzet} zamknij={zamknij} />}
       </Szuflada>
       <Szuflada otwarta={jest('dodaj')} zamknij={zamknij} tytul="Dodaj gotówkę">
-        <FormularzPozycji kategorie={ustawienia.kategorie} reguly={ustawienia.reguly} ostatnie={transakcje.filter(czyReczna)} zapisz={dodaj} zamknij={zamknij} />
+        <FormularzPozycji kategorie={ustawienia.kategorie} reguly={reguly} ostatnie={transakcje.filter(czyReczna)} zapisz={dodaj} zamknij={zamknij} />
       </Szuflada>
     </>
   );

@@ -1,9 +1,9 @@
-import type { Budzet } from '../budzety/typy.ts';
-import type { Konto } from '../dane/typy.ts';
+import type { Konto } from '../../pwa/src/lib/dane/typy.ts';
+import type { ParametryKredytu } from '../../pwa/src/lib/kredyt/typy.ts';
 
-export const KONTA_DEMO = (zaktualizowano: string): Konto[] => [
-  { uid: 'demo-1', nazwa: 'Konto osobiste', ibanKoniec: '4821', waluta: 'PLN', saldo: 8423.17, saldoData: zaktualizowano },
-  { uid: 'demo-2', nazwa: 'Oszczędności', ibanKoniec: '9035', waluta: 'PLN', saldo: 25100, saldoData: zaktualizowano },
+export const KONTA_PROBNE = (zaktualizowano: string): Konto[] => [
+  { uid: 'probne-1', nazwa: 'Konto osobiste', ibanKoniec: '4821', waluta: 'PLN', saldo: 8423.17, saldoData: zaktualizowano },
+  { uid: 'probne-2', nazwa: 'Oszczędności', ibanKoniec: '9035', waluta: 'PLN', saldo: 25100, saldoData: zaktualizowano },
 ];
 
 /** Powtarzalne co miesiąc: [dzień miesiąca, kwota, kontrahent, opis] */
@@ -18,6 +18,13 @@ export const WYJSCIA: [number, number, string, string][] = [[2, 62, 'Restauracja
 
 export const ZAKUPY: [string, string][] = [['Biedronka', 'Zakupy spożywcze'], ['Żabka', 'Przekąski'], ['Lidl', 'Zakupy spożywcze'], ['Orlen', 'Paliwo'], ['Uber', 'Przejazd'], ['Rossmann', 'Drogeria'], ['Pyszne.pl', 'Obiad'], ['Zalando', 'Zamówienie online']];
 
-export const KLUCZ_DEMO_RECZNE = 'finanse.demo.reczne';
-export const KLUCZ_DEMO_BUDZETY = 'finanse.demo.budzety';
-export const BUDZETY_DEMO: Budzet[] = [{ kategoria: 'jedzenie', limit: 600 }, { kategoria: 'transport', limit: 150 }, { kategoria: 'subskrypcje', limit: 100 }];
+/** Przykładowy kredyt wyłącznie do testów symulacji (aplikacja nie ma zaszytych parametrów kredytu). */
+export const KREDYT_PROBNY: ParametryKredytu = {
+  kwotaPoczatkowa: 650000,
+  pozostalyKapital: 540000,
+  oprocentowanieRoczne: 7.4,
+  pozostaloMiesiecy: 264,
+  rataMiesieczna: 4149,
+  wartoscNieruchomosci: 850000,
+  dzienRaty: 15,
+};

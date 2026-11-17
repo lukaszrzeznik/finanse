@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useUstawienia } from '../hooks/useUstawienia.ts';
 import { dataIso } from '../lib/analiza/dataIso.ts';
 import type { Konto, Transakcja } from '../lib/dane/typy.ts';
+import type { Regula } from '../lib/kategorie/typy.ts';
 import { analizaOkresu } from '../lib/okres/analizaOkresu.ts';
 import { okresDla } from '../lib/okres/okresDla.ts';
 import { przesunOkres } from '../lib/okres/przesunOkres.ts';
@@ -11,10 +12,10 @@ import { KierunekOkresow } from './KierunekOkresow.tsx';
 import { NawigatorOkresu } from './NawigatorOkresu.tsx';
 import { ZestawienieOkresu } from './ZestawienieOkresu.tsx';
 
-type Props = { transakcje: Transakcja[]; konta: Konto[] };
+type Props = { transakcje: Transakcja[]; konta: Konto[]; reguly: Regula[] };
 
 /** Analiza: skala (tydzień, miesiąc, rok), zestawienie z porównaniem, kierunek oraz to, co się zmieniło. */
-export function EkranAnalizy({ transakcje, konta }: Props) {
+export function EkranAnalizy({ transakcje, konta, reguly }: Props) {
   const { ustawienia } = useUstawienia();
   const [gran, ustawGran] = useState<Granulacja>('miesiac');
   const [wstecz, ustawWstecz] = useState(0);
@@ -22,8 +23,8 @@ export function EkranAnalizy({ transakcje, konta }: Props) {
   const dzisIso = dataIso(dzis);
   const okres = useMemo(() => przesunOkres(okresDla(gran, new Date()), -wstecz), [gran, wstecz]);
   const analiza = useMemo(
-    () => analizaOkresu({ transakcje, konta, kategorie: ustawienia.kategorie, reguly: ustawienia.reguly, okres, dzisIso, progRozjazdu: ustawienia.progRozjazdu }),
-    [transakcje, konta, ustawienia.kategorie, ustawienia.reguly, ustawienia.progRozjazdu, okres, dzisIso],
+    () => analizaOkresu({ transakcje, konta, kategorie: ustawienia.kategorie, reguly, okres, dzisIso, progRozjazdu: ustawienia.progRozjazdu }),
+    [transakcje, konta, ustawienia.kategorie, reguly, ustawienia.progRozjazdu, okres, dzisIso],
   );
   return (
     <>

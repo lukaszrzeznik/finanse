@@ -5,7 +5,8 @@ Otwarte prace, od najważniejszych. Skończone znikają stąd w tym samym commic
 ## Produkt
 
 - Zgoda bankowa wygasa ok. 13.05.2027 (odnowienie = ponowne logowanie w banku przez `bank-start`); dodać przypomnienie i alert, gdy w `bank_sync_log` brak wpisu `ok` przez 24 h.
-- Transakcje kartowe mają pusty `kontrahent` (sprzedawca jest tylko w `opis`); zdecydować, czy aplikacja ma go wyciągać z opisu.
+- Starsza historia (sprzed 1.11.2026): ręczny import z pliku banku (klucz `csv:…`), granica ostra, żeby nie dublować danych z syncu.
+- Transfery do osób (np. przelew na telefon) trafiają do "Inne": rozważyć osobną kategorię lub wykrywanie po wzorcu opisu.
 - Pierwszy ekran „rano”: jedno zdanie o miesiącu i jeden następny ruch (rozdysponowanie nadwyżki: kredyt, inwestycje, bufor). Zob. pytanie do właściciela o sedno nadwyżki.
 - Kreator pierwszego uruchomienia (przychód, stałe płatności, cel oszczędzania, kategorie).
 - Profil B2B i profil kapitału do centrum sterowania („Pieniądze”) zamiast edycji w kafelkach i na ekranie Plan.

@@ -1,6 +1,0 @@
-{
-  "installCommand": "cd pwa && npm ci",
-  "buildCommand": "cd pwa && npx tsc -p . && VITE_BASE=/lukasz/ VITE_BEZ_LOGOWANIA=1 npx vite build --outDir dist/lukasz --emptyOutDir",
-  "outputDirectory": "pwa/dist",
-  "redirects": [{ "source": "/", "destination": "/lukasz/", "permanent": false }]
-}

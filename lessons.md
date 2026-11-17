@@ -4,9 +4,9 @@ Czytaj przed zadaniem; dopisuj tylko nową, powtarzalną pułapkę po prawdziwej
 
 ## Wdrożenie
 
-- Vercel blokuje wdrożenie, gdy autor commitu nie należy do zespołu: wdrażaj z kopii repo bez `.git`, z `--local-config deploy/vercel-lukasz.json`. Reguły `rewrites` bywały zawodne; build trafia do `dist/lukasz`.
+- Vercel blokuje wdrożenie, gdy autor commitu nie należy do zespołu (plan Hobby). Wdrożenie z `main` przez połączenie z GitHubem działa, gdy autorem jest właściciel zespołu; inaczej wdróż z kopii repo bez `.git`.
 - Po wdrożeniu stary service worker pokazuje poprzednią wersję do drugiego wejścia. Sprawdzaj żywy bundle (`curl` po nazwie pliku), nie tylko kod 200.
-- Przy buildzie z `VITE_BEZ_LOGOWANIA=1` w paczce nie ma kluczy Supabase; nie kopiuj `pwa/.env.local` do kopii wdrożeniowej.
+- Do builda trafiają tylko zmienne `VITE_*` (publiczne). Klucz `service_role` i inne sekrety nigdy nie mogą mieć prefiksu `VITE_`.
 
 ## Dane i ustawienia
 

@@ -6,3 +6,8 @@ export type Regula = { kontrahent: string; kategoria: IdKategorii };
 export type WierszKategorii = { kategoria: IdKategorii; nazwa: string; suma: number; udzial: number };
 /** Wycinek wykresu kołowego; kategoria = null dla zbiorczych "Pozostałe". */
 export type WierszKola = { klucz: string; nazwa: string; suma: number; udzial: number; kategoria: IdKategorii | null };
+
+/** Sprzedawca (klucz z `kluczSprzedawcy`) z jego wydatkami, które nie mają jeszcze kategorii; `kategoria` i `powod` to podpowiedź uczenia się. */
+export type GrupaSprzedawcy = { klucz: string; etykieta: string; ile: number; suma: number; kategoria: IdKategorii | null; powod: string };
+/** `auto`: kategorie ustalone samodzielnie (pewne), `nieznane`: do ręcznego rozstrzygnięcia, `reguly`: reguły z `auto` gotowe do użycia obok reguł użytkownika. */
+export type Rozstrzygniecia = { auto: GrupaSprzedawcy[]; nieznane: GrupaSprzedawcy[]; reguly: Regula[] };

@@ -11,8 +11,7 @@
 | Zasady kodu, bramki, dokumentacja | [AGENTS](../AGENTS.md) |
 | Bank, baza, funkcje Edge, sekrety, kroki do końca | [PRZEKAZANIE](PRZEKAZANIE.md) |
 | Uprawnienia bazy po migracji | [audit.sql](../supabase/tests/audit.sql) (0 wierszy) |
-| Frontend: uruchomienie, układ, wdrożenie `/lukasz` | [pwa/README](../pwa/README.md) |
-| Wdrożenie (konfiguracja Vercel) | [deploy/vercel-lukasz.json](../deploy/vercel-lukasz.json) |
+| Frontend: uruchomienie, układ, wdrożenie, kategorie uczące się | [pwa/README](../pwa/README.md) |
 | Projekt wyglądu | [design/](design/) |
 | Otwarte zadania | [BACKLOG](../BACKLOG.md) |
 | Pułapki z poprzednich sesji | [lessons](../lessons.md) |

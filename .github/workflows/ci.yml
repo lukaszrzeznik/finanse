@@ -26,7 +26,5 @@ jobs:
         run: npm run typecheck
       - name: Test
         run: npm test
-      - name: Build (wersja demo bez logowania)
+      - name: Build
         run: npm run build
-        env:
-          VITE_BEZ_LOGOWANIA: '1'

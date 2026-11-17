@@ -5,6 +5,7 @@ import { IkonaEkranu } from './IkonaEkranu.tsx';
 const ZAKLADKI: [Ekran, string][] = [
   ['start', 'Start'],
   ['transakcje', 'Transakcje'],
+  ['kategorie', 'Kategorie'],
   ['analiza', 'Analiza'],
   ['plan', 'Plan'],
 ];

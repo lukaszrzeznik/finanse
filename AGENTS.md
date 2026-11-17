@@ -7,7 +7,7 @@ Konstytucja repozytorium. Nawigacja i właściciele informacji: [docs/README.md]
 1. **Tylko TypeScript** (funkcje Edge w Deno, testy w Node). Zero JavaScriptu i Pythona w kodzie aplikacji.
 2. **Zero `any` i zero rzutowań `as`** (poza `as const`). Dane z zewnątrz (JSON z banku, wiersze z bazy, localStorage) są `unknown` i przechodzą przez strażniki: `supabase/functions/_shared/guardy.ts`, `shared/inteligencja/walidacja.ts`. Brak wartości to `null` albo pusty stan, nigdy liczba zmyślona w kodzie.
 3. **Nic produktowego nie jest wpisane na sztywno.** Cele, progi, podziały, nazwy, kategorie i układ ekranu to dane z ustawień albo z modelu. Wartość domyślna ma jedno miejsce (`stale.ts` obok funkcji) i jest edytowalna w aplikacji.
-4. **Jedno miejsce prawdy.** Wszystko, co użytkownik ustawia, jest w obiekcie `Ustawienia` (jeden zapis na zakres demo/konto, synchronizacja z kontem); liczby ekranów liczy `useModelFinansowy`; sumy wpływów i wydatków pochodzą z `sumyMiesiaca`; nazwa kafelka z `nazwaKafelka`; otwarta szuflada to jeden stan `OtwartaSzuflada`. Przed dodaniem helpera sprawdź, czy już istnieje (`rg 'function <nazwa>' pwa/src`).
+4. **Jedno miejsce prawdy.** Wszystko, co użytkownik ustawia, jest w obiekcie `Ustawienia` (jeden zapis na zakres konta, synchronizacja z kontem); liczby ekranów liczy `useModelFinansowy`; sumy wpływów i wydatków pochodzą z `sumyMiesiaca`; nazwa kafelka z `nazwaKafelka`; otwarta szuflada to jeden stan `OtwartaSzuflada`. Przed dodaniem helpera sprawdź, czy już istnieje (`rg 'function <nazwa>' pwa/src`).
 5. **Sekrety nigdy w repo**, w logach ani w odpowiedziach API: klucz prywatny Enable Banking, `service_role`, hasło bazy, tokeny, `ADMIN_TOKEN`. Wzór zmiennych: `.env.example`.
 6. **Baza:** każda tabela w `public` ma RLS. Zmiana schematu = nowa migracja (nie edytuj wgranych). Po migracji `supabase/tests/audit.sql` zwraca 0 wierszy (wyjątek: `public.ping()`). Zmiany na bazie właściciela tylko po jego wyraźnym „tak".
 7. **Bank:** tylko odczyt kont (Account Information). Limit PSD2 (4 odczyty na dobę na konto) pilnuje `bank-sync`; nie obchodź go.
@@ -29,7 +29,7 @@ Konstytucja repozytorium. Nawigacja i właściciele informacji: [docs/README.md]
 | Lint (any, rzutowania, długość, zakazy w ui) | `npm run lint` | hook edycji `.claude/hooks/lint-edited.mjs`, pre-commit (lint-staged), CI |
 | Typy (`strict`, nieużywane zmienne) | `npm run typecheck` | pre-commit, CI |
 | Testy, w tym `tests/zasady.test.ts` | `npm test` | pre-commit, CI |
-| Build demo | `npm run build` | CI |
+| Build | `npm run build` | CI |
 
 Całość lokalnie: `npm run check`. Agent `gate-fixer` ([.claude/agents/gate-fixer.md](.claude/agents/gate-fixer.md)) naprawia czerwone bramki minimalnymi zmianami. Nie wyłączaj reguły, żeby przejść; wyjątek wymaga komentarza z uzasadnieniem przy linii.
 
@@ -45,7 +45,7 @@ Całość lokalnie: `npm run check`. Agent `gate-fixer` ([.claude/agents/gate-fi
 ```bash
 npm ci && npm --prefix pwa ci     # zależności (katalog główny: lint i hooki; pwa: aplikacja)
 npm run check                      # eslint + tsc + testy; ma być zielone przed i po pracy
-VITE_DEMO_PREVIEW=true npm --prefix pwa run dev   # lokalnie: http://127.0.0.1:5174, tryb demo bez bazy
+npm --prefix pwa run dev   # lokalnie: http://127.0.0.1:5174 (potrzebuje pwa/.env.local z kluczem publicznym Supabase)
 ```
 
-Wdrożenie (Vercel `finanse-lukasz`, wersja demo bez logowania) i jego pułapki: [pwa/README.md](pwa/README.md), [lessons.md](lessons.md). Zmiany idą przez gałąź i PR do `main`.
+Wdrożenie (Vercel `lukasz-finanse-app`, z `main`) i jego pułapki: [pwa/README.md](pwa/README.md), [lessons.md](lessons.md). Zmiany idą przez gałąź i PR do `main`.

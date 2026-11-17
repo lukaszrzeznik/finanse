@@ -1,1 +1,1 @@
-export type Ekran = 'start' | 'transakcje' | 'analiza' | 'plan' | 'hipoteka';
+export type Ekran = 'start' | 'transakcje' | 'kategorie' | 'analiza' | 'plan' | 'hipoteka';

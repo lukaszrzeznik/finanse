@@ -13,7 +13,7 @@ export type Ustawienia = {
   wersja: 1;
   /** Układ ekranu Start (kolejność, ukryte i własne kafelki). */
   kokpit: KonfiguracjaKokpitu;
-  /** Kredyt użytkownika; null = domyślny dla trybu (demo: przykładowy, rzeczywisty: pusty). */
+  /** Kredyt użytkownika; null = brak (aplikacja nie zaszywa parametrów kredytu). */
   kredyt: ParametryKredytu | null;
   profilB2B: ProfilB2B;
   /** Ostatnio zatwierdzony rytuał wypłaty. */

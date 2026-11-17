@@ -55,8 +55,8 @@ test('walidacja żądania odrzuca próby podniesienia limitu i nie kopiuje niezn
 
 import {wczytajUstawienia} from '../pwa/src/lib/ustawienia/wczytajUstawienia.ts';
 import {zapiszUstawienia} from '../pwa/src/lib/ustawienia/zapiszUstawienia.ts';
-test('ustawienia demo i dwóch kont nie przenikają się przez lokalny zapis',()=>{
+test('ustawienia gościa i dwóch kont nie przenikają się przez lokalny zapis',()=>{
  const pamiec=new Map<string,string>();const poprzedni=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:(k:string)=>pamiec.get(k)??null,setItem:(k:string,v:string)=>pamiec.set(k,v)}});
- try{const baza=wczytajUstawienia('demo');const a={...baza,kapital:{...baza.kapital,celDochodu:12345}};zapiszUstawienia(a,'demo');assert.equal(wczytajUstawienia('demo').kapital.celDochodu,12345);assert.equal(wczytajUstawienia('konto:a').kapital.celDochodu,50000);zapiszUstawienia(a,'konto:a');assert.equal(wczytajUstawienia('konto:b').kapital.celDochodu,50000);}finally{if(poprzedni)Object.defineProperty(globalThis,'localStorage',poprzedni);else Reflect.deleteProperty(globalThis,'localStorage');}
+ try{const baza=wczytajUstawienia('gosc');const a={...baza,kapital:{...baza.kapital,celDochodu:12345}};zapiszUstawienia(a,'gosc');assert.equal(wczytajUstawienia('gosc').kapital.celDochodu,12345);assert.equal(wczytajUstawienia('konto:a').kapital.celDochodu,50000);zapiszUstawienia(a,'konto:a');assert.equal(wczytajUstawienia('konto:b').kapital.celDochodu,50000);}finally{if(poprzedni)Object.defineProperty(globalThis,'localStorage',poprzedni);else Reflect.deleteProperty(globalThis,'localStorage');}
 });

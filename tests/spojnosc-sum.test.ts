@@ -3,14 +3,14 @@ import { test } from 'node:test';
 import { analizaMiesiecy } from '../pwa/src/lib/analiza/analizaMiesiecy.ts';
 import { sumyMiesiaca } from '../pwa/src/lib/analiza/sumyMiesiaca.ts';
 import { obliczAlokacje } from '../pwa/src/lib/alokacja/obliczAlokacje.ts';
-import { generujTransakcje } from '../pwa/src/lib/demo/generujTransakcje.ts';
-import { KONTA_DEMO } from '../pwa/src/lib/demo/stale.ts';
+import { generujTransakcje } from './pomoc/generujTransakcje.ts';
+import { KONTA_PROBNE } from './pomoc/stale.ts';
 import { liczKapital } from '../pwa/src/lib/kapital/liczKapital.ts';
 import { DOMYSLNE } from '../pwa/src/lib/ustawienia/stale.ts';
 
 const dzis = new Date(2026, 10, 16);
 const transakcje = generujTransakcje(dzis);
-const konta = KONTA_DEMO('2026-11-16');
+const konta = KONTA_PROBNE('2026-11-16');
 
 test('wpływy tego samego miesiąca są identyczne w sumach, analizie, alokacji i kapitale', () => {
   for (const miesiac of ['2026-08', '2026-09', '2026-10', '2026-11']) {

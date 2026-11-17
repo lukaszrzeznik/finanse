@@ -5,7 +5,7 @@ import type { Ekran } from '../lib/nawigacja/typy.ts';
 export function useEkran() {
   const odczytaj = (): Ekran => {
     const hash = window.location.hash.slice(1);
-    return hash === 'transakcje' || hash === 'analiza' || hash === 'plan' || hash === 'hipoteka' ? hash : 'start';
+    return hash === 'transakcje' || hash === 'kategorie' || hash === 'analiza' || hash === 'plan' || hash === 'hipoteka' ? hash : 'start';
   };
   const [ekran, ustaw] = useState<Ekran>(odczytaj);
   useEffect(() => {

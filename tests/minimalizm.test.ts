@@ -4,12 +4,8 @@ import type { Konto, Transakcja } from '../pwa/src/lib/dane/typy.ts';
 import { sumyMiesiaca } from '../pwa/src/lib/analiza/sumyMiesiaca.ts';
 import { zmianaProcentowa } from '../pwa/src/lib/analiza/zmianaProcentowa.ts';
 import { zmianyOkresow } from '../pwa/src/lib/analiza/zmianyOkresow.ts';
-import { generujTransakcje } from '../pwa/src/lib/demo/generujTransakcje.ts';
-import { KONTA_DEMO } from '../pwa/src/lib/demo/stale.ts';
 import { DOMYSLNA_KONFIGURACJA_KOKPITU, KLUCZ_KOKPITU } from '../pwa/src/lib/kafelki/stale.ts';
 import { PRESET_MINIMALNY, PRESET_PELNY } from '../pwa/src/lib/kafelki/presety.ts';
-import { KATEGORIE_DOMYSLNE } from '../pwa/src/lib/kategorie/domyslne.ts';
-import { kategoria } from '../pwa/src/lib/kategorie/kategoria.ts';
 import { DOMYSLNE } from '../pwa/src/lib/ustawienia/stale.ts';
 import { parsujUstawienia } from '../pwa/src/lib/ustawienia/parsujUstawienia.ts';
 
@@ -52,21 +48,6 @@ test('r/r pojawia się, gdy rok temu są dane', () => {
   assert.equal(z.mm?.wydatki, 0);
 });
 
-test('demo zawiera restauracje, kawę i kino w bieżącym miesiącu, a kategorie je rozpoznają', () => {
-  const dzis = new Date(2026, 10, 16);
-  const biezace = generujTransakcje(dzis).filter((x) => x.data.startsWith('2026-11'));
-  const kat = (nazwa: string) => biezace.filter((x) => x.kontrahent === nazwa).map((x) => kategoria(x, KATEGORIE_DOMYSLNE, []));
-  assert.deepEqual(kat('Restauracja Pod Lipą'), ['restauracje']);
-  assert.deepEqual(kat('Starbucks'), ['restauracje']);
-  assert.deepEqual(kat('Kino Helios'), ['rozrywka']);
-  assert.equal(KONTA_DEMO('x').length, 2);
-});
-
-test('wyjścia w demo nie udają płatności cyklicznych (zmienna kwota)', () => {
-  const kwoty = generujTransakcje(new Date(2026, 10, 16)).filter((x) => x.kontrahent === 'Starbucks').map((x) => x.kwota);
-  assert.ok(new Set(kwoty).size > 1);
-});
-
 test('ręczne wpisy gotówkowe są domyślnie włączone (Gotówka obok kont) i da się je wyłączyć', () => {
   assert.equal(DOMYSLNE.gotowka, true);
   assert.equal(parsujUstawienia({}).gotowka, true);
@@ -98,20 +79,20 @@ test('czas po polsku: 1 rok, 2-4 lata, 22 lata, 25 lat, miesiące', () => {
 
 import { czyPustyKredyt } from '../pwa/src/lib/kredyt/czyPustyKredyt.ts';
 import { obliczRate } from '../pwa/src/lib/kredyt/obliczRate.ts';
-import { DOMYSLNY_KREDYT, PUSTY_KREDYT } from '../pwa/src/lib/kredyt/stale.ts';
+import { PUSTY_KREDYT } from '../pwa/src/lib/kredyt/stale.ts';
+import { KREDYT_PROBNY } from './pomoc/stale.ts';
 import { symulujNadplate } from '../pwa/src/lib/kredyt/symulujNadplate.ts';
 import { wybierzKredyt } from '../pwa/src/lib/kredyt/wybierzKredyt.ts';
 
-test('kredyt: w trybie rzeczywistym domyślnie pusty (bez zmyślonych liczb), w demo przykładowy', () => {
-  assert.equal(wybierzKredyt(null, false), PUSTY_KREDYT);
-  assert.equal(wybierzKredyt(null, true), DOMYSLNY_KREDYT);
+test('kredyt: domyślnie pusty (bez zmyślonych liczb)', () => {
+  assert.equal(wybierzKredyt(null), PUSTY_KREDYT);
   assert.equal(czyPustyKredyt(PUSTY_KREDYT), true);
-  assert.equal(czyPustyKredyt(DOMYSLNY_KREDYT), false);
+  assert.equal(czyPustyKredyt(KREDYT_PROBNY), false);
 });
 
 test('symulacja "obniżenie raty": okres bez zmian, nowa rata = annuitet po nadpłacie, oszczędność dodatnia i realistyczna', () => {
-  const w = symulujNadplate(DOMYSLNY_KREDYT, { miesiecznie: 3000, jednorazowo: 0, strategia: 'obnizenie_raty' });
-  const k = DOMYSLNY_KREDYT;
+  const w = symulujNadplate(KREDYT_PROBNY, { miesiecznie: 3000, jednorazowo: 0, strategia: 'obnizenie_raty' });
+  const k = KREDYT_PROBNY;
   assert.equal(w.nowyOkresMiesiecy, k.pozostaloMiesiecy);
   assert.equal(w.zaoszczedzoneMiesiace, 0);
   assert.equal(w.nowaRata, Math.round(obliczRate(k.pozostalyKapital - 3000, k.oprocentowanieRoczne, k.pozostaloMiesiecy)));
@@ -120,7 +101,7 @@ test('symulacja "obniżenie raty": okres bez zmian, nowa rata = annuitet po nadp
 });
 
 test('symulacja "skrócenie okresu": +3000/mies. skraca do 102 mies. (13 lat i 6 mies. szybciej)', () => {
-  const w = symulujNadplate(DOMYSLNY_KREDYT, { miesiecznie: 3000, jednorazowo: 0, strategia: 'skrocenie_okresu' });
+  const w = symulujNadplate(KREDYT_PROBNY, { miesiecznie: 3000, jednorazowo: 0, strategia: 'skrocenie_okresu' });
   assert.equal(w.nowyOkresMiesiecy, 102);
   assert.equal(w.zaoszczedzonyCzasTekst, '13 lat i 6 mies.');
 });
@@ -128,6 +109,6 @@ test('symulacja "skrócenie okresu": +3000/mies. skraca do 102 mies. (13 lat i 6
 test('symulacja bez nadpłat i dla pustego kredytu nie daje śmieci (NaN)', () => {
   const zero = symulujNadplate(PUSTY_KREDYT, { miesiecznie: 1000, jednorazowo: 0, strategia: 'obnizenie_raty' });
   assert.ok(Object.values(zero).every((x) => typeof x !== 'number' || Number.isFinite(x)));
-  const brak = symulujNadplate(DOMYSLNY_KREDYT, { miesiecznie: 0, jednorazowo: 0, strategia: 'obnizenie_raty' });
+  const brak = symulujNadplate(KREDYT_PROBNY, { miesiecznie: 0, jednorazowo: 0, strategia: 'obnizenie_raty' });
   assert.equal(brak.zaoszczedzoneOdsetki, 0);
 });
