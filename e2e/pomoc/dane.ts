@@ -13,6 +13,8 @@ export const transakcja = (data: string, kwota: number, kontrahent: string | nul
 
 export const reczna = (data: string, kwota: number, kontrahent: string | null, nad: Pola = {}): Rekord => ({ id: `r-${++licznik}`, data, kwota, kontrahent, opis: null, ...nad });
 
+export const migawka = (dzienIso: string, saldo: number, zrodlo: 'odczyt' | 'odtworzone' = 'odczyt', nad: Pola = {}): Rekord => ({ konto_uid: KONTO_UID, dzien: dzienIso, saldo, waluta: 'PLN', zrodlo, ...nad });
+
 /** Dzień miesiąca w formacie RRRR-MM-DD, z przesunięciem o `miesiecyWstecz` od listopada 2026. */
 export function dzien(miesiecyWstecz: number, dzienMiesiaca: number): string {
   const indeks = 2026 * 12 + 10 - miesiecyWstecz;

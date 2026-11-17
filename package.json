@@ -7,7 +7,7 @@
   "scripts": {
     "test": "node --test tests/*.test.ts",
     "lint": "eslint . --max-warnings=0",
-    "typecheck": "npm --prefix pwa run typecheck",
+    "typecheck": "npm --prefix pwa run typecheck && tsc -p serwis",
     "build": "npm --prefix pwa run build",
     "check": "npm run lint && npm run typecheck && npm test",
     "prepare": "husky",
@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
+    "@electric-sql/pglite": "^0.5.16",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "eslint": "^9.39.5",

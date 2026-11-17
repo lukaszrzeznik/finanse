@@ -1,0 +1,4 @@
+.wykres-sald { display:block; width:100%; height:auto; margin-top:var(--s4); overflow:visible; }
+.linia-sald { fill:none; stroke:var(--akcent); stroke-width:2.2; stroke-linecap:round; }
+.linia-sald.szacunek { stroke-dasharray:3 4; opacity:.75; }
+.kropka-sald { fill:var(--akcent); }

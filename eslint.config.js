@@ -47,5 +47,5 @@ export default tseslint.config(
   },
   { files: ['**/*.{js,mjs}'], languageOptions: { globals: { process: 'readonly' } } },
   { files: ['tests/**/*.ts'], rules: { 'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }], 'max-lines-per-function': 'off' } },
-  { files: ['supabase/functions/**/*.ts'], rules: { 'no-console': 'off' } },
+  { files: ['supabase/functions/**/*.ts', 'serwis/src/**/*.ts'], rules: { 'no-console': 'off' } },
 );

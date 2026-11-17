@@ -3,13 +3,14 @@ import { konto, zestawStandardowy, type Rekord } from './dane.ts';
 import { DZIS } from './stale.ts';
 import { budujSesje, wstawSesje } from './sesja.ts';
 
-export type Tabela = 'konta' | 'transakcje' | 'pozycje_reczne' | 'budzety_kategorii' | 'ustawienia_aplikacji';
+export type Tabela = 'konta' | 'transakcje' | 'pozycje_reczne' | 'budzety_kategorii' | 'ustawienia_aplikacji' | 'migawki_sald';
 
 export type Scenariusz = {
   konta: Rekord[];
   transakcje: Rekord[];
   reczne: Rekord[];
   budzety: Rekord[];
+  migawki: Rekord[];
   /** Zapisane ustawienia konta (payload + rewizja) albo null = konto bez ustawień. */
   ustawienia: { payload: unknown; revision: number } | null;
   zalogowany: boolean;
@@ -34,7 +35,7 @@ export type Przechwycone = {
 };
 
 export const scenariuszDomyslny = (): Scenariusz => ({
-  konta: [konto()], transakcje: zestawStandardowy(), reczne: [], budzety: [], ustawienia: null, zalogowany: true,
+  konta: [konto()], transakcje: zestawStandardowy(), reczne: [], budzety: [], migawki: [], ustawienia: null, zalogowany: true,
   bladTabeli: {}, opoznienieMs: 0, zapisUstawien: 'ok', logowanie: 'bledne', opoznienieLogowaniaMs: 0, bladZapisu: null,
 });
 
@@ -89,6 +90,7 @@ export async function zamockuj(page: Page, nad: Partial<Scenariusz> = {}): Promi
     if (metoda !== 'GET' && sciezka.startsWith('/rest/v1/') && scenariusz.bladZapisu) return json(route, scenariusz.bladZapisu, { message: 'Błąd zapisu (mock)', code: 'XX000' });
     if (sciezka === '/rest/v1/pozycje_reczne') return odpowiedzReczne(route, metoda, body, scenariusz);
     if (sciezka === '/rest/v1/budzety_kategorii') return json(route, 200, scenariusz.budzety);
+    if (sciezka === '/rest/v1/migawki_sald') return json(route, 200, scenariusz.migawki);
     if (sciezka === '/rest/v1/ustawienia_aplikacji') return json(route, 200, scenariusz.ustawienia ? [scenariusz.ustawienia] : []);
     if (sciezka === '/rest/v1/rpc/zapisz_ustawienia') {
       przechwycone.zapisyUstawien.push(body);

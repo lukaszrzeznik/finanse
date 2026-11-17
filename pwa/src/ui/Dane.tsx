@@ -110,7 +110,7 @@ export function Dane({ zrodlo, wyloguj }: Props) {
             </div>
             <div hidden={ekran !== 'transakcje'}><EkranTransakcji key={wejscieHistorii} lista={(stan?.transakcje ?? []).filter(t=>t.data.startsWith(miesiac) && (!filtrKategorii || konta.some(k=>k.uid===t.kontoUid && k.waluta==='PLN')))} konta={konta} kategorie={ustawienia.kategorie} reguly={efektywneReguly} otworz={(transakcja) => ustawSzuflade({ rodzaj: 'transakcja', transakcja })} kategoria={filtrKategorii} zmienKategorie={ustawFiltrKategorii} dodajGotowke={ustawienia.gotowka ? () => otworz('dodaj') : undefined}/></div>
             <div hidden={ekran !== 'kategorie'}><EkranKategorii rozstrzygniecia={rozstrzygniecia} kategorie={ustawienia.kategorie} wybierz={(klucz, kat) => zmien({ reguly: dodajRegule(ustawienia.reguly, klucz, kat) })} edytujKategorie={() => ustawSzuflade({ rodzaj: 'kategorie' })} /></div>
-            <div hidden={ekran !== 'analiza'}><EkranAnalizy transakcje={m.pln} konta={konta} reguly={efektywneReguly} /></div>
+            <div hidden={ekran !== 'analiza'}><EkranAnalizy transakcje={m.pln} konta={konta} reguly={efektywneReguly} migawki={stan?.migawki ?? []} /></div>
             <div hidden={ekran !== 'hipoteka'}><EkranHipoteki kredyt={kredyt} wroc={() => zmienEkran('plan')} edytuj={() => otworz('kredyt')} /></div>
             <div hidden={ekran !== 'plan'} className="ekran-planu-siatka">
               <PrzyciskHipoteki kredyt={kredyt} otworz={() => zmienEkran('hipoteka')} />
