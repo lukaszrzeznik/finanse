@@ -1,6 +1,7 @@
+import { PRESET_MINIMALNY } from './presety.ts';
 import type { IdKafelkaSystemowego, KonfiguracjaKokpitu } from './typy.ts';
 
-export const KLUCZ_KOKPITU = 'finanse.kokpit.v3';
+export const KLUCZ_KOKPITU = 'finanse.kokpit.v4';
 
 export const DEFINICJE_KAFELKOW: [IdKafelkaSystemowego, string, string][] = [
   ['majatek', 'Majątek Netto', 'Wycena całego majątku: konta + mieszkanie − kredyty'],
@@ -15,28 +16,4 @@ export const DEFINICJE_KAFELKOW: [IdKafelkaSystemowego, string, string][] = [
   ['transakcje', 'Ostatnie Transakcje', 'Ostatnie operacje z szybkim wejściem do historii'],
 ];
 
-export const DOMYSLNA_KONFIGURACJA_KOKPITU: KonfiguracjaKokpitu = {
-  kolejnosc: [
-    'majatek',
-    'nadwyzka',
-    'runway',
-    'kredyt',
-    'rachunki',
-    'transakcje',
-    'podatki',
-    'czas_wolnosc',
-    'retencja',
-    'platnosci',
-  ],
-  ukryte: ['podatki', 'czas_wolnosc', 'retencja', 'platnosci'],
-  wlasne: [
-    {
-      id: 'cel-poduszka',
-      tytul: 'Poduszka Bezpieczeństwa',
-      rodzaj: 'cel',
-      wartoscAktualna: 65000,
-      wartoscDocelowa: 100000,
-      podtytul: 'Docelowo 6 miesięcy kosztów bazy',
-    },
-  ],
-};
+export const DOMYSLNA_KONFIGURACJA_KOKPITU: KonfiguracjaKokpitu = PRESET_MINIMALNY;

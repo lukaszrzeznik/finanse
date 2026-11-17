@@ -11,7 +11,7 @@ export function KartaPodatkiB2B({ wynik, profil, zmienProfil }: Props) {
   return (
     <article className="kafelek-kokpitu kafelek-podatki">
       <div className="kafelek-naglowek">
-        <span className="etykieta-kicker">⚖️ Bufor Podatkowy B2B & Real Cash</span>
+        <span className="etykieta-kicker">⚖️ Szacunek podatkowy B2B</span>
         <span className="odznaka-drobna">
           Za <b>{wynik.dniDoPrzelewuPodatkowego} dni</b> przelew do US/ZUS
         </span>
@@ -19,13 +19,13 @@ export function KartaPodatkiB2B({ wynik, profil, zmienProfil }: Props) {
 
       <div className="podatki-podzial-dwa">
         <div className="kafelek-sub-blok zielony">
-          <small className="cichy">Prawdziwe Pieniądze (Real Net Cash)</small>
+          <small className="cichy">Szacowane środki po podatkach</small>
           <strong className="plus liczby">{kwota(wynik.prawdziweCzystePieniadze)}</strong>
-          <span className="drobny-opis">Tyle jest w 100% Twoje po podatkach i ZUS</span>
+          <span className="drobny-opis">Szacunek wg wybranej formy opodatkowania, nie porada podatkowa</span>
         </div>
 
         <div className="kafelek-sub-blok czerwony">
-          <small className="cichy">Zablokowany Bufor (VAT + PIT + ZUS)</small>
+          <small className="cichy">Szacowany bufor (VAT + PIT + ZUS)</small>
           <strong className="minus liczby">{kwota(wynik.calkowityBuforSkarbowki)}</strong>
           <span className="drobny-opis">
             VAT: {kwota(wynik.kwotaVat)} · Podatek: {kwota(wynik.podatekDochodowy)} · ZUS: {kwota(wynik.zus)}

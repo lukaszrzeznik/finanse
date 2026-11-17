@@ -1,10 +1,12 @@
+import { useState } from 'react';
 import { liczbaSlow } from '../lib/format/liczbaSlow.ts';
 import type { DefinicjaKategorii, IdKategorii } from '../lib/kategorie/typy.ts';
 import { ID_INNE } from '../lib/kategorie/stale.ts';
 
-type Props = { kategorie: DefinicjaKategorii[]; edytuj: (id: IdKategorii | null) => void; przesun: (id: IdKategorii, kierunek: -1 | 1) => void };
+type Props = { kategorie: DefinicjaKategorii[]; edytuj: (id: IdKategorii | null) => void; przesun: (id: IdKategorii, kierunek: -1 | 1) => void; przywroc: () => void };
 
-export function ListaKategorii({ kategorie, edytuj, przesun }: Props) {
+export function ListaKategorii({ kategorie, edytuj, przesun, przywroc }: Props) {
+  const [pewny, setPewny] = useState(false);
   const ruchome = kategorie.filter((k) => k.id !== ID_INNE);
   return (
     <div className="formularz">
@@ -29,6 +31,7 @@ export function ListaKategorii({ kategorie, edytuj, przesun }: Props) {
         })}
       </ul>
       <button type="button" className="glowny" onClick={() => edytuj(null)}>Dodaj kategorię</button>
+      <button type="button" className={pewny ? 'niebezpieczny pewny' : 'niebezpieczny'} onClick={() => { if (pewny) { przywroc(); setPewny(false); } else setPewny(true); }}>{pewny ? 'Na pewno? Usunie Twoje zmiany' : 'Przywróć kategorie domyślne'}</button>
     </div>
   );
 }

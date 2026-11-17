@@ -26,7 +26,8 @@ export function useDane(zrodlo: Zrodlo) {
     return () => { zywy = false; };
   }, [zrodlo, proba]);
 
-  const konta = useMemo(() => (stan ? [...stan.konta, kontoGotowki(stan.transakcje.filter(czyReczna))] : []), [stan]);
+  const pokazGotowke = ustawienia.gotowka || Boolean(stan?.transakcje.some(czyReczna));
+  const konta = useMemo(() => (stan ? [...stan.konta, ...(pokazGotowke ? [kontoGotowki(stan.transakcje.filter(czyReczna))] : [])] : []), [stan, pokazGotowke]);
 
   async function dodaj(p: NowaPozycja, kategoriaId?: string): Promise<boolean> {
     try {

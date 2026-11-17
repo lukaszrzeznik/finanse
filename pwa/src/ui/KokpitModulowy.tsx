@@ -68,7 +68,7 @@ export function KokpitModulowy({
       <div className="kokpit-pasek-akcji">
         <span className="cichy">Twój Spersonalizowany Pulpit</span>
         <div className="kokpit-akcje-prawa">
-          {otworzRytual && (
+          {otworzRytual && widoczne.includes('runway') && (
             <button type="button" className="link akcent drobny" onClick={otworzRytual}>
               ⚡ Rytuał Wypłaty
             </button>
@@ -144,7 +144,7 @@ export function KokpitModulowy({
               <div key={id} className="kafelek-kokpitu kafelek-platnosci">
                 <span className="etykieta-kicker">Nadchodzące płatności</span>
                 {wkrotce.length > 0 ? (
-                  <Nadchodzace lista={wkrotce} />
+                  <Nadchodzace lista={wkrotce} naglowek={false} />
                 ) : (
                   <p className="cichy pusto">Brak zaplanowanych płatności w najbliższych dniach</p>
                 )}
@@ -176,11 +176,6 @@ export function KokpitModulowy({
         })}
       </div>
 
-      <div className="kokpit-stopka-akcji">
-        <button type="button" className="przycisk-personalizacji" onClick={otworzDostosuj}>
-          + Dodaj własny kafelek lub zmień układ
-        </button>
-      </div>
     </div>
   );
 }

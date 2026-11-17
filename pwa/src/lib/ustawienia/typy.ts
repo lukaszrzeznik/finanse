@@ -29,4 +29,6 @@ export type Ustawienia = {
   /** Własne kategorie (kolejność = priorytet dopasowania) i reguły nauczone z poprawek. */
   kategorie: DefinicjaKategorii[];
   reguly: Regula[];
+  /** Ręczne wpisy gotówkowe (konto Gotówka i przycisk wpisu). Domyślnie wyłączone: bank i tak czyta resztę. */
+  gotowka: boolean;
 };

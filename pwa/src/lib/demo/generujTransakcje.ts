@@ -2,7 +2,7 @@
 import { dataIso } from '../analiza/dataIso.ts';
 import type { Transakcja } from '../dane/typy.ts';
 import { dataMiesiaca } from './dataMiesiaca.ts';
-import { CO_MIESIAC, ZAKUPY } from './stale.ts';
+import { CO_MIESIAC, WYJSCIA, ZAKUPY } from './stale.ts';
 
 export function generujTransakcje(dzis: Date): Transakcja[] {
   const wynik: Transakcja[] = [];
@@ -20,6 +20,9 @@ export function generujTransakcje(dzis: Date): Transakcja[] {
       const [kontrahent, opis] = ZAKUPY[(i + m * 3) % ZAKUPY.length] ?? ['Sklep', ''];
       dodaj('demo-1', dataMiesiaca(dzis, m, 1 + ((i * 3 + m * 2) % 27)), -Math.round((18 + ((i * 37 + m * 11) % 140) + (i % 3) * 0.9) * 100) / 100, kontrahent, opis);
     }
+  }
+  for (let m = 0; m < 4; m++) {
+    for (const [dzien, baza, kontrahent, opis] of WYJSCIA) dodaj('demo-1', dataMiesiaca(dzis, m, dzien), -Math.round(baza * (1 + ((m * 7) % 5) / 10) * 100) / 100, kontrahent, opis);
   }
   dodaj('demo-1', dzisIso, -42.9, 'Biedronka', 'Zakupy spożywcze');
   return wynik;

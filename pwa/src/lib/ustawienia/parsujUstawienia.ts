@@ -29,5 +29,6 @@ export function parsujUstawienia(surowe: unknown): Ustawienia {
     horyzontNadchodzacych: HORYZONTY.find((h) => h === surowe.horyzontNadchodzacych) ?? DOMYSLNE.horyzontNadchodzacych,
     kategorie: parsujKategorie(surowe.kategorie),
     reguly: parsujReguly(surowe.reguly),
+    gotowka: surowe.gotowka === true,
   };
 }

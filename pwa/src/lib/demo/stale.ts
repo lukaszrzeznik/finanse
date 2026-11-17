@@ -13,6 +13,9 @@ export const CO_MIESIAC: [number, number, string, string][] = [
   [25, -79, 'UPC', 'Internet'], [11, -1000, 'Oszczędności', 'Odkładanie'],
 ];
 
+/** Wyjścia (restauracja, kawa, kino): stały dzień na początku miesiąca, zmienna kwota (żeby nie wyglądały na płatność cykliczną). [dzień, kwota bazowa, kontrahent, opis] */
+export const WYJSCIA: [number, number, string, string][] = [[2, 62, 'Restauracja Pod Lipą', 'Obiad'], [3, 24, 'Starbucks', 'Kawa'], [5, 58, 'Kino Helios', 'Bilety']];
+
 export const ZAKUPY: [string, string][] = [['Biedronka', 'Zakupy spożywcze'], ['Żabka', 'Przekąski'], ['Lidl', 'Zakupy spożywcze'], ['Orlen', 'Paliwo'], ['Uber', 'Przejazd'], ['Rossmann', 'Drogeria'], ['Pyszne.pl', 'Obiad'], ['Zalando', 'Zamówienie online']];
 
 export const KLUCZ_DEMO_RECZNE = 'finanse.demo.reczne';

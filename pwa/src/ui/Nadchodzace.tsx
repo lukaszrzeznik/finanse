@@ -2,11 +2,14 @@ import type { Cykliczna } from '../lib/analiza/typy.ts';
 import { dzienKrotki } from '../lib/format/dzienKrotki.ts';
 import { kwota } from '../lib/format/kwota.ts';
 
-export function Nadchodzace({ lista }: { lista: Cykliczna[] }) {
+type Props = { lista: Cykliczna[]; naglowek?: boolean };
+
+/** Lista nadchodzących płatności; naglowek=false, gdy tytuł podaje otaczający kafelek. */
+export function Nadchodzace({ lista, naglowek = true }: Props) {
   if (lista.length === 0) return null;
   return (
     <section aria-label="Nadchodzące płatności">
-      <h3 className="dzien">Nadchodzące płatności</h3>
+      {naglowek && <h3 className="dzien">Nadchodzące płatności</h3>}
       <ul className="grupa">
         {lista.map((c) => (
           <li key={c.kontrahent} className="wiersz statyczny">

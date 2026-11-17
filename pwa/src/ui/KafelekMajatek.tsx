@@ -4,11 +4,12 @@ import type { PodsumowanieNetWorth } from '../lib/majatek/obliczNetWorth.ts';
 type Props = {
   netWorth: PodsumowanieNetWorth;
   przejdzDoPlanu: () => void;
+  /** Zmiana majątku w % (tylko gdy policzona z danych; bez historii saldo nie ma czego porównać). */
   zmianaMoM?: number;
   zmianaYoY?: number;
 };
 
-export function KafelekMajatek({ netWorth, przejdzDoPlanu, zmianaMoM = 4.2, zmianaYoY = 18.5 }: Props) {
+export function KafelekMajatek({ netWorth, przejdzDoPlanu, zmianaMoM, zmianaYoY }: Props) {
   return (
     <article className="kafelek-kokpitu kafelek-majatek">
       <div className="kafelek-naglowek">
@@ -18,14 +19,12 @@ export function KafelekMajatek({ netWorth, przejdzDoPlanu, zmianaMoM = 4.2, zmia
 
       <div className="kafelek-wartosc-kontener">
         <h3 className="kafelek-wartosc plus liczby">{kwota(netWorth.majatekNetto)}</h3>
-        <div className="odznaki-trendu" aria-label="Dynamika wzrostu majątku">
-          <span className="odznaka-drobna plus" title="Wzrost w stosunku do poprzedniego miesiąca">
-            ▲ +{zmianaMoM}% m/m
-          </span>
-          <span className="odznaka-drobna cichy" title="Wzrost w stosunku do poprzedniego roku">
-            +{zmianaYoY}% r/r
-          </span>
-        </div>
+        {(zmianaMoM !== undefined || zmianaYoY !== undefined) && (
+          <div className="odznaki-trendu" aria-label="Dynamika majątku">
+            {zmianaMoM !== undefined && <span className="odznaka-drobna plus" title="W stosunku do poprzedniego miesiąca">{zmianaMoM >= 0 ? '▲ +' : '▼ '}{zmianaMoM}% m/m</span>}
+            {zmianaYoY !== undefined && <span className="odznaka-drobna cichy" title="W stosunku do poprzedniego roku">{zmianaYoY >= 0 ? '+' : ''}{zmianaYoY}% r/r</span>}
+          </div>
+        )}
       </div>
 
       <p className="cichy">Aktywa płynne + wartość mieszkania − pozostały kredyt</p>

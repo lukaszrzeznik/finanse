@@ -1,5 +1,4 @@
 // Ekran ustawień (szuflada): wygląd, układ ekranu głównego i parametry analizy. Zmiany działają od razu i są zapamiętywane.
-import { UstawieniaUkladu } from './UstawieniaUkladu.tsx';
 import { UstawieniaInteligencji } from './UstawieniaInteligencji.tsx';
 import { useUstawienia } from '../hooks/useUstawienia.ts';
 import { GESTOSCI, HORYZONTY, MAX_MNOZNIK } from '../lib/ustawienia/stale.ts';
@@ -8,9 +7,9 @@ import { Segmenty } from './Segmenty.tsx';
 import { Suwak } from './Suwak.tsx';
 import { WyborAkcentu } from './WyborAkcentu.tsx';
 
-type Props = { edytujKategorie: () => void };
+type Props = { edytujKategorie: () => void; dostosujKokpit: () => void; presetKokpitu: (p: 'minimalny' | 'pelny') => void };
 
-export function Ustawienia({ edytujKategorie }: Props) {
+export function Ustawienia({ edytujKategorie, dostosujKokpit, presetKokpitu }: Props) {
   const { ustawienia: u, zmien, resetuj, synchronizacja } = useUstawienia();
   return (
     <div className="formularz ustawienia">
@@ -30,7 +29,14 @@ export function Ustawienia({ edytujKategorie }: Props) {
       <Suwak etykieta="Szkło" wartosc={u.szklo} max={MAX_MNOZNIK} zmien={(szklo) => zmien({ szklo })} />
       <Segmenty etykieta="Gęstość" opcje={GESTOSCI} wartosc={u.gestosc} zmien={(gestosc) => zmien({ gestosc })} />
       <h3 className="podtytul">Ekran główny</h3>
-      <UstawieniaUkladu/>
+      <p className="cichy">Zacznij od minimum (konta, płatności, ostatnie operacje) albo pokaż wszystko, a potem dostosuj kafelki.</p>
+      <div className="style-motywu">
+        <button type="button" onClick={() => presetKokpitu('minimalny')}>Minimalny</button>
+        <button type="button" onClick={() => presetKokpitu('pelny')}>Pełny</button>
+      </div>
+      <button type="button" className="glowny" onClick={dostosujKokpit}>Dostosuj kafelki</button>
+      <h3 className="podtytul">Gotówka</h3>
+      <ul className="sekcje-lista"><li><label><span>Ręczne wpisy gotówkowe</span><input type="checkbox" role="switch" checked={u.gotowka} onChange={(e) => zmien({ gotowka: e.target.checked })} /></label></li></ul>
       <details className="szczegoly-wpisu"><summary>Skróty wewnątrz widżetów</summary><PrzelacznikiSekcji sekcje={u.sekcje} zmien={(id, widoczna) => zmien({ sekcje: { ...u.sekcje, [id]: widoczna } })}/></details>
       <h3 className="podtytul">Kategorie</h3>
       <button type="button" className="glowny" onClick={edytujKategorie}>Edytuj kategorie ({u.kategorie.length})</button>

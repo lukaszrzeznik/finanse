@@ -15,6 +15,8 @@ import { kategoria } from '../lib/kategorie/kategoria.ts';
 import type { IdKategorii } from '../lib/kategorie/typy.ts';
 import { wydatkiWgKategorii } from '../lib/kategorie/wydatkiWgKategorii.ts';
 import { analizaMiesiecy } from '../lib/analiza/analizaMiesiecy.ts';
+import { zmianyOkresow } from '../lib/analiza/zmianyOkresow.ts';
+import { PRESET_MINIMALNY, PRESET_PELNY } from '../lib/kafelki/presety.ts';
 import { useEkran } from '../hooks/useEkran.ts';
 import { EkranTransakcji } from './EkranTransakcji.tsx';
 import { EkranAnalizy } from './EkranAnalizy.tsx';
@@ -97,6 +99,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
   const wkrotce = useMemo(() => nadchodzace(wykryjCykliczne(widoczne.filter(t=>konta.some(k=>k.uid===t.kontoUid&&k.waluta==='PLN')), konta, new Date()), new Date(), ustawienia.horyzontNadchodzacych), [widoczne, konta, ustawienia.horyzontNadchodzacych]);
   const transakcjePLN = useMemo(()=>(stan?.transakcje ?? []).filter(t=>konta.some(k=>k.uid===t.kontoUid && k.waluta==='PLN')),[stan,konta]);
   const analiza = useMemo(() => analizaMiesiecy(transakcjePLN, konta, miesiac, new Date()), [stan, konta, miesiac]);
+  const zmiany = useMemo(() => zmianyOkresow(transakcjePLN, konta, miesiac, new Date()), [transakcjePLN, konta, miesiac]);
   const wszystkieKategorie = useMemo(() => wydatkiWgKategorii(transakcjePLN, konta, miesiac, ustawienia.kategorie, ustawienia.reguly), [stan, konta, miesiac, ustawienia.kategorie, ustawienia.reguly]);
   const wszystkieBudzety = useMemo(() => polaczZBudzetami(wszystkieKategorie, stan?.budzety ?? [], tempo, ustawienia.kategorie), [wszystkieKategorie, stan, tempo, ustawienia.kategorie]);
   const wszystkieCykliczne = useMemo(() => nadchodzace(wykryjCykliczne(transakcjePLN, konta, new Date()), new Date(), ustawienia.horyzontNadchodzacych), [stan, konta, ustawienia.horyzontNadchodzacych]);
@@ -109,7 +112,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
     return obliczAlokacje(transakcjePLN, konta, miesiac, rataKapitalowa);
   }, [transakcjePLN, konta, miesiac, kredyt]);
   const runway = useMemo(() => obliczRunway(saldo, alokacja.staleKwota, kredyt.rataMiesieczna), [saldo, alokacja.staleKwota, kredyt.rataMiesieczna]);
-  const podatkiB2B = useMemo(() => obliczPodatkiB2B(alokacja.wplywy || 30000, profilB2B), [alokacja.wplywy, profilB2B]);
+  const podatkiB2B = useMemo(() => obliczPodatkiB2B(alokacja.wplywy, profilB2B), [alokacja.wplywy, profilB2B]);
 
   const poprzedniPelny = analiza.miesiace[4];
   const poWkrotce = wkrotce.length > 0 ? saldo + wkrotce.reduce((s, c) => s + c.kwota, 0) : null;
@@ -150,8 +153,8 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
                 przejdzDoPlanu={() => zmienEkran('plan')}
               />
             </div>
-            <div hidden={ekran !== 'transakcje'}><EkranTransakcji key={wejscieHistorii} lista={(stan?.transakcje ?? []).filter(t=>t.data.startsWith(miesiac) && (!filtrKategorii || konta.some(k=>k.uid===t.kontoUid && k.waluta==='PLN')))} konta={konta} kategorie={ustawienia.kategorie} reguly={ustawienia.reguly} otworz={setOtwarta} kategoria={filtrKategorii} zmienKategorie={ustawFiltrKategorii} dodajGotowke={() => setDodawanie(true)}/></div>
-            <div hidden={ekran !== 'analiza'}><PrzeplywyKapitalu kapital={kapital} analiza={analiza}/><EkranAnalizy analiza={analiza} kategorie={wszystkieKategorie} otworzKategorie={id=>{ ustawFiltrKategorii(id); ustawWejscieHistorii(n=>n+1); zmienEkran('transakcje'); }}/></div>
+            <div hidden={ekran !== 'transakcje'}><EkranTransakcji key={wejscieHistorii} lista={(stan?.transakcje ?? []).filter(t=>t.data.startsWith(miesiac) && (!filtrKategorii || konta.some(k=>k.uid===t.kontoUid && k.waluta==='PLN')))} konta={konta} kategorie={ustawienia.kategorie} reguly={ustawienia.reguly} otworz={setOtwarta} kategoria={filtrKategorii} zmienKategorie={ustawFiltrKategorii} dodajGotowke={ustawienia.gotowka ? () => setDodawanie(true) : undefined}/></div>
+            <div hidden={ekran !== 'analiza'}><PrzeplywyKapitalu kapital={kapital} analiza={analiza}/><EkranAnalizy analiza={analiza} zmiany={zmiany} kategorie={wszystkieKategorie} otworzKategorie={id=>{ ustawFiltrKategorii(id); ustawWejscieHistorii(n=>n+1); zmienEkran('transakcje'); }}/></div>
             <div hidden={ekran !== 'plan'} className="ekran-planu-siatka">
               <KredytWidok
                 kredyt={kredyt}
@@ -182,7 +185,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
       <Szuflada otwarta={rytualOtwarte} zamknij={() => setRytualOtwarte(false)} tytul="Rytuał Wypłaty">
         <RytualWyplaty kredyt={kredyt} zamknij={() => setRytualOtwarte(false)} />
       </Szuflada>
-      <Szuflada otwarta={ustawieniaOtwarte} zamknij={() => setUstawieniaOtwarte(false)} tytul="Ustawienia"><Ustawienia edytujKategorie={() => { setUstawieniaOtwarte(false); setEdytorKategorii(true); }} /></Szuflada>
+      <Szuflada otwarta={ustawieniaOtwarte} zamknij={() => setUstawieniaOtwarte(false)} tytul="Ustawienia"><Ustawienia edytujKategorie={() => { setUstawieniaOtwarte(false); setEdytorKategorii(true); }} dostosujKokpit={() => { setUstawieniaOtwarte(false); setDostosujOtwarte(true); }} presetKokpitu={(p) => { const nowy = p === 'minimalny' ? PRESET_MINIMALNY : PRESET_PELNY; setKokpit(nowy); zapiszKokpit(nowy); }} /></Szuflada>
       <Szuflada otwarta={edytorKategorii} zamknij={() => setEdytorKategorii(false)} tytul="Kategorie"><EdytorKategorii kategorie={ustawienia.kategorie} zapisz={(kategorie) => zmien({ kategorie })} /></Szuflada>
       <Szuflada otwarta={budzetKategorii !== null} zamknij={() => setBudzetKategorii(null)} tytul="Budżet kategorii">
         {budzetKategorii && <FormularzBudzetu poczatkowa={budzetKategorii.kategoria} kategorie={ustawienia.kategorie} budzety={stan?.budzety ?? []} zapisz={ustawBudzet} zamknij={() => setBudzetKategorii(null)} />}
