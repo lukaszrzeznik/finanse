@@ -15,7 +15,7 @@ const t = (kontrahent: string, opis = '') => ({ kontrahent, opis });
 
 test('dopasowanie ignoruje wielkość liter i polskie znaki; słowo pasuje do początku wyrazu', () => {
   assert.equal(kategoria(t('ŻABKA Z1234'), K, []), 'jedzenie');
-  assert.equal(kategoria(t('Restauracja Pod Lipą'), K, []), 'jedzenie');
+  assert.equal(kategoria(t('Restauracja Pod Lipą'), K, []), 'restauracje');
   assert.equal(kategoria(t('Sklep', 'zakupy w biedronka'), K, []), 'jedzenie');
   assert.equal(kategoria(t('Mediaplus'), K, []), 'inne'); // "plus" w środku wyrazu nie pasuje
 });

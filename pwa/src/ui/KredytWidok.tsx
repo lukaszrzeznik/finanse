@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { kwota } from '../lib/format/kwota.ts';
 import { obliczLtv } from '../lib/kredyt/obliczLtv.ts';
 import { DOMYSLNA_NADPLATA, PRESETY_NADPLAT } from '../lib/kredyt/stale.ts';
@@ -11,9 +11,10 @@ import { KamienieMiloweKredytu } from './KamienieMiloweKredytu.tsx';
 type Props = {
   kredyt: ParametryKredytu;
   otworzEdycje: () => void;
+  arbitraz?: ReactNode;
 };
 
-export function KredytWidok({ kredyt, otworzEdycje }: Props) {
+export function KredytWidok({ kredyt, otworzEdycje, arbitraz }: Props) {
   const [opcje, setOpcje] = useState<OpcjeNadplaty>(DOMYSLNA_NADPLATA);
 
   const ltv = useMemo(
@@ -33,49 +34,52 @@ export function KredytWidok({ kredyt, otworzEdycje }: Props) {
 
   return (
     <div className="kredyt-widok">
-      {/* 1. Główne metryki długu i majątku */}
-      <section className="karta-modul">
-        <div className="naglowek-sekcji">
-          <div>
-            <span className="etykieta-kicker">Kredyt Hipoteczny & Nieruchomość</span>
-            <h2 className="tytul-duzy liczby">{kwota(kredyt.pozostalyKapital)}</h2>
-            <p className="cichy">Pozostały kapitał do spłaty</p>
+      <div className="kredyt-top-kolumny">
+        {/* 1. Główne metryki długu i majątku */}
+        <section className="karta-modul">
+          <div className="naglowek-sekcji">
+            <div>
+              <span className="etykieta-kicker">Kredyt Hipoteczny & Nieruchomość</span>
+              <h2 className="tytul-duzy liczby">{kwota(kredyt.pozostalyKapital)}</h2>
+              <p className="cichy">Pozostały kapitał do spłaty</p>
+            </div>
+            <button type="button" className="link" onClick={otworzEdycje}>Edytuj dane</button>
           </div>
-          <button type="button" className="link" onClick={otworzEdycje}>Edytuj dane</button>
-        </div>
 
-        {/* Pasek kapitału własnego vs długu (LTV) */}
-        <div className="ltv-sekcja">
-          <div className="pasek-postepu">
-            <motion.div
-              className="pasek-wypelnienie akcent"
-              style={{ width: `${ltv.udzialWlasnyProcent}%` }}
-              layout
-            />
+          {/* Pasek kapitału własnego vs długu (LTV) */}
+          <div className="ltv-sekcja">
+            <div className="pasek-postepu">
+              <motion.div
+                className="pasek-wypelnienie akcent"
+                style={{ width: `${ltv.udzialWlasnyProcent}%` }}
+                layout
+              />
+            </div>
+            <div className="ltv-liczby">
+              <span>Twój kapitał w mieszkaniu: <b className="plus liczby">{kwota(ltv.kapitalWlasny)}</b> ({ltv.udzialWlasnyProcent}%)</span>
+              <span>Wskaźnik LTV: <b className="liczby">{ltv.ltv}%</b></span>
+            </div>
           </div>
-          <div className="ltv-liczby">
-            <span>Twój kapitał w mieszkaniu: <b className="plus liczby">{kwota(ltv.kapitalWlasny)}</b> ({ltv.udzialWlasnyProcent}%)</span>
-            <span>Wskaźnik LTV: <b className="liczby">{ltv.ltv}%</b></span>
-          </div>
-        </div>
 
-        <div className="metryki-siatka">
-          <div className="metryka-kafel">
-            <small>Wartość nieruchomości</small>
-            <b className="liczby">{kwota(kredyt.wartoscNieruchomosci)}</b>
+          <div className="metryki-siatka">
+            <div className="metryka-kafel">
+              <small>Wartość nieruchomości</small>
+              <b className="liczby">{kwota(kredyt.wartoscNieruchomosci)}</b>
+            </div>
+            <div className="metryka-kafel">
+              <small>Rata bieżąca</small>
+              <b className="liczby">{kwota(kredyt.rataMiesieczna)}</b>
+              <span className="drobny-opis">Kapitał: <span className="plus">{kwota(wynik.kapitalPierwszejRaty)}</span> · Odsetki: <span className="minus">{kwota(wynik.odsetkiPierwszejRaty)}</span></span>
+            </div>
+            <div className="metryka-kafel">
+              <small>Oprocentowanie</small>
+              <b className="liczby">{kredyt.oprocentowanieRoczne}%</b>
+              <span className="drobny-opis">Pozostało: {Math.floor(kredyt.pozostaloMiesiecy / 12)} lat i {kredyt.pozostaloMiesiecy % 12} mies.</span>
+            </div>
           </div>
-          <div className="metryka-kafel">
-            <small>Rata bieżąca</small>
-            <b className="liczby">{kwota(kredyt.rataMiesieczna)}</b>
-            <span className="drobny-opis">Kapitał: <span className="plus">{kwota(wynik.kapitalPierwszejRaty)}</span> · Odsetki: <span className="minus">{kwota(wynik.odsetkiPierwszejRaty)}</span></span>
-          </div>
-          <div className="metryka-kafel">
-            <small>Oprocentowanie</small>
-            <b className="liczby">{kredyt.oprocentowanieRoczne}%</b>
-            <span className="drobny-opis">Pozostało: {Math.floor(kredyt.pozostaloMiesiecy / 12)} lat i {kredyt.pozostaloMiesiecy % 12} mies.</span>
-          </div>
-        </div>
-      </section>
+        </section>
+        {arbitraz}
+      </div>
 
       <div className="kredyt-kolumny">
         {/* 2. Symulator Nadpłat (Mortgage Destroyer) */}

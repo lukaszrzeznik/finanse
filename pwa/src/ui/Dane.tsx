@@ -130,11 +130,8 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
                 otworzDostosuj={() => setDostosujOtwarte(true)}
                 otworzRytual={() => setRytualOtwarte(true)}
                 usunWlasny={(id) => {
-                  const noweWlasne = kokpit.wlasne.filter((k) => k.id !== id);
-                  const nowaKolejnosc = kokpit.kolejnosc.filter((kId) => kId !== id);
-                  const nowa = { ...kokpit, wlasne: noweWlasne, kolejnosc: nowaKolejnosc };
-                  setKokpit(nowa);
-                  zapiszKokpit(nowa);
+                  const nowa = { ...kokpit, wlasne: kokpit.wlasne.filter((k) => k.id !== id), kolejnosc: kokpit.kolejnosc.filter((kId) => kId !== id) };
+                  setKokpit(nowa); zapiszKokpit(nowa);
                 }}
                 netWorth={netWorth}
                 kredyt={kredyt}
@@ -153,11 +150,14 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
                 przejdzDoPlanu={() => zmienEkran('plan')}
               />
             </div>
-            <div hidden={ekran !== 'transakcje'}><EkranTransakcji key={wejscieHistorii} lista={(stan?.transakcje ?? []).filter(t=>t.data.startsWith(miesiac) && (!filtrKategorii || konta.some(k=>k.uid===t.kontoUid && k.waluta==='PLN')))} konta={konta} kategorie={ustawienia.kategorie} reguly={ustawienia.reguly} otworz={setOtwarta} kategoria={filtrKategorii} zmienKategorie={ustawFiltrKategorii}/></div>
+            <div hidden={ekran !== 'transakcje'}><EkranTransakcji key={wejscieHistorii} lista={(stan?.transakcje ?? []).filter(t=>t.data.startsWith(miesiac) && (!filtrKategorii || konta.some(k=>k.uid===t.kontoUid && k.waluta==='PLN')))} konta={konta} kategorie={ustawienia.kategorie} reguly={ustawienia.reguly} otworz={setOtwarta} kategoria={filtrKategorii} zmienKategorie={ustawFiltrKategorii} dodajGotowke={() => setDodawanie(true)}/></div>
             <div hidden={ekran !== 'analiza'}><PrzeplywyKapitalu kapital={kapital} analiza={analiza}/><EkranAnalizy analiza={analiza} kategorie={wszystkieKategorie} otworzKategorie={id=>{ ustawFiltrKategorii(id); ustawWejscieHistorii(n=>n+1); zmienEkran('transakcje'); }}/></div>
             <div hidden={ekran !== 'plan'} className="ekran-planu-siatka">
-              <KredytWidok kredyt={kredyt} otworzEdycje={() => setEdycjaKredytu(true)} />
-              <ArbitrazKredytInwestycje oprocentowanieKredytu={kredyt.oprocentowanieRoczne} />
+              <KredytWidok
+                kredyt={kredyt}
+                otworzEdycje={() => setEdycjaKredytu(true)}
+                arbitraz={<ArbitrazKredytInwestycje oprocentowanieKredytu={kredyt.oprocentowanieRoczne} />}
+              />
               <AlokacjaWidok transakcje={transakcjePLN} konta={konta} miesiac={miesiac} kredyt={kredyt} otworzRytual={() => setRytualOtwarte(true)} />
               <div className="plan-para-modulow">
                 <PortfelMajatku />
@@ -174,11 +174,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
           kategoria={otwarta.kwota < 0 && !czyWlasny(otwarta, konta) ? { lista: ustawienia.kategorie, aktualna: kategoria(otwarta, ustawienia.kategorie, ustawienia.reguly), zmien: (id) => { zmien({kategoriePozycji:{...ustawienia.kategoriePozycji,[otwarta.id]:id},reguly:czyReczna(otwarta)?ustawienia.reguly:dodajRegule(ustawienia.reguly,otwarta.kontrahent,id)});setOtwarta({...otwarta,kategoriaId:id}); } } : undefined} />}
       </Szuflada>
       <Szuflada otwarta={dostosujOtwarte} zamknij={() => setDostosujOtwarte(false)} tytul="Dostosuj Kokpit">
-        <DostosujKokpit
-          konfiguracja={kokpit}
-          zapisz={(nowa) => { setKokpit(nowa); zapiszKokpit(nowa); }}
-          zamknij={() => setDostosujOtwarte(false)}
-        />
+        <DostosujKokpit konfiguracja={kokpit} zapisz={(nowa) => { setKokpit(nowa); zapiszKokpit(nowa); }} zamknij={() => setDostosujOtwarte(false)} />
       </Szuflada>
       <Szuflada otwarta={edycjaKredytu} zamknij={() => setEdycjaKredytu(false)} tytul="Kredyt i Nieruchomość">
         <FormularzKredytu kredyt={kredyt} zapisz={(k) => { setKredyt(k); zapiszKredyt(k); }} zamknij={() => setEdycjaKredytu(false)} />

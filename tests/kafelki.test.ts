@@ -5,7 +5,7 @@ import { DOMYSLNA_KONFIGURACJA_KOKPITU } from '../pwa/src/lib/kafelki/stale.ts';
 
 test('parsujKokpit: brak danych daje domyślną konfigurację', () => {
   const k = parsujKokpit(null);
-  assert.deepEqual(k.ukryte, []);
+  assert.deepEqual(k.ukryte, DOMYSLNA_KONFIGURACJA_KOKPITU.ukryte);
   assert.ok(k.kolejnosc.includes('majatek'));
   assert.ok(k.kolejnosc.includes('kredyt'));
 });

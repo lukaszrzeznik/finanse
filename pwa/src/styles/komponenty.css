@@ -110,7 +110,7 @@ input { padding:14px; border-radius:var(--r-pole); border:1px solid var(--linia)
 @keyframes dryf-a { to { transform:translate3d(14vmax,10vmax,0) scale(1.08); } }
 @keyframes dryf-b { to { transform:translate3d(-16vmax,-8vmax,0) scale(.94); } }
 @keyframes dryf-c { to { transform:translate3d(10vmax,-12vmax,0) scale(1.12); } }
-.linie { position:absolute; inset:-4% 0; width:100%; height:108%; stroke:rgba(var(--swiatlo),var(--linie-moc)); stroke-width:1; }
+.linie { display: none !important; }
 @supports (animation-timeline: scroll()) {
   .linie { animation:paralaksa linear both; animation-timeline:scroll(root); }
   @keyframes paralaksa { to { transform:translate3d(0,-6%,0); } }
@@ -436,6 +436,10 @@ textarea { padding:14px; border-radius:var(--r-pole); border:1px solid var(--lin
 .kafelek-wartosc { margin:0; font-size:clamp(26px,6.5vw,36px); font-weight:800; letter-spacing:-.03em; line-height:1.1; color:#fff; }
 .kafelek-wartosc.plus { color:var(--plus); }
 .kafelek-wartosc-grupa { display:flex; align-items:baseline; gap:var(--s2); }
+.kafelek-wartosc-kontener { display:flex; align-items:baseline; justify-content:space-between; gap:var(--s2); flex-wrap:wrap; }
+.odznaki-trendu { display:flex; align-items:center; gap:6px; }
+.odznaka-drobna.plus { background:rgba(52,211,153,.12); color:var(--plus); font-weight:700; border:1px solid rgba(52,211,153,.25); }
+.odznaka-drobna.cichy { background:rgba(255,255,255,.05); color:var(--cichy); border:1px solid var(--linia); }
 
 .odznaka-drobna { font-size:var(--f-mala); padding:2px 8px; border-radius:var(--r-pigulka); background:rgba(var(--swiatlo),.08); color:var(--cichy); }
 .odznaka-drobna b { color:var(--tekst); }
@@ -586,19 +590,31 @@ textarea { padding:14px; border-radius:var(--r-pole); border:1px solid var(--lin
   }
 
   /* Plan 2 kolumny */
+  .kredyt-top-kolumny,
   .kredyt-kolumny,
   .alokacja-kolumny,
   .plan-para-modulow {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--s4);
-    align-items: start;
+    align-items: stretch;
     padding: 0 var(--s5);
   }
+  .kredyt-top-kolumny .karta-modul,
   .kredyt-kolumny .karta-modul,
   .alokacja-kolumny .karta-modul,
   .plan-para-modulow .karta-modul {
     margin: var(--s4) 0 0;
+  }
+
+  /* Nawigacja dolna na desktopie - luksusowa, wycentrowana wyspa */
+  .nawigacja-dolna {
+    width: auto;
+    min-width: 380px;
+    max-width: 440px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: var(--s5);
   }
 
   /* Szuflada jako floating modal */
