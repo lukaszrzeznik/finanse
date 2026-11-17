@@ -7,7 +7,7 @@ type Props = { konta: Konto[]; wybrane: string | null; wybierz: (uid: string | n
 
 export function Konta({ konta, wybrane, wybierz }: Props) {
   return (
-    <div className="konta" role="list">
+    <div className="konta" role="group" aria-label="Konta">
       {konta.map((k) => {
         const aktywne = k.uid === wybrane;
         return (

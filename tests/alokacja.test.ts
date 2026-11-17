@@ -68,3 +68,13 @@ test('obliczNetWorth: poprawnie sumuje płynne aktywa, kapitał własny nierucho
   assert.equal(netWorth.kapitalNieruchomosci, 350000); // 850k - 500k
   assert.equal(netWorth.majatekNetto, 430000); // 80k + 350k
 });
+
+test('obliczNetWorth: konta w obcych walutach nie są dodawane do złotówek, ale są policzone jako pominięte', () => {
+  const pln = { uid: 'a', nazwa: 'PLN', ibanKoniec: '1', waluta: 'PLN', saldo: 1000, saldoData: null };
+  const eur = { uid: 'b', nazwa: 'EUR', ibanKoniec: '2', waluta: 'EUR', saldo: 5000, saldoData: null };
+  const kredyt = { kwotaPoczatkowa: 0, pozostalyKapital: 0, oprocentowanieRoczne: 0, pozostaloMiesiecy: 0, rataMiesieczna: 0, wartoscNieruchomosci: 0, dzienRaty: 1 };
+  const n = obliczNetWorth([pln, eur], kredyt);
+  assert.equal(n.plynneAktywa, 1000);
+  assert.equal(n.majatekNetto, 1000);
+  assert.equal(n.kontaWObcejWalucie, 1);
+});

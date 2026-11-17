@@ -76,3 +76,14 @@ test('układ Startu: kafelek nieznany w zapisie dostaje domyślną widoczność 
   assert.ok(k.ukryte.includes('subskrypcje'));
   assert.ok(!k.ukryte.includes('kategorie') && !k.ukryte.includes('majatek'));
 });
+
+test('kredyt z formularza (bez kwoty początkowej) przeżywa zapis i odczyt ustawień, a nie znika', () => {
+  const zFormularza = { kwotaPoczatkowa: 0, pozostalyKapital: 400000, oprocentowanieRoczne: 6.5, pozostaloMiesiecy: 240, rataMiesieczna: 2800, wartoscNieruchomosci: 600000, dzienRaty: 1 };
+  const odczytany = parsujKredyt(JSON.parse(JSON.stringify(zFormularza)));
+  assert.equal(odczytany?.pozostalyKapital, 400000);
+  assert.equal(odczytany?.kwotaPoczatkowa, 400000); // brak kwoty początkowej = pozostały kapitał
+  zPamiecia({}, () => {
+    zapiszUstawienia({ ...DOMYSLNE, kredyt: zFormularza }, 'konto:x');
+    assert.equal(wczytajUstawienia('konto:x').kredyt?.pozostalyKapital, 400000);
+  });
+});

@@ -13,6 +13,7 @@ export function FormularzKredytu({ kredyt, zapisz, zamknij }: Props) {
   const [rata, setRata] = useState(String(kredyt.rataMiesieczna));
   const [okres, setOkres] = useState(String(kredyt.pozostaloMiesiecy));
   const [wartosc, setWartosc] = useState(String(kredyt.wartoscNieruchomosci));
+  const [blad, setBlad] = useState('');
 
   const zatwierdz = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,6 +32,7 @@ export function FormularzKredytu({ kredyt, zapisz, zamknij }: Props) {
     ) {
       zapisz({
         ...kredyt,
+        kwotaPoczatkowa: kredyt.kwotaPoczatkowa > 0 ? kredyt.kwotaPoczatkowa : Math.round(nowyKapital),
         pozostalyKapital: Math.round(nowyKapital),
         oprocentowanieRoczne: Math.round(noweOprocentowanie * 100) / 100,
         rataMiesieczna: Math.round(nowaRata),
@@ -38,6 +40,8 @@ export function FormularzKredytu({ kredyt, zapisz, zamknij }: Props) {
         wartoscNieruchomosci: Math.round(nowaWartosc),
       });
       zamknij();
+    } else {
+      setBlad('Uzupełnij wszystkie pola liczbami większymi od zera.');
     }
   };
 
@@ -71,6 +75,7 @@ export function FormularzKredytu({ kredyt, zapisz, zamknij }: Props) {
         <input type="number" step="5000" value={wartosc} onChange={(e) => setWartosc(e.target.value)} required />
       </label>
 
+      {blad && <p className="blad" role="alert">{blad}</p>}
       <button type="submit" className="niebezpieczny pewny">Zapisz parametry</button>
     </form>
   );

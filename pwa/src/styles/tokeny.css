@@ -33,7 +33,7 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-motyw=ciemny]) {
     --tlo:#F4F6F9; --karta:#FFFFFF; --karta2:#EEF1F5; --linia:#E2E6EC; --tekst:#0E1116; --cichy:#4E5768;
-    --akcent-tekst:color-mix(in srgb,var(--akcent) 35%,#000); --akcent:#2E7D14; --na-akcencie:#FFFFFF; --plus:#0F8A55; --minus:#C2412F; --ostrzezenie:#B45309;
+    --akcent-tekst:color-mix(in srgb,var(--akcent) 35%,#000); --akcent:#2E7D14; --na-akcencie:#FFFFFF; --plus:#0B7344; --minus:#C2412F; --ostrzezenie:#B45309;
     --cien:20,30,50; --szklo-gora:.72; --szklo-dol:.38; --szklo-krawedz:.9; --szklo-obrys:.55; --szklo-blask:0;
     --szklo-cien:0 10px 40px rgba(var(--cien),.16);
     --aura-1:150,220,90; --aura-2:120,170,230; --aura-3:90,200,170; --aura-moc-1:.42; --aura-moc-2:.30; --aura-moc-3:.30;
@@ -42,7 +42,7 @@
 }
 :root[data-motyw=jasny] {
     --tlo:#F4F6F9; --karta:#FFFFFF; --karta2:#EEF1F5; --linia:#E2E6EC; --tekst:#0E1116; --cichy:#4E5768;
-    --akcent-tekst:color-mix(in srgb,var(--akcent) 35%,#000); --akcent:#2E7D14; --na-akcencie:#FFFFFF; --plus:#0F8A55; --minus:#C2412F; --ostrzezenie:#B45309;
+    --akcent-tekst:color-mix(in srgb,var(--akcent) 35%,#000); --akcent:#2E7D14; --na-akcencie:#FFFFFF; --plus:#0B7344; --minus:#C2412F; --ostrzezenie:#B45309;
     --cien:20,30,50; --szklo-gora:.72; --szklo-dol:.38; --szklo-krawedz:.9; --szklo-obrys:.55; --szklo-blask:0;
     --szklo-cien:0 10px 40px rgba(var(--cien),.16);
     --aura-1:150,220,90; --aura-2:120,170,230; --aura-3:90,200,170; --aura-moc-1:.42; --aura-moc-2:.30; --aura-moc-3:.30;
