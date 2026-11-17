@@ -1,9 +1,20 @@
+import { Fragment, useState } from 'react';
 import type { Cykliczna } from '../lib/analiza/typy.ts';
 import type { PodsumowanieAlokacji } from '../lib/alokacja/typy.ts';
 import type { Konto, Transakcja } from '../lib/dane/typy.ts';
 import type { KonfiguracjaKokpitu } from '../lib/kafelki/typy.ts';
 import type { ParametryKredytu } from '../lib/kredyt/typy.ts';
 import type { PodsumowanieNetWorth } from '../lib/majatek/obliczNetWorth.ts';
+import { DEFINICJE_KAFELKOW } from '../lib/kafelki/stale.ts';
+import { przelaczKafelek } from '../lib/kafelki/przelaczKafelek.ts';
+import { przesunKafelek } from '../lib/kafelki/przesunKafelek.ts';
+import type { WynikNaDzis } from '../lib/naDzis/typy.ts';
+import type { WierszBudzetu } from '../lib/budzety/typy.ts';
+import type { IdKategorii } from '../lib/kategorie/typy.ts';
+import { KafelekKoperty } from './KafelekKoperty.tsx';
+import { KafelekSubskrypcje } from './KafelekSubskrypcje.tsx';
+import { KafelekNaDzis } from './KafelekNaDzis.tsx';
+import { RamkaEdycji } from './RamkaEdycji.tsx';
 import { KafelekKredyt } from './KafelekKredyt.tsx';
 import { KafelekMajatek } from './KafelekMajatek.tsx';
 import { KafelekNadwyzka } from './KafelekNadwyzka.tsx';
@@ -19,6 +30,14 @@ import { Nadchodzace } from './Nadchodzace.tsx';
 
 type Props = {
   konfiguracja: KonfiguracjaKokpitu;
+  zmienKonfiguracje: (k: KonfiguracjaKokpitu) => void;
+  naDzis: WynikNaDzis;
+  celOszczedzania: number;
+  otworzNaDzis: () => void;
+  koperty: WierszBudzetu[];
+  tempoMiesiaca: number;
+  edytujBudzet: (kategoria: IdKategorii | null) => void;
+  wszystkieCykliczne: Cykliczna[];
   otworzDostosuj: () => void;
   otworzRytual?: () => void;
   usunWlasny: (id: string) => void;
@@ -41,6 +60,14 @@ type Props = {
 
 export function KokpitModulowy({
   konfiguracja,
+  zmienKonfiguracje,
+  naDzis,
+  celOszczedzania,
+  otworzNaDzis,
+  koperty,
+  tempoMiesiaca,
+  edytujBudzet,
+  wszystkieCykliczne,
   otworzDostosuj,
   otworzRytual,
   usunWlasny,
@@ -62,25 +89,45 @@ export function KokpitModulowy({
 }: Props) {
   const { kolejnosc, ukryte, wlasne } = konfiguracja;
   const widoczne = kolejnosc.filter((id) => !ukryte.includes(id));
+  const [edycja, ustawEdycje] = useState(false);
+  const nazwa = (id: string) => DEFINICJE_KAFELKOW.find(([k]) => k === id)?.[1] ?? wlasne.find((w) => w.id === id)?.tytul ?? id;
 
   return (
     <div className="kokpit-modulowy">
       <div className="kokpit-pasek-akcji">
-        <span className="cichy">Twój Spersonalizowany Pulpit</span>
+        <span className="cichy">{edycja ? 'Przesuń lub ukryj kafelki' : ''}</span>
         <div className="kokpit-akcje-prawa">
-          {otworzRytual && widoczne.includes('runway') && (
+          {!edycja && otworzRytual && widoczne.includes('runway') && (
             <button type="button" className="link akcent drobny" onClick={otworzRytual}>
               ⚡ Rytuał Wypłaty
             </button>
           )}
-          <button type="button" className="link drobny" onClick={otworzDostosuj}>
-            ⚙️ Dostosuj kafelki
+          {edycja && (
+            <button type="button" className="link drobny" onClick={otworzDostosuj}>
+              + Własny kafelek
+            </button>
+          )}
+          <button type="button" className="link drobny" onClick={() => ustawEdycje(!edycja)}>
+            {edycja ? 'Gotowe' : 'Edytuj układ'}
           </button>
         </div>
       </div>
 
       <div className="kokpit-siatka">
-        {widoczne.map((id) => {
+        {widoczne.map((id, i) => {
+          const zawartosc = (() => {
+          if (id === 'na_dzis') {
+            return <KafelekNaDzis key={id} wynik={naDzis} celOszczedzania={celOszczedzania} otworzUstawienia={otworzNaDzis} />;
+          }
+
+          if (id === 'koperty') {
+            return <KafelekKoperty key={id} wiersze={koperty} tempo={tempoMiesiaca} edytuj={edytujBudzet} />;
+          }
+
+          if (id === 'subskrypcje') {
+            return <KafelekSubskrypcje key={id} cykliczne={wszystkieCykliczne} />;
+          }
+
           if (id === 'majatek') {
             return <KafelekMajatek key={id} netWorth={netWorth} przejdzDoPlanu={przejdzDoPlanu} />;
           }
@@ -173,8 +220,34 @@ export function KokpitModulowy({
           }
 
           return null;
+          })();
+          if (!edycja) return <Fragment key={id}>{zawartosc}</Fragment>;
+          return (
+            <RamkaEdycji
+              key={id}
+              nazwa={nazwa(id)}
+              wGore={i > 0 ? () => zmienKonfiguracje(przesunKafelek(konfiguracja, id, -1)) : undefined}
+              wDol={i < widoczne.length - 1 ? () => zmienKonfiguracje(przesunKafelek(konfiguracja, id, 1)) : undefined}
+              ukryj={() => zmienKonfiguracje(przelaczKafelek(konfiguracja, id, false))}
+            >
+              {zawartosc}
+            </RamkaEdycji>
+          );
         })}
       </div>
+
+      {edycja && ukryte.length > 0 && (
+        <div className="kafelki-ukryte">
+          <span className="cichy">Ukryte, dotknij aby dodać</span>
+          <div className="kafelki-ukryte-lista">
+            {ukryte.map((id) => (
+              <button key={id} type="button" className="odznaka-drobna" onClick={() => zmienKonfiguracje(przelaczKafelek(konfiguracja, id, true))}>
+                + {nazwa(id)}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
     </div>
   );

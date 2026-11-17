@@ -1,6 +1,7 @@
 import { parsujUklad } from './uklad.ts';
 import { parsujPreferencjeAI } from '../inteligencja/parsujPreferencjeAI.ts';
 import { KATEGORIE_DOMYSLNE } from '../kategorie/domyslne.ts';
+import { DOMYSLNY_CEL_OSZCZEDZANIA } from '../naDzis/stale.ts';
 import type { IdSekcji, Gestosc, Ustawienia } from './typy.ts';
 
 export const KLUCZ_USTAWIEN = 'finanse.ustawienia';
@@ -37,4 +38,5 @@ export const DOMYSLNE: Ustawienia = {
   kategorie: KATEGORIE_DOMYSLNE,
   reguly: [],
   gotowka: false,
+  celOszczedzania: DOMYSLNY_CEL_OSZCZEDZANIA,
 };

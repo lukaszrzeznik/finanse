@@ -10,6 +10,8 @@ import { wykryjCykliczne } from '../lib/analiza/wykryjCykliczne.ts';
 import type { Transakcja, Zrodlo } from '../lib/dane/typy.ts';
 import { czyWlasny } from '../lib/analiza/czyWlasny.ts';
 import { czyReczna } from '../lib/gotowka/czyReczna.ts';
+import { usunRegule } from '../lib/kategorie/usunRegule.ts';
+import { ListaRegulKategorii } from './ListaRegulKategorii.tsx';
 import { dodajRegule } from '../lib/kategorie/dodajRegule.ts';
 import { kategoria } from '../lib/kategorie/kategoria.ts';
 import type { IdKategorii } from '../lib/kategorie/typy.ts';
@@ -52,6 +54,8 @@ import { obliczNetWorth } from '../lib/majatek/obliczNetWorth.ts';
 import { obliczAlokacje } from '../lib/alokacja/obliczAlokacje.ts';
 import { liczKapital } from '../lib/kapital/liczKapital.ts';
 import { kwota } from '../lib/format/kwota.ts';
+import { obliczNaDzis } from '../lib/naDzis/obliczNaDzis.ts';
+import { UstawieniaNaDzis } from './UstawieniaNaDzis.tsx';
 import { Konta } from './Konta.tsx';
 import { Lista } from './Lista.tsx';
 import { Nadchodzace } from './Nadchodzace.tsx';
@@ -92,6 +96,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
   const [kokpit, setKokpit] = useState<KonfiguracjaKokpitu>(() => wczytajKokpit());
   const [dostosujOtwarte, setDostosujOtwarte] = useState(false);
   const [rytualOtwarte, setRytualOtwarte] = useState(false);
+  const [naDzisOtwarte, setNaDzisOtwarte] = useState(false);
   const [profilB2B, setProfilB2B] = useState<ProfilB2B>(() => wczytajProfilB2B());
 
   const saldo = useMemo(() => konta.filter((k) => !wybrane || k.uid === wybrane).reduce((s, k) => s + k.saldo, 0), [konta, wybrane]);
@@ -105,6 +110,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
   const wszystkieKategorie = useMemo(() => wydatkiWgKategorii(transakcjePLN, konta, miesiac, ustawienia.kategorie, ustawienia.reguly), [stan, konta, miesiac, ustawienia.kategorie, ustawienia.reguly]);
   const wszystkieBudzety = useMemo(() => polaczZBudzetami(wszystkieKategorie, stan?.budzety ?? [], tempo, ustawienia.kategorie), [wszystkieKategorie, stan, tempo, ustawienia.kategorie]);
   const wszystkieCykliczne = useMemo(() => nadchodzace(wykryjCykliczne(transakcjePLN, konta, new Date()), new Date(), ustawienia.horyzontNadchodzacych), [stan, konta, ustawienia.horyzontNadchodzacych]);
+  const cykliczneWszystkie = useMemo(() => wykryjCykliczne(transakcjePLN, konta, new Date()), [transakcjePLN, konta]);
   const kapital = useMemo(()=>liczKapital(stan?.transakcje ?? [],konta,miesiac,ustawienia.kapital),[stan,konta,miesiac,ustawienia.kapital]);
   const netWorth = useMemo(() => obliczNetWorth(konta, kredyt), [konta, kredyt]);
   const alokacja = useMemo(() => {
@@ -116,9 +122,10 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
   const runway = useMemo(() => obliczRunway(saldo, alokacja.staleKwota, kredyt.rataMiesieczna), [saldo, alokacja.staleKwota, kredyt.rataMiesieczna]);
   const podatkiB2B = useMemo(() => obliczPodatkiB2B(alokacja.wplywy, profilB2B), [alokacja.wplywy, profilB2B]);
 
+  const naDzis = useMemo(() => obliczNaDzis({ transakcje: transakcjePLN, konta, miesiac, dzis: new Date(), celOszczedzania: ustawienia.celOszczedzania, cykliczne: wszystkieCykliczne }), [transakcjePLN, konta, miesiac, ustawienia.celOszczedzania, wszystkieCykliczne]);
   const poprzedniPelny = analiza.miesiace[4];
   const poWkrotce = wkrotce.length > 0 ? saldo + wkrotce.reduce((s, c) => s + c.kwota, 0) : null;
-  const blokada = otwarta !== null || dodawanie || budzetKategorii !== null || ustawieniaOtwarte || edytorKategorii || edycjaKredytu || dostosujOtwarte || rytualOtwarte;
+  const blokada = otwarta !== null || dodawanie || budzetKategorii !== null || ustawieniaOtwarte || edytorKategorii || edycjaKredytu || dostosujOtwarte || rytualOtwarte || naDzisOtwarte;
 
   return (
     <>
@@ -132,6 +139,14 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
             <div hidden={ekran !== 'start'}>
               <KokpitModulowy
                 konfiguracja={kokpit}
+                zmienKonfiguracje={(k) => { setKokpit(k); zapiszKokpit(k); }}
+                naDzis={naDzis}
+                celOszczedzania={ustawienia.celOszczedzania}
+                otworzNaDzis={() => setNaDzisOtwarte(true)}
+                koperty={wszystkieBudzety}
+                tempoMiesiaca={tempo.udzial}
+                edytujBudzet={(kategoria) => setBudzetKategorii({ kategoria })}
+                wszystkieCykliczne={cykliczneWszystkie}
                 otworzDostosuj={() => setDostosujOtwarte(true)}
                 otworzRytual={() => setRytualOtwarte(true)}
                 usunWlasny={(id) => {
@@ -178,6 +193,9 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
           usun={czyReczna(otwarta) ? async () => { const ok = await usun(otwarta.id); if (ok) setOtwarta(null); return ok; } : undefined}
           kategoria={otwarta.kwota < 0 && !czyWlasny(otwarta, konta) ? { lista: ustawienia.kategorie, aktualna: kategoria(otwarta, ustawienia.kategorie, ustawienia.reguly), zmien: (id) => { zmien({kategoriePozycji:{...ustawienia.kategoriePozycji,[otwarta.id]:id},reguly:czyReczna(otwarta)?ustawienia.reguly:dodajRegule(ustawienia.reguly,otwarta.kontrahent,id)});setOtwarta({...otwarta,kategoriaId:id}); } } : undefined} />}
       </Szuflada>
+      <Szuflada otwarta={naDzisOtwarte} zamknij={() => setNaDzisOtwarte(false)} tytul="Na dziś">
+        <UstawieniaNaDzis cel={ustawienia.celOszczedzania} zmien={(celOszczedzania) => zmien({ celOszczedzania })} />
+      </Szuflada>
       <Szuflada otwarta={dostosujOtwarte} zamknij={() => setDostosujOtwarte(false)} tytul="Dostosuj Kokpit">
         <DostosujKokpit konfiguracja={kokpit} zapisz={(nowa) => { setKokpit(nowa); zapiszKokpit(nowa); }} zamknij={() => setDostosujOtwarte(false)} />
       </Szuflada>
@@ -188,7 +206,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
         <RytualWyplaty kredyt={kredyt} zamknij={() => setRytualOtwarte(false)} />
       </Szuflada>
       <Szuflada otwarta={ustawieniaOtwarte} zamknij={() => setUstawieniaOtwarte(false)} tytul="Ustawienia"><Ustawienia edytujKategorie={() => { setUstawieniaOtwarte(false); setEdytorKategorii(true); }} dostosujKokpit={() => { setUstawieniaOtwarte(false); setDostosujOtwarte(true); }} presetKokpitu={(p) => { const nowy = p === 'minimalny' ? PRESET_MINIMALNY : PRESET_PELNY; setKokpit(nowy); zapiszKokpit(nowy); }} /></Szuflada>
-      <Szuflada otwarta={edytorKategorii} zamknij={() => setEdytorKategorii(false)} tytul="Kategorie"><EdytorKategorii kategorie={ustawienia.kategorie} zapisz={(kategorie) => zmien({ kategorie })} /></Szuflada>
+      <Szuflada otwarta={edytorKategorii} zamknij={() => setEdytorKategorii(false)} tytul="Kategorie"><EdytorKategorii kategorie={ustawienia.kategorie} zapisz={(kategorie) => zmien({ kategorie })} /><ListaRegulKategorii reguly={ustawienia.reguly} kategorie={ustawienia.kategorie} transakcje={transakcjePLN} zmien={(kontrahent, kategoria) => zmien({ reguly: dodajRegule(ustawienia.reguly, kontrahent, kategoria) })} usun={(kontrahent) => zmien({ reguly: usunRegule(ustawienia.reguly, kontrahent) })} /></Szuflada>
       <Szuflada otwarta={budzetKategorii !== null} zamknij={() => setBudzetKategorii(null)} tytul="Budżet kategorii">
         {budzetKategorii && <FormularzBudzetu poczatkowa={budzetKategorii.kategoria} kategorie={ustawienia.kategorie} budzety={stan?.budzety ?? []} zapisz={ustawBudzet} zamknij={() => setBudzetKategorii(null)} />}
       </Szuflada>

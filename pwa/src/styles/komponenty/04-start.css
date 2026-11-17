@@ -1,0 +1,26 @@
+/* Start: kafelek "Na dziś" i tryb edycji układu. Wartości z tokenów, bez surowych kolorów. */
+.kafelek-na-dzis { text-align:left; width:100%; font:inherit; color:inherit; cursor:pointer; }
+.kafelek-na-dzis .kafelek-wartosc { font-size:clamp(34px,10vw,52px); }
+.kafelek-na-dzis.status-ciasno .kafelek-wartosc { color:var(--ostrzezenie); }
+.kafelek-na-dzis.status-przekroczone .kafelek-wartosc { color:var(--minus); }
+.odznaka-drobna.status-ok { color:var(--plus); }
+.odznaka-drobna.status-przekroczone { color:var(--minus); }
+.ramka-edycji { position:relative; }
+.ramka-edycji-tresc { opacity:.7; }
+.ramka-edycji-narzedzia { position:absolute; top:var(--s2); right:var(--s2); z-index:2; display:flex; gap:var(--s1); }
+.ramka-edycji-narzedzia button { min-width:36px; min-height:36px; border-radius:var(--r-pigulka); border:1px solid var(--linia); background:var(--karta2); color:var(--tekst); }
+.ramka-edycji-narzedzia button:disabled { opacity:.35; }
+.kafelki-ukryte { display:grid; gap:var(--s2); padding-top:var(--s3); }
+.kafelki-ukryte-lista { display:flex; flex-wrap:wrap; gap:var(--s2); }
+.na-dzis-metryki { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s2); margin:0; }
+.na-dzis-metryki div { display:grid; gap:2px; }
+.na-dzis-metryki dt { font-size:var(--f-mala); color:var(--cichy); }
+.na-dzis-metryki dd { margin:0; font-weight:700; }
+.koperty-lista, .subskrypcje-lista { list-style:none; margin:0; padding:0; display:grid; gap:var(--s3); }
+.koperta { display:grid; grid-template-columns:1fr auto; align-items:baseline; column-gap:var(--s3); row-gap:2px; width:100%; padding:0 0 var(--s1); background:none; border:0; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.koperta .opis { display:contents; }
+.koperta .opis b { grid-column:1; grid-row:1; }
+.koperta .opis small { grid-column:1 / -1; grid-row:2; }
+.koperta .kwota { grid-column:2; grid-row:1; white-space:nowrap; }
+.subskrypcje-lista li { display:flex; justify-content:space-between; gap:var(--s3); font-size:var(--f-tekst); }
+.regula-wiersz { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:var(--s2); }

@@ -31,4 +31,6 @@ export type Ustawienia = {
   reguly: Regula[];
   /** Ręczne wpisy gotówkowe (konto Gotówka i przycisk wpisu). Domyślnie wyłączone: bank i tak czyta resztę. */
   gotowka: boolean;
+  /** Ułamek przychodu odkładany co miesiąc; reszta daje dzienny limit w kafelku "Na dziś". */
+  celOszczedzania: number;
 };
