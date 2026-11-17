@@ -1,0 +1,3 @@
+.zrodlo-wiersz { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--s3); padding:var(--s3) 0; }
+.zrodlo-wiersz + .zrodlo-wiersz { border-top:1px solid var(--linia); }
+.zrodlo-wiersz .opis b { white-space:normal; overflow-wrap:anywhere; }

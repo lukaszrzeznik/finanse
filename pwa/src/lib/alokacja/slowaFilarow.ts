@@ -1,4 +1,4 @@
-/** Słowa kluczowe filarów (bez polskich znaków; dopasowanie po początku wyrazu, patrz lib/kategorie/czyPasuje.ts). */
+/** Słowa kluczowe filarów (bez polskich znaków; dopasowanie po początku wyrazu, a słów do 3 znaków jako całych wyrazów, patrz lib/kategorie/czyPasuje.ts). */
 export const SLOWA_STALE = [
   'kredyt', 'rata', 'millennium', 'czynsz', 'wynajem', 'wspolnota', 'spoldzielnia',
   'upc', 'orange', 'play', 'plus', 't-mobile', 'pge', 'tauron', 'enea', 'energa', 'gazownia', 'pgnig',
