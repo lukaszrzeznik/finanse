@@ -188,7 +188,7 @@ textarea { padding:14px; border-radius:var(--r-pole); border:1px solid var(--lin
 .wiersz-tytulu h2 { font-size:var(--f-baza); }
 .uwaga-danych { margin:var(--s3) var(--s5); font-size:var(--f-drobna); color:var(--cichy); line-height:1.55; }
 .nawigacja-dolna { width:calc(100% - var(--s6)); max-width:var(--nav-szer); gap:var(--nav-gap); }
-.zakladki { flex:1; min-width:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:var(--s1); border-radius:var(--r-pigulka); height:var(--nav-wys); }
+.zakladki { flex:1; min-width:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:var(--s1); border-radius:var(--r-pigulka); height:var(--nav-wys); }
 .zakladka { position:relative; isolation:isolate; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s1); color:var(--cichy); border-radius:var(--r-pigulka); min-width:0; min-height:var(--dotyk); transition:color var(--t-press) var(--ease),transform var(--t-press) var(--ease); }
 .zakladka svg { width:var(--nav-ikona); height:var(--nav-ikona); flex:none; }
 .zakladka > span:not(.soczewka) { font-size:var(--nav-etykieta); font-weight:600; }

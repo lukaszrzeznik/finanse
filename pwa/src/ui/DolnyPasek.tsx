@@ -5,7 +5,6 @@ import { IkonaEkranu } from './IkonaEkranu.tsx';
 const ZAKLADKI: [Ekran, string][] = [
   ['start', 'Start'],
   ['transakcje', 'Transakcje'],
-  ['kategorie', 'Kategorie'],
   ['analiza', 'Analiza'],
   ['plan', 'Plan'],
 ];
@@ -18,8 +17,8 @@ type Props = {
 };
 
 export function DolnyPasek({ ekran, zmien, ukryty }: Props) {
-  // Hipoteka to podwidok Planu: zakładka Plan zostaje podświetlona.
-  const aktywna: Ekran = ekran === 'hipoteka' ? 'plan' : ekran;
+  // Hipoteka to podwidok Planu, a Kategorie podwidok Transakcji: ich zakładki zostają podświetlone.
+  const aktywna: Ekran = ekran === 'hipoteka' ? 'plan' : ekran === 'kategorie' ? 'transakcje' : ekran;
   return (
     <div className={ukryty ? 'dolny nawigacja-dolna ukryty' : 'dolny nawigacja-dolna'} inert={ukryty}>
       <nav className="zakladki szklo" aria-label="Nawigacja główna">

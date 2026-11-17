@@ -22,6 +22,8 @@ import { ScenariuszKapitalu } from './ScenariuszKapitalu.tsx';
 import { EkranHipoteki } from './EkranHipoteki.tsx';
 import { PrzyciskHipoteki } from './PrzyciskHipoteki.tsx';
 import { AlokacjaWidok } from './AlokacjaWidok.tsx';
+import { PrzelacznikWidokow } from './PrzelacznikWidokow.tsx';
+import { usePrzesuwanie } from '../hooks/usePrzesuwanie.ts';
 import { KokpitModulowy } from './KokpitModulowy.tsx';
 import { StanBledu } from './StanBledu.tsx';
 import { Szkielet } from './Szkielet.tsx';
@@ -56,6 +58,7 @@ export function Dane({ zrodlo, wyloguj }: Props) {
   const m = useModelFinansowy({ transakcje: stan?.transakcje ?? [], budzety: stan?.budzety ?? [], konta, miesiac, wybrane, ustawienia, kredyt });
   const { rozstrzygniecia, efektywneReguly, grupyMiesiaca, tempo, wkrotce, analiza, zmiany, koperty, kapital, netWorth, alokacja, runway, podatkiB2B: wynikB2B, naDzis, poprzedniPelny } = m;
   const blokada = szuflada !== null;
+  usePrzesuwanie(ekran, zmienEkran, !blokada);
 
   return (
     <>
@@ -65,7 +68,7 @@ export function Dane({ zrodlo, wyloguj }: Props) {
         {!stan && !blad && <Szkielet />}
         {stan && (
           <>
-            <NaglowekEkranu ekran={ekran} miesiac={miesiac} poprzedni={poprzedni} nastepny={nastepny}/>
+            <NaglowekEkranu ekran={ekran} miesiac={miesiac} poprzedni={poprzedni} nastepny={nastepny}/>{(ekran === 'transakcje' || ekran === 'kategorie') && <PrzelacznikWidokow ekran={ekran} zmien={zmienEkran} doRozstrzygniecia={rozstrzygniecia.nieznane.length} />}
             <div hidden={ekran !== 'start'}>
               <KokpitModulowy
                 konfiguracja={kokpit}

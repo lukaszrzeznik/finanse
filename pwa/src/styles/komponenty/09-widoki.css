@@ -1,0 +1,2 @@
+.przelacznik-widokow { margin:var(--s3) var(--s5) var(--s2); }
+@media (min-width:900px) { .przelacznik-widokow { max-width:360px; } }
