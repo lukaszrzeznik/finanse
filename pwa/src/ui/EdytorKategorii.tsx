@@ -16,7 +16,10 @@ export function EdytorKategorii({ kategorie, zapisz }: Props) {
     const ruchome = kategorie.filter((k) => k.id !== ID_INNE);
     const i = ruchome.findIndex((k) => k.id === id), j = i + kierunek;
     if (i < 0 || j < 0 || j >= ruchome.length) return;
-    [ruchome[i], ruchome[j]] = [ruchome[j] as DefinicjaKategorii, ruchome[i] as DefinicjaKategorii];
+    const a = ruchome[i], b = ruchome[j];
+    if (!a || !b) return;
+    ruchome[i] = b;
+    ruchome[j] = a;
     zapisz([...ruchome, ...kategorie.filter((k) => k.id === ID_INNE)]);
   }
 

@@ -1,3 +1,4 @@
+import { nazwaKafelka } from '../lib/kafelki/nazwaKafelka.ts';
 import type { Cykliczna } from '../lib/analiza/typy.ts';
 import { sumaCyklicznych } from '../lib/analiza/sumaCyklicznych.ts';
 import { kwota } from '../lib/format/kwota.ts';
@@ -10,7 +11,7 @@ export function KafelekSubskrypcje({ cykliczne }: { cykliczne: Cykliczna[] }) {
   const { miesiecznie, rocznie } = sumaCyklicznych(cykliczne);
   return (
     <article className="kafelek-kokpitu kafelek-subskrypcje">
-      <div className="kafelek-naglowek"><span className="etykieta-kicker">Co płacisz co miesiąc</span></div>
+      <div className="kafelek-naglowek"><span className="etykieta-kicker">{nazwaKafelka('subskrypcje')}</span></div>
       {wydatki.length === 0 ? (
         <p className="cichy pusto">Gdy płatność powtórzy się w 3 miesiącach, pojawi się tutaj.</p>
       ) : (

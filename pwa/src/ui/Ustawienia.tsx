@@ -34,6 +34,7 @@ export function Ustawienia({ edytujKategorie, dostosujKokpit, presetKokpitu, otw
       <button type="button" className="glowny" onClick={dostosujKokpit}>Dostosuj kafelki</button>
       <h3 className="podtytul">Pieniądze</h3>
       <Suwak etykieta="Cel oszczędzania (część przychodu)" wartosc={u.celOszczedzania} max={MAX_CEL_OSZCZEDZANIA} zmien={(celOszczedzania) => zmien({ celOszczedzania })} />
+      <Suwak etykieta="Cel retencji kapitału" wartosc={u.celRetencji} max={1} zmien={(celRetencji) => zmien({ celRetencji })} />
       <button type="button" className="glowny" onClick={otworzKredyt}>Kredyt i nieruchomość</button>
       <h3 className="podtytul">Gotówka</h3>
       <ul className="sekcje-lista"><li><label><span>Ręczne wpisy gotówkowe</span><input type="checkbox" role="switch" checked={u.gotowka} onChange={(e) => zmien({ gotowka: e.target.checked })} /></label></li></ul>

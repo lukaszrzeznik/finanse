@@ -1,3 +1,4 @@
+import { nazwaKafelka } from '../lib/kafelki/nazwaKafelka.ts';
 import { kwota } from '../lib/format/kwota.ts';
 import type { ProfilB2B, WynikPodatkowB2B } from '../lib/executive/typy.ts';
 
@@ -11,7 +12,7 @@ export function KartaPodatkiB2B({ wynik, profil, zmienProfil }: Props) {
   return (
     <article className="kafelek-kokpitu kafelek-podatki">
       <div className="kafelek-naglowek">
-        <span className="etykieta-kicker">⚖️ Szacunek podatkowy B2B</span>
+        <span className="etykieta-kicker">{nazwaKafelka('podatki')}</span>
         <span className="odznaka-drobna">
           Za <b>{wynik.dniDoPrzelewuPodatkowego} dni</b> przelew do US/ZUS
         </span>

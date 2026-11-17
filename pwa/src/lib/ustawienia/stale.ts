@@ -2,6 +2,7 @@ import { PRESET_MINIMALNY } from '../kafelki/presety.ts';
 import { DOMYSLNY_PROFIL_B2B } from '../executive/stale.ts';
 import { parsujPreferencjeAI } from '../inteligencja/parsujPreferencjeAI.ts';
 import { KATEGORIE_DOMYSLNE } from '../kategorie/domyslne.ts';
+import { DOMYSLNY_CEL_RETENCJI, DOMYSLNY_PODZIAL_RYTUALU } from '../alokacja/stale.ts';
 import { DOMYSLNY_CEL_OSZCZEDZANIA } from '../naDzis/stale.ts';
 import type { Gestosc, Ustawienia } from './typy.ts';
 
@@ -40,4 +41,6 @@ export const DOMYSLNE: Ustawienia = {
   reguly: [],
   gotowka: false,
   celOszczedzania: DOMYSLNY_CEL_OSZCZEDZANIA,
+  celRetencji: DOMYSLNY_CEL_RETENCJI,
+  podzialRytualu: DOMYSLNY_PODZIAL_RYTUALU,
 };

@@ -1,3 +1,4 @@
+import { nazwaKafelka } from '../lib/kafelki/nazwaKafelka.ts';
 import { kwota } from '../lib/format/kwota.ts';
 import type { WynikNaDzis } from '../lib/naDzis/typy.ts';
 import { Liczba } from './Liczba.tsx';
@@ -23,7 +24,7 @@ export function KafelekNaDzis({ wynik, celOszczedzania, otworzUstawienia }: Prop
   return (
     <button type="button" className={`kafelek-kokpitu kafelek-na-dzis status-${wynik.status}`} onClick={otworzUstawienia} aria-label="Na dziś: zmień cel oszczędzania">
       <div className="kafelek-naglowek">
-        <span className="etykieta-kicker">Na dziś</span>
+        <span className="etykieta-kicker">{nazwaKafelka('na_dzis')}</span>
         <span className={`odznaka-drobna status-${wynik.status}`}>{OPISY[wynik.status]}</span>
       </div>
       <h3 className="kafelek-wartosc liczby"><Liczba wartosc={wartosc} /></h3>

@@ -1,3 +1,4 @@
+import { nazwaKafelka } from '../lib/kafelki/nazwaKafelka.ts';
 import { kwota } from '../lib/format/kwota.ts';
 import { czyPustyKredyt } from '../lib/kredyt/czyPustyKredyt.ts';
 import { obliczLtv } from '../lib/kredyt/obliczLtv.ts';
@@ -15,7 +16,7 @@ export function KafelekKredyt({ kredyt, przejdzDoPlanu }: Props) {
     return (
       <article className="kafelek-kokpitu kafelek-kredyt">
         <div className="kafelek-naglowek">
-          <span className="etykieta-kicker ogien">Kredyt hipoteczny</span>
+          <span className="etykieta-kicker ogien">{nazwaKafelka('kredyt')}</span>
           <button type="button" className="link drobny" onClick={przejdzDoPlanu}>Dodaj kredyt ↗</button>
         </div>
         <p className="cichy">Nie dodano kredytu.</p>
@@ -26,7 +27,7 @@ export function KafelekKredyt({ kredyt, przejdzDoPlanu }: Props) {
   return (
     <article className="kafelek-kokpitu kafelek-kredyt">
       <div className="kafelek-naglowek">
-        <span className="etykieta-kicker ogien">Kredyt Hipoteczny & Nieruchomość</span>
+        <span className="etykieta-kicker ogien">{nazwaKafelka('kredyt')}</span>
         <button type="button" className="link drobny" onClick={przejdzDoPlanu}>Kalkulator nadpłat ↗</button>
       </div>
 

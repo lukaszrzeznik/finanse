@@ -1,3 +1,4 @@
+import { nazwaKafelka } from '../lib/kafelki/nazwaKafelka.ts';
 import type { WierszBudzetu } from '../lib/budzety/typy.ts';
 import { opisBudzetu } from '../lib/budzety/opisBudzetu.ts';
 import { kwota } from '../lib/format/kwota.ts';
@@ -12,7 +13,7 @@ export function KafelekKoperty({ wiersze, tempo, edytuj }: Props) {
   return (
     <article className="kafelek-kokpitu kafelek-koperty">
       <div className="kafelek-naglowek">
-        <span className="etykieta-kicker">Koperty</span>
+        <span className="etykieta-kicker">{nazwaKafelka('koperty')}</span>
         <button type="button" className="link drobny" onClick={() => edytuj(null)}>+ Limit</button>
       </div>
       {koperty.length === 0 ? (

@@ -1,23 +1,25 @@
-import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { kwota } from '../lib/format/kwota.ts';
 import { obliczRytual } from '../lib/alokacja/obliczRytual.ts';
+import { wplywyPrzyciskow } from '../lib/alokacja/wplywyPrzyciskow.ts';
 import { useUstawienia } from '../hooks/useUstawienia.ts';
 import type { ParametryKredytu } from '../lib/kredyt/typy.ts';
 
 type Props = {
   kredyt?: ParametryKredytu;
+  /** Proponowany wpływ i koszty stałe z danych bieżącego miesiąca (0 = brak danych). */
+  wplywStart: number;
+  kosztyStart: number;
   zamknij?: () => void;
 };
 
-const PRESETY_WPLYWU = [20000, 25000, 30000, 35000, 40000];
-
-export function RytualWyplaty({ kredyt, zamknij }: Props) {
-  const { zmien } = useUstawienia();
-  const [wplyw, setWplyw] = useState<number>(30000);
-  const [kosztyBazy, setKosztyBazy] = useState<number>(8500);
-  const [procentNadplaty, setProcentNadplaty] = useState<number>(50);
-  const [procentInwestycji, setProcentInwestycji] = useState<number>(35);
+export function RytualWyplaty({ kredyt, wplywStart, kosztyStart, zamknij }: Props) {
+  const { ustawienia, zmien } = useUstawienia();
+  const presety = wplywyPrzyciskow(wplywStart);
+  const [wplyw, setWplyw] = useState<number>(Math.round(wplywStart));
+  const [kosztyBazy, setKosztyBazy] = useState<number>(Math.round(kosztyStart));
+  const [procentNadplaty, setProcentNadplaty] = useState<number>(ustawienia.podzialRytualu.nadplata);
+  const [procentInwestycji, setProcentInwestycji] = useState<number>(ustawienia.podzialRytualu.inwestycje);
   const [zapisanoKomunikat, setZapisanoKomunikat] = useState<boolean>(false);
 
   const wynik = useMemo(
@@ -28,7 +30,7 @@ export function RytualWyplaty({ kredyt, zamknij }: Props) {
   const zatwierdzAlokacje = () => {
     const dzis = new Date();
     const miesiac = dzis.toISOString().slice(0, 7);
-    zmien({ rytual: {
+    zmien({ podzialRytualu: { nadplata: procentNadplaty, inwestycje: procentInwestycji }, rytual: {
       dataZatwierdzenia: dzis.toISOString(),
       miesiac,
       wplyw: wynik.wplyw,
@@ -63,7 +65,7 @@ export function RytualWyplaty({ kredyt, zamknij }: Props) {
       <div className="sekcja-wplywu">
         <label className="etykieta-pola">Wpływ na konto (przychód po podatkach):</label>
         <div className="presety-wplywu">
-          {PRESETY_WPLYWU.map((kw) => (
+          {presety.map((kw) => (
             <button
               key={kw}
               type="button"

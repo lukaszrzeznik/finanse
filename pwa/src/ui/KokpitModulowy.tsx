@@ -1,5 +1,6 @@
+import { nazwaKafelka } from '../lib/kafelki/nazwaKafelka.ts';
 import { Fragment, useState } from 'react';
-import type { Cykliczna } from '../lib/analiza/typy.ts';
+import type { Cykliczna, ZmianyOkresow } from '../lib/analiza/typy.ts';
 import type { PodsumowanieAlokacji } from '../lib/alokacja/typy.ts';
 import type { Konto, Transakcja } from '../lib/dane/typy.ts';
 import type { KonfiguracjaKokpitu } from '../lib/kafelki/typy.ts';
@@ -34,6 +35,7 @@ type Props = {
   naDzis: WynikNaDzis;
   celOszczedzania: number;
   otworzNaDzis: () => void;
+  zmiany: ZmianyOkresow;
   koperty: WierszBudzetu[];
   tempoMiesiaca: number;
   edytujBudzet: (kategoria: IdKategorii | null) => void;
@@ -64,6 +66,7 @@ export function KokpitModulowy({
   naDzis,
   celOszczedzania,
   otworzNaDzis,
+  zmiany,
   koperty,
   tempoMiesiaca,
   edytujBudzet,
@@ -166,6 +169,7 @@ export function KokpitModulowy({
             return (
               <KafelekNadwyzka
                 key={id}
+                zmiana={zmiany.mm?.bilans ?? null}
                 wolnaNadwyzka={alokacja.wolnaNadwyzka}
                 wplywy={alokacja.wplywy}
                 wydatki={alokacja.wydatkiCalkowite}
@@ -180,7 +184,7 @@ export function KokpitModulowy({
           if (id === 'rachunki') {
             return (
               <div key={id} className="kafelek-kokpitu kafelek-rachunki">
-                <span className="etykieta-kicker">Rachunki i Płynność</span>
+                <span className="etykieta-kicker">{nazwaKafelka('rachunki')}</span>
                 <Konta konta={konta} wybrane={wybraneKonto} wybierz={wybierzKonto} />
               </div>
             );
@@ -189,7 +193,7 @@ export function KokpitModulowy({
           if (id === 'platnosci') {
             return (
               <div key={id} className="kafelek-kokpitu kafelek-platnosci">
-                <span className="etykieta-kicker">Nadchodzące płatności</span>
+                <span className="etykieta-kicker">{nazwaKafelka('platnosci')}</span>
                 {wkrotce.length > 0 ? (
                   <Nadchodzace lista={wkrotce} naglowek={false} />
                 ) : (
@@ -203,7 +207,7 @@ export function KokpitModulowy({
             return (
               <div key={id} className="kafelek-kokpitu kafelek-transakcje">
                 <div className="kafelek-naglowek">
-                  <span className="etykieta-kicker">Ostatnie operacje</span>
+                  <span className="etykieta-kicker">{nazwaKafelka('transakcje')}</span>
                   <button type="button" className="link drobny" onClick={przejdzDoTransakcji}>
                     Wszystkie transakcje ›
                   </button>

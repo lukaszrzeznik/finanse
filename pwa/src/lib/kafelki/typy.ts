@@ -13,7 +13,8 @@ export type IdKafelkaSystemowego =
   | 'platnosci'
   | 'transakcje';
 
-export type RodzajWlasnegoKafelka = 'cel' | 'aktywo' | 'notatka';
+export const RODZAJE_KAFELKOW = ['cel', 'aktywo', 'notatka'] as const;
+export type RodzajWlasnegoKafelka = (typeof RODZAJE_KAFELKOW)[number];
 
 export type WlasnyKafelek = {
   id: string;

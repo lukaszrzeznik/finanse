@@ -1,13 +1,18 @@
+import { useUstawienia } from '../hooks/useUstawienia.ts';
+import { nazwaKafelka } from '../lib/kafelki/nazwaKafelka.ts';
+
 type Props = {
   retencjaProcent: number;
 };
 
 export function KafelekRetencja({ retencjaProcent }: Props) {
+  const { ustawienia } = useUstawienia();
+  const cel = Math.round(ustawienia.celRetencji * 100);
   return (
     <article className="kafelek-kokpitu kafelek-retencja">
       <div className="kafelek-naglowek">
-        <span className="etykieta-kicker">Wskaźnik Retencji Kapitału</span>
-        <span className="odznaka-drobna">Cel: <b>min. 50%</b></span>
+        <span className="etykieta-kicker">{nazwaKafelka('retencja')}</span>
+        <span className="odznaka-drobna">Cel: <b>min. {cel}%</b></span>
       </div>
 
       <div className="kafelek-wartosc-grupa">

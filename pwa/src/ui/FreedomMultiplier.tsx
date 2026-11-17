@@ -1,3 +1,4 @@
+import { nazwaKafelka } from '../lib/kafelki/nazwaKafelka.ts';
 import { useState } from 'react';
 import { kwota } from '../lib/format/kwota.ts';
 
@@ -22,7 +23,7 @@ export function FreedomMultiplier({ rataKredytu, kosztyBazy, dniowkaPoczatkowa =
   return (
     <article className="kafelek-kokpitu kafelek-wolnosc-czasu">
       <div className="kafelek-naglowek">
-        <span className="etykieta-kicker ogien">⚡ Freedom Velocity · Wycena Czasu</span>
+        <span className="etykieta-kicker ogien">{nazwaKafelka('czas_wolnosc')}</span>
         <span className="odznaka-drobna">Stawka: <b>{kwota(dniowka)}/dzień</b></span>
       </div>
 

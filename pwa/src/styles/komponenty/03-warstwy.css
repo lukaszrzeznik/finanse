@@ -9,12 +9,12 @@
 
 .suwaki-alokacji { display:grid; gap:var(--s3); }
 .suwak-blok { background:var(--karta2); border:1px solid var(--linia); border-radius:var(--r-pole); padding:var(--s3); display:grid; gap:var(--s2); }
-.suwak-blok.wolny { border-left:3px solid #ffcc00; }
+.suwak-blok.wolny { border-left:3px solid var(--ostrzezenie); }
 .suwak-info { display:flex; justify-content:space-between; align-items:center; }
 .filary-tag { font-size:var(--f-drobna); font-weight:600; }
 .filary-tag.ogien { color:var(--akcent); }
 .filary-tag.inwestycje { color:var(--plus); }
-.filary-tag.wolny { color:#ffcc00; }
+.filary-tag.wolny { color:var(--ostrzezenie); }
 .zysk-podglad { font-size:var(--f-mala); color:var(--cichy); }
 
 .glowny-akcent-przycisk { width:100%; padding:14px; border-radius:var(--r-pole); background:var(--akcent); color:var(--na-akcencie); font-size:var(--f-tekst); font-weight:700; text-align:center; transition:opacity var(--t-press); }
@@ -104,7 +104,7 @@
     border-radius: 24px;
     bottom: 6vh;
     max-height: 86vh;
-    box-shadow: 0 30px 90px rgba(0,0,0,0.7);
+    box-shadow: 0 30px 90px rgba(var(--cien),0.7);
     border: 1px solid var(--linia);
   }
 }
@@ -160,9 +160,9 @@
   .arbitraz-porownanie { grid-template-columns:1fr 1fr; }
 }
 .arbitraz-kafel { background:var(--karta2); border:1px solid var(--linia); border-radius:var(--r-pole); padding:var(--s4); display:grid; gap:var(--s2); }
-.arbitraz-kafel.zwyciezca { border-color:rgba(52,211,153,.35); box-shadow:0 0 24px rgba(52,211,153,.08); }
+.arbitraz-kafel.zwyciezca { border-color:color-mix(in srgb,var(--plus) 35%,transparent); box-shadow:0 0 24px color-mix(in srgb,var(--plus) 8%,transparent); }
 .arbitraz-naglowek-karty { display:flex; justify-content:space-between; align-items:center; }
-.tag-strategii { font-size:var(--f-tekst); font-weight:700; color:#fff; }
+.tag-strategii { font-size:var(--f-tekst); font-weight:700; color:var(--tekst); }
 .arbitraz-procent { font-size:clamp(28px,6vw,36px); font-weight:800; letter-spacing:-.03em; }
 .arbitraz-ekwiwalent { margin-top:var(--s2); padding-top:var(--s2); border-top:1px solid var(--linia); font-size:var(--f-drobna); color:var(--cichy); }
 .arbitraz-suwak-kontener { margin-top:var(--s2); display:grid; gap:4px; }

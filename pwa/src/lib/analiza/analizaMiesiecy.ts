@@ -1,31 +1,22 @@
 import type { Konto, Transakcja } from '../dane/typy.ts';
-import { czyWlasny } from './czyWlasny.ts';
-import type { AnalizaMiesiecy } from './typy.ts';
+import { kluczMiesiaca } from './kluczMiesiaca.ts';
+import { przesunMiesiac } from '../miesiac/przesunMiesiac.ts';
+import { sumyMiesiaca } from './sumyMiesiaca.ts';
+import type { AnalizaMiesiecy, MiesiacAnalizy } from './typy.ts';
 
-/** Bieżący miesiąc porównujemy do tych samych dni poprzedniego; zamknięty do pełnego miesiąca. */
+const LICZBA_MIESIECY = 6;
+
+/** Bieżący miesiąc porównujemy do tych samych dni poprzedniego; zamknięty do pełnego miesiąca. Sumy zawsze z sumyMiesiaca (jedno źródło). */
 export function analizaMiesiecy(transakcje: Transakcja[], konta: Konto[], miesiac: string, dzis: Date): AnalizaMiesiecy {
-  const [rok, numer] = miesiac.split('-').map(Number);
-  const biezacy = miesiac === `${dzis.getFullYear()}-${String(dzis.getMonth() + 1).padStart(2, '0')}`;
-  const miesiace = Array.from({ length: 6 }, (_, i) => {
-    const data = new Date(rok, numer - 6 + i, 1);
-    const klucz = `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, '0')}`;
-    let wplywy = 0, wydatki = 0;
-    for (const t of transakcje) {
-      if (!t.data.startsWith(klucz) || czyWlasny(t, konta)) continue;
-      if (t.kwota > 0) wplywy += Math.round(t.kwota * 100); else wydatki += Math.round(t.kwota * 100);
-    }
-    return { miesiac: klucz, wplywy: wplywy / 100, wydatki: wydatki / 100, bilans: (wplywy + wydatki) / 100 };
-  });
-  const obecny = miesiace[5];
-  const poprzedni = { ...miesiace[4] };
-  if (biezacy) {
-    let wplywy = 0, wydatki = 0;
-    for (const t of transakcje) {
-      if (!t.data.startsWith(poprzedni.miesiac) || Number(t.data.slice(8, 10)) > dzis.getDate() || czyWlasny(t, konta)) continue;
-      if (t.kwota > 0) wplywy += Math.round(t.kwota * 100); else wydatki += Math.round(t.kwota * 100);
-    }
-    Object.assign(poprzedni, { wplywy: wplywy / 100, wydatki: wydatki / 100, bilans: (wplywy + wydatki) / 100 });
-  }
+  const biezacy = miesiac === kluczMiesiaca(dzis);
+  const dlaMiesiaca = (klucz: string, doDnia = 31): MiesiacAnalizy => {
+    const { wplywy, wydatki, bilans } = sumyMiesiaca(transakcje, konta, klucz, doDnia);
+    return { miesiac: klucz, wplywy, wydatki, bilans };
+  };
+  const miesiace = Array.from({ length: LICZBA_MIESIECY }, (_, i) => dlaMiesiaca(przesunMiesiac(miesiac, i - (LICZBA_MIESIECY - 1))));
+  const obecny = miesiace[LICZBA_MIESIECY - 1] ?? dlaMiesiaca(miesiac);
+  const pelnyPoprzedni = miesiace[LICZBA_MIESIECY - 2] ?? dlaMiesiaca(przesunMiesiac(miesiac, -1));
+  const poprzedni = biezacy ? dlaMiesiaca(pelnyPoprzedni.miesiac, dzis.getDate()) : pelnyPoprzedni;
   const roznica = Math.round((Math.abs(obecny.wydatki) - Math.abs(poprzedni.wydatki)) * 100) / 100;
   return { miesiace, biezacy: obecny, poprzedni, niepelny: biezacy,
     zmianaProcent: poprzedni.wydatki === 0 ? null : Math.round(roznica / Math.abs(poprzedni.wydatki) * 10000) / 100,

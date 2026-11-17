@@ -1,3 +1,4 @@
+import { nazwaKafelka } from '../lib/kafelki/nazwaKafelka.ts';
 import { kwota } from '../lib/format/kwota.ts';
 import type { PodsumowanieNetWorth } from '../lib/majatek/obliczNetWorth.ts';
 
@@ -13,7 +14,7 @@ export function KafelekMajatek({ netWorth, przejdzDoPlanu, zmianaMoM, zmianaYoY 
   return (
     <article className="kafelek-kokpitu kafelek-majatek">
       <div className="kafelek-naglowek">
-        <span className="etykieta-kicker">Majątek Netto</span>
+        <span className="etykieta-kicker">{nazwaKafelka('majatek')}</span>
         <button type="button" className="link drobny" onClick={przejdzDoPlanu}>Zarządzaj majątkiem ↗</button>
       </div>
 

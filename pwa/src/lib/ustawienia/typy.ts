@@ -39,4 +39,8 @@ export type Ustawienia = {
   gotowka: boolean;
   /** Ułamek przychodu odkładany co miesiąc; reszta daje dzienny limit w kafelku "Na dziś". */
   celOszczedzania: number;
+  /** Docelowy odsetek przychodu zasilającego majątek (0..1), pokazywany na kafelku Retencja. */
+  celRetencji: number;
+  /** Ostatnio użyty podział rytuału wypłaty (procent nadwyżki: nadpłata kredytu i inwestycje; reszta to portfel wolny). */
+  podzialRytualu: { nadplata: number; inwestycje: number };
 };

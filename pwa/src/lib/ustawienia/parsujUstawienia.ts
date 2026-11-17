@@ -9,6 +9,7 @@ import { parsujKategorie } from '../kategorie/parsujKategorie.ts';
 import { parsujReguly } from '../kategorie/parsujReguly.ts';
 import { czyHex } from './czyHex.ts';
 import { ogranicz } from './ogranicz.ts';
+import { parsujPodzialRytualu } from '../alokacja/parsujPodzialRytualu.ts';
 import { MAX_CEL_OSZCZEDZANIA } from '../naDzis/stale.ts';
 import { DOMYSLNE, GESTOSCI, HORYZONTY, MAX_MNOZNIK } from './stale.ts';
 import type { Ustawienia } from './typy.ts';
@@ -34,6 +35,8 @@ export function parsujUstawienia(surowe: unknown): Ustawienia {
     kategorie: parsujKategorie(surowe.kategorie),
     reguly: parsujReguly(surowe.reguly),
     gotowka: surowe.gotowka === true,
+    celRetencji: ogranicz(surowe.celRetencji, 1, DOMYSLNE.celRetencji),
+    podzialRytualu: parsujPodzialRytualu(surowe.podzialRytualu),
     celOszczedzania: ogranicz(surowe.celOszczedzania, MAX_CEL_OSZCZEDZANIA, DOMYSLNE.celOszczedzania),
   };
 }

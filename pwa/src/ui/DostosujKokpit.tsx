@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { czyRodzajKafelka } from '../lib/kafelki/czyRodzajKafelka.ts';
 import { DEFINICJE_KAFELKOW } from '../lib/kafelki/stale.ts';
 import type { KonfiguracjaKokpitu, RodzajWlasnegoKafelka, WlasnyKafelek } from '../lib/kafelki/typy.ts';
 
@@ -136,7 +137,7 @@ export function DostosujKokpit({ konfiguracja, zapisz, zamknij }: Props) {
             <span>Rodzaj kafelka</span>
             <select
               value={nowyRodzaj}
-              onChange={(e) => setNowyRodzaj(e.target.value as RodzajWlasnegoKafelka)}
+              onChange={(e) => { if (czyRodzajKafelka(e.target.value)) setNowyRodzaj(e.target.value); }}
             >
               <option value="cel">Cel / Skarbonka (z paskiem postępu)</option>
               <option value="aktywo">Własne Aktywo / Inwestycja</option>

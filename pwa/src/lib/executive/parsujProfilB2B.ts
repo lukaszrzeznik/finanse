@@ -1,3 +1,4 @@
+import { jestObiekt } from '../../../../supabase/functions/_shared/guardy.ts';
 import { DOMYSLNY_PROFIL_B2B } from './stale.ts';
 import type { FormaOpodatkowania, ProfilB2B } from './typy.ts';
 
@@ -6,8 +7,8 @@ const liczba = (x: unknown, domyslna: number) => (typeof x === 'number' && Numbe
 
 /** Profil B2B z nieznanych danych: każde pole osobno wraca do domyślnego, gdy jest błędne. */
 export function parsujProfilB2B(x: unknown): ProfilB2B {
-  if (!x || typeof x !== 'object') return DOMYSLNY_PROFIL_B2B;
-  const p = x as Record<string, unknown>;
+  if (!jestObiekt(x)) return DOMYSLNY_PROFIL_B2B;
+  const p = x;
   const d = DOMYSLNY_PROFIL_B2B;
   return {
     formaOpodatkowania: FORMY.find((f) => f === p.formaOpodatkowania) ?? d.formaOpodatkowania,

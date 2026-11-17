@@ -1,3 +1,4 @@
+import { nazwaKafelka } from '../lib/kafelki/nazwaKafelka.ts';
 import { motion } from 'motion/react';
 import { kwota } from '../lib/format/kwota.ts';
 import type { WynikRunway } from '../lib/executive/typy.ts';
@@ -16,7 +17,7 @@ export function KartaRunway({ runway, otworzRytual }: Props) {
   return (
     <article className="kafelek-kokpitu kafelek-runway">
       <div className="kafelek-naglowek">
-        <span className="etykieta-kicker ogien">🛡️ Runway & F-You Money</span>
+        <span className="etykieta-kicker ogien">{nazwaKafelka('runway')}</span>
         <span className="odznaka-drobna"><b>{runway.poziomTekst}</b></span>
       </div>
 

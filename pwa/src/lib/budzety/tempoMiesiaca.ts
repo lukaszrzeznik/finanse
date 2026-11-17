@@ -1,8 +1,9 @@
+import { rozbijMiesiac } from '../miesiac/rozbijMiesiac.ts';
 import type { Tempo } from './typy.ts';
 
 /** Jaka część miesiąca minęła (0..1) i ile dni zostało (z dzisiejszym). Miesiąc przeszły = 1, przyszły = 0. */
 export function tempoMiesiaca(miesiac: string, dzis: Date): Tempo {
-  const [r, m] = miesiac.split('-').map(Number) as [number, number];
+  const { rok: r, numer: m } = rozbijMiesiac(miesiac);
   const dni = new Date(r, m, 0).getDate();
   const teraz = dzis.getFullYear() * 12 + dzis.getMonth();
   const wybrany = r * 12 + (m - 1);
