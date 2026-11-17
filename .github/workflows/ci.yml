@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, integracja]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            pwa/package-lock.json
+      - name: Install (root i pwa)
+        run: npm ci && npm --prefix pwa ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test
+        run: npm test
+      - name: Build (wersja demo bez logowania)
+        run: npm run build
+        env:
+          VITE_BEZ_LOGOWANIA: '1'

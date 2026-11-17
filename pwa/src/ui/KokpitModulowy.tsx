@@ -1,4 +1,3 @@
-import { nazwaKafelka } from '../lib/kafelki/nazwaKafelka.ts';
 import { Fragment, useState } from 'react';
 import type { Cykliczna, ZmianyOkresow } from '../lib/analiza/typy.ts';
 import type { PodsumowanieAlokacji } from '../lib/alokacja/typy.ts';
@@ -25,9 +24,9 @@ import { KartaRunway } from './KartaRunway.tsx';
 import { KartaPodatkiB2B } from './KartaPodatkiB2B.tsx';
 import { FreedomMultiplier } from './FreedomMultiplier.tsx';
 import type { ProfilB2B, WynikPodatkowB2B, WynikRunway } from '../lib/executive/typy.ts';
-import { Konta } from './Konta.tsx';
-import { Lista } from './Lista.tsx';
-import { Nadchodzace } from './Nadchodzace.tsx';
+import { KafelekPlatnosci } from './KafelekPlatnosci.tsx';
+import { KafelekRachunki } from './KafelekRachunki.tsx';
+import { KafelekTransakcje } from './KafelekTransakcje.tsx';
 
 type Props = {
   konfiguracja: KonfiguracjaKokpitu;
@@ -181,41 +180,11 @@ export function KokpitModulowy({
             return <KafelekRetencja key={id} retencjaProcent={alokacja.retencjaProcent} />;
           }
 
-          if (id === 'rachunki') {
-            return (
-              <div key={id} className="kafelek-kokpitu kafelek-rachunki">
-                <span className="etykieta-kicker">{nazwaKafelka('rachunki')}</span>
-                <Konta konta={konta} wybrane={wybraneKonto} wybierz={wybierzKonto} />
-              </div>
-            );
-          }
+          if (id === 'rachunki') return <KafelekRachunki key={id} konta={konta} wybrane={wybraneKonto} wybierz={wybierzKonto} />;
 
-          if (id === 'platnosci') {
-            return (
-              <div key={id} className="kafelek-kokpitu kafelek-platnosci">
-                <span className="etykieta-kicker">{nazwaKafelka('platnosci')}</span>
-                {wkrotce.length > 0 ? (
-                  <Nadchodzace lista={wkrotce} naglowek={false} />
-                ) : (
-                  <p className="cichy pusto">Brak zaplanowanych płatności w najbliższych dniach</p>
-                )}
-              </div>
-            );
-          }
+          if (id === 'platnosci') return <KafelekPlatnosci key={id} wkrotce={wkrotce} />;
 
-          if (id === 'transakcje') {
-            return (
-              <div key={id} className="kafelek-kokpitu kafelek-transakcje">
-                <div className="kafelek-naglowek">
-                  <span className="etykieta-kicker">{nazwaKafelka('transakcje')}</span>
-                  <button type="button" className="link drobny" onClick={przejdzDoTransakcji}>
-                    Wszystkie transakcje ›
-                  </button>
-                </div>
-                <Lista lista={ostatnie.slice(0, 4)} konta={konta} otworz={otworzTransakcje} />
-              </div>
-            );
-          }
+          if (id === 'transakcje') return <KafelekTransakcje key={id} ostatnie={ostatnie} konta={konta} otworz={otworzTransakcje} wszystkie={przejdzDoTransakcji} />;
 
           // Własny kafelek użytkownika
           const w = wlasne.find((k) => k.id === id);

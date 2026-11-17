@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { kwota } from '../pwa/src/lib/format/kwota.ts';
 
-const nbsp = (s: string): string => s.replace(/ /g, ' ');
+const nbsp = (s: string): string => s.replace(/\u00a0/g, ' ');
 
 test('kwota: skrajne wartości z katalogu break-ui (zero, ujemne, duże, ułamki zmiennoprzecinkowe)', () => {
   assert.equal(nbsp(kwota(0)), '0,00 zł');

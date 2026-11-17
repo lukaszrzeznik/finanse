@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { WyborWplywu } from './WyborWplywu.tsx';
 import { kwota } from '../lib/format/kwota.ts';
 import { obliczRytual } from '../lib/alokacja/obliczRytual.ts';
 import { wplywyPrzyciskow } from '../lib/alokacja/wplywyPrzyciskow.ts';
@@ -62,31 +63,7 @@ export function RytualWyplaty({ kredyt, wplywStart, kosztyStart, zamknij }: Prop
         )}
       </div>
 
-      <div className="sekcja-wplywu">
-        <label className="etykieta-pola">Wpływ na konto (przychód po podatkach):</label>
-        <div className="presety-wplywu">
-          {presety.map((kw) => (
-            <button
-              key={kw}
-              type="button"
-              className={`preset-wplyw ${wplyw === kw ? 'aktywny' : ''}`}
-              onClick={() => setWplyw(kw)}
-            >
-              {kwota(kw)}
-            </button>
-          ))}
-        </div>
-        <div className="wplyw-reczny">
-          <input
-            type="number"
-            step="1000"
-            value={wplyw || ''}
-            onChange={(e) => setWplyw(Number.parseFloat(e.target.value) || 0)}
-            placeholder="Wpisz inną kwotę"
-          />
-          <span className="waluta">PLN</span>
-        </div>
-      </div>
+      <WyborWplywu wplyw={wplyw} ustaw={setWplyw} presety={presety} />
 
       <div className="sekcja-kosztow-bazy">
         <div className="koszt-pasek">

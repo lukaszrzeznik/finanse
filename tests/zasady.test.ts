@@ -29,7 +29,7 @@ test('zasady: w kodzie nie ma any ani wyłączania kontroli typów', () => {
 });
 
 test('zasady: dane z zewnątrz czytamy przez strażniki, bez rzutowania typów (poza "as const" i importami)', () => {
-  assert.deepEqual(znajdz(/(?<!import\s.*)\bas (?!const\b)[A-Za-z\[{]/, []), []);
+  assert.deepEqual(znajdz(/(?<!import\s.*)\bas (?!const\b)[A-Za-z[{]/, []), []);
 });
 
 test('zasady: surowe kolory tylko w tokenach i palecie ustawień, nigdzie w komponentach ani w CSS komponentów', () => {

@@ -5,6 +5,25 @@
   "type": "module",
   "description": "Osobista aplikacja finansowa: dane z banku przez Enable Banking (PSD2) do Supabase",
   "scripts": {
-    "test": "node --test tests/*.test.ts"
+    "test": "node --test tests/*.test.ts",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "npm --prefix pwa run typecheck",
+    "build": "npm --prefix pwa run build",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.73.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": "eslint --fix --max-warnings=0 --no-warn-ignored"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
