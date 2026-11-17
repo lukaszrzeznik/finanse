@@ -41,6 +41,8 @@ export type Ustawienia = {
   celOszczedzania: number;
   /** Docelowy odsetek przychodu zasilającego majątek (0..1), pokazywany na kafelku Retencja. */
   celRetencji: number;
+  /** Próg rozjazdu w analizie (ułamek): odchylenie wydatków od Twojej średniej powyżej tego jest sygnalizowane. */
+  progRozjazdu: number;
   /** Ostatnio użyty podział rytuału wypłaty (procent nadwyżki: nadpłata kredytu i inwestycje; reszta to portfel wolny). */
   podzialRytualu: { nadplata: number; inwestycje: number };
 };

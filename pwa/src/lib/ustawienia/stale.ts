@@ -3,6 +3,7 @@ import { DOMYSLNY_PROFIL_B2B } from '../executive/stale.ts';
 import { parsujPreferencjeAI } from '../inteligencja/parsujPreferencjeAI.ts';
 import { KATEGORIE_DOMYSLNE } from '../kategorie/domyslne.ts';
 import { DOMYSLNY_CEL_RETENCJI, DOMYSLNY_PODZIAL_RYTUALU } from '../alokacja/stale.ts';
+import { DOMYSLNY_PROG_ROZJAZDU } from '../okres/stale.ts';
 import { DOMYSLNY_CEL_OSZCZEDZANIA } from '../naDzis/stale.ts';
 import type { Gestosc, Ustawienia } from './typy.ts';
 
@@ -42,5 +43,6 @@ export const DOMYSLNE: Ustawienia = {
   gotowka: true,
   celOszczedzania: DOMYSLNY_CEL_OSZCZEDZANIA,
   celRetencji: DOMYSLNY_CEL_RETENCJI,
+  progRozjazdu: DOMYSLNY_PROG_ROZJAZDU,
   podzialRytualu: DOMYSLNY_PODZIAL_RYTUALU,
 };

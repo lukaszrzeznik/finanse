@@ -16,7 +16,6 @@ import type { Ekran } from '../lib/nawigacja/typy.ts';
 import { DolnyPasek } from './DolnyPasek.tsx';
 import { PortfelMajatku } from './PortfelMajatku.tsx';
 import { ScenariuszKapitalu } from './ScenariuszKapitalu.tsx';
-import { PrzeplywyKapitalu } from './PrzeplywyKapitalu.tsx';
 import { EkranHipoteki } from './EkranHipoteki.tsx';
 import { PrzyciskHipoteki } from './PrzyciskHipoteki.tsx';
 import { AlokacjaWidok } from './AlokacjaWidok.tsx';
@@ -104,7 +103,7 @@ export function Dane({ zrodlo, wyloguj, demo }: Props) {
               />
             </div>
             <div hidden={ekran !== 'transakcje'}><EkranTransakcji key={wejscieHistorii} lista={(stan?.transakcje ?? []).filter(t=>t.data.startsWith(miesiac) && (!filtrKategorii || konta.some(k=>k.uid===t.kontoUid && k.waluta==='PLN')))} konta={konta} kategorie={ustawienia.kategorie} reguly={ustawienia.reguly} otworz={(transakcja) => ustawSzuflade({ rodzaj: 'transakcja', transakcja })} kategoria={filtrKategorii} zmienKategorie={ustawFiltrKategorii} dodajGotowke={ustawienia.gotowka ? () => otworz('dodaj') : undefined}/></div>
-            <div hidden={ekran !== 'analiza'}><PrzeplywyKapitalu kapital={kapital} analiza={analiza}/><EkranAnalizy analiza={analiza} zmiany={zmiany} kategorie={kategorieMiesiaca} otworzKategorie={id=>{ ustawFiltrKategorii(id); ustawWejscieHistorii(n=>n+1); zmienEkran('transakcje'); }}/></div>
+            <div hidden={ekran !== 'analiza'}><EkranAnalizy transakcje={m.pln} konta={konta} /></div>
             <div hidden={ekran !== 'hipoteka'}><EkranHipoteki kredyt={kredyt} wroc={() => zmienEkran('plan')} edytuj={() => otworz('kredyt')} /></div>
             <div hidden={ekran !== 'plan'} className="ekran-planu-siatka">
               <PrzyciskHipoteki kredyt={kredyt} otworz={() => zmienEkran('hipoteka')} />

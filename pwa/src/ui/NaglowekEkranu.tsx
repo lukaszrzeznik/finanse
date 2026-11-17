@@ -10,7 +10,7 @@ export function NaglowekEkranu({ ekran, miesiac, poprzedni, nastepny }: Props) {
         <p className="nadtytul">{ekran === 'start' ? 'Majątek i rozwój' : ekran === 'analiza' ? 'Analiza' : ekran === 'plan' || ekran === 'hipoteka' ? 'Plan' : 'Historia'}</p>
         <h1 tabIndex={-1}>{TYTULY[ekran]}</h1>
       </div>
-      {ekran !== 'hipoteka' && <Pigulka miesiac={miesiac} poprzedni={poprzedni} nastepny={nastepny} />}
+      {ekran !== 'hipoteka' && ekran !== 'analiza' && <Pigulka miesiac={miesiac} poprzedni={poprzedni} nastepny={nastepny} />}
     </div>
   );
 }

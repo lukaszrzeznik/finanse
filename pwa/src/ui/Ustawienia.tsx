@@ -1,6 +1,7 @@
 // Centrum sterowania (szuflada): wygląd, ekran główny, pieniądze, kategorie, AI. Wszystko zapisuje się w jednym miejscu (ustawienia). Zmiany działają od razu i są zapamiętywane.
 import { UstawieniaInteligencji } from './UstawieniaInteligencji.tsx';
 import { useUstawienia } from '../hooks/useUstawienia.ts';
+import { MAX_PROG_ROZJAZDU } from '../lib/okres/stale.ts';
 import { MAX_CEL_OSZCZEDZANIA } from '../lib/naDzis/stale.ts';
 import { GESTOSCI, HORYZONTY, MAX_MNOZNIK, STYLE_MOTYWU } from '../lib/ustawienia/stale.ts';
 import { Segmenty } from './Segmenty.tsx';
@@ -35,6 +36,7 @@ export function Ustawienia({ edytujKategorie, dostosujKokpit, presetKokpitu, otw
       <h3 className="podtytul">Pieniądze</h3>
       <Suwak etykieta="Cel oszczędzania (część przychodu)" wartosc={u.celOszczedzania} max={MAX_CEL_OSZCZEDZANIA} zmien={(celOszczedzania) => zmien({ celOszczedzania })} />
       <Suwak etykieta="Cel retencji kapitału" wartosc={u.celRetencji} max={1} zmien={(celRetencji) => zmien({ celRetencji })} />
+      <Suwak etykieta="Próg rozjazdu w analizie" wartosc={u.progRozjazdu} max={MAX_PROG_ROZJAZDU} zmien={(progRozjazdu) => zmien({ progRozjazdu })} />
       <button type="button" className="glowny" onClick={otworzKredyt}>Kredyt i nieruchomość</button>
       <h3 className="podtytul">Gotówka</h3>
       <ul className="sekcje-lista"><li><label><span>Ręczne wpisy gotówkowe</span><input type="checkbox" role="switch" checked={u.gotowka} onChange={(e) => zmien({ gotowka: e.target.checked })} /></label></li></ul>
