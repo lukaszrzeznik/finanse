@@ -10,3 +10,7 @@ verify_jwt = false
 
 [functions.bank-sync]
 verify_jwt = false
+
+[functions.inteligencja]
+# Fresh user verification via Auth API + dostep in handler; supports modern signing keys.
+verify_jwt = false

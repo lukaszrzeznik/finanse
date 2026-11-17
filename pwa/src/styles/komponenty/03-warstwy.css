@@ -1,0 +1,181 @@
+.wplyw-reczny input { width:100%; background:var(--karta2); border:1px solid var(--linia); border-radius:var(--r-pole); padding:8px 12px; color:var(--tekst); font-size:var(--f-tekst); }
+
+.sekcja-kosztow-bazy { background:var(--karta2); border:1px solid var(--linia); border-radius:var(--r-pole); padding:var(--s3); display:grid; gap:var(--s2); }
+.koszt-pasek { display:flex; justify-content:space-between; align-items:center; font-size:var(--f-drobna); color:var(--cichy); gap:var(--s2); }
+.koszt-edytor { display:flex; align-items:center; gap:4px; }
+.koszt-edytor input { width:80px; text-align:right; background:var(--karta); border:1px solid var(--linia); border-radius:6px; padding:4px 6px; color:var(--tekst); }
+.nadwyzka-banner { display:flex; justify-content:space-between; align-items:center; padding-top:var(--s2); border-top:1px solid var(--linia); }
+.nadwyzka-banner strong { font-size:var(--f-duza); }
+
+.suwaki-alokacji { display:grid; gap:var(--s3); }
+.suwak-blok { background:var(--karta2); border:1px solid var(--linia); border-radius:var(--r-pole); padding:var(--s3); display:grid; gap:var(--s2); }
+.suwak-blok.wolny { border-left:3px solid var(--ostrzezenie); }
+.suwak-info { display:flex; justify-content:space-between; align-items:center; }
+.filary-tag { font-size:var(--f-drobna); font-weight:600; }
+.filary-tag.ogien { color:var(--akcent); }
+.filary-tag.inwestycje { color:var(--plus); }
+.filary-tag.wolny { color:var(--ostrzezenie); }
+.zysk-podglad { font-size:var(--f-mala); color:var(--cichy); }
+
+.glowny-akcent-przycisk { width:100%; padding:14px; border-radius:var(--r-pole); background:var(--akcent); color:var(--na-akcencie); font-size:var(--f-tekst); font-weight:700; text-align:center; transition:opacity var(--t-press); }
+.glowny-akcent-przycisk:disabled { opacity:.4; cursor:not-allowed; }
+
+/* =========================================================
+   RESPONSYWNOŚĆ DESKTOP / TABLET (WAR ROOM EXPERIENCE)
+   ========================================================= */
+
+@media (min-width: 768px) {
+  :root {
+    --szer-ekranu: 940px;
+    --s5: 24px;
+    --s6: 28px;
+  }
+
+  .pasek {
+    padding-left: max(var(--s5), calc((100% - var(--szer-ekranu)) / 2 + var(--s5)));
+    padding-right: max(var(--s5), calc((100% - var(--szer-ekranu)) / 2 + var(--s5)));
+  }
+
+  .naglowek-ekranu {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: var(--s6) var(--s5) var(--s4);
+    gap: var(--s4);
+  }
+  .naglowek-teksty h1 {
+    margin: 0;
+    max-width: none;
+  }
+  .naglowek-ekranu .pigulka {
+    width: auto;
+    min-width: 260px;
+  }
+
+  /* Kokpit 2 kolumny */
+  .kokpit-siatka {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .kafelek-majatek { grid-column: span 2; }
+  .kafelek-rachunki { grid-column: 1 / -1; }
+  .kafelek-transakcje { grid-column: 1 / -1; }
+
+  .kafelek-rachunki .konta {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    overflow-x: visible;
+    padding: 0;
+  }
+  .kafelek-rachunki .konto {
+    flex: auto;
+  }
+
+  /* Plan 2 kolumny */
+  .kredyt-top-kolumny,
+  .kredyt-kolumny,
+  .alokacja-kolumny,
+  .plan-para-modulow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4);
+    align-items: stretch;
+    padding: 0 var(--s5);
+  }
+  .kredyt-top-kolumny .karta-modul,
+  .kredyt-kolumny .karta-modul,
+  .alokacja-kolumny .karta-modul,
+  .plan-para-modulow .karta-modul {
+    margin: var(--s4) 0 0;
+  }
+
+  /* Nawigacja dolna na desktopie - luksusowa, wycentrowana wyspa */
+  .nawigacja-dolna {
+    width: auto;
+    min-width: 380px;
+    max-width: 440px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: var(--s5);
+  }
+
+  /* Szuflada jako floating modal */
+  .szuflada {
+    max-width: 640px;
+    border-radius: 24px;
+    bottom: 6vh;
+    max-height: 86vh;
+    box-shadow: 0 30px 90px rgba(var(--cien),0.7);
+    border: 1px solid var(--linia);
+  }
+}
+
+@media (min-width: 1080px) {
+  :root {
+    --szer-ekranu: 1200px;
+  }
+
+  /* Kokpit 3 kolumny */
+  .kokpit-siatka {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .kafelek-majatek { grid-column: span 2; }
+  .kafelek-kredyt { grid-column: span 1; }
+  .kafelek-nadwyzka { grid-column: span 1; }
+  .kafelek-retencja { grid-column: span 1; }
+  .kafelek-platnosci { grid-column: span 1; }
+  .kafelek-rachunki { grid-column: 1 / -1; }
+  .kafelek-transakcje { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1320px) {
+  :root {
+    --szer-ekranu: 1280px;
+  }
+}
+
+/* =========================================================
+   EXECUTIVE WAR ROOM: RUNWAY, PODATKI B2B, ARBITRAŻ
+   ========================================================= */
+
+.kafelek-sub-blok { background:var(--karta2); border:1px solid var(--linia); border-radius:var(--r-pole); padding:var(--s3); display:grid; gap:2px; }
+.kafelek-sub-blok.zielony { border-left:3px solid var(--plus); }
+.kafelek-sub-blok.czerwony { border-left:3px solid var(--minus); }
+.kafelek-sub-blok strong { font-size:var(--f-duza); font-weight:700; }
+
+.podatki-podzial-dwa { display:grid; grid-template-columns:1fr; gap:var(--s2); margin:var(--s2) 0; }
+@media (min-width: 600px) {
+  .podatki-podzial-dwa { grid-template-columns:1fr 1fr; }
+}
+
+.wolnosc-statystyki { display:grid; grid-template-columns:1fr; gap:var(--s2); margin-top:var(--s2); }
+@media (min-width: 600px) {
+  .wolnosc-statystyki { grid-template-columns:repeat(3, 1fr); }
+}
+
+.jednostka { font-size:16px; font-weight:500; color:var(--cichy); }
+
+/* Arbitraż */
+.arbitraz-porownanie { display:grid; grid-template-columns:1fr; gap:var(--s3); }
+@media (min-width: 768px) {
+  .arbitraz-porownanie { grid-template-columns:1fr 1fr; }
+}
+.arbitraz-kafel { background:var(--karta2); border:1px solid var(--linia); border-radius:var(--r-pole); padding:var(--s4); display:grid; gap:var(--s2); }
+.arbitraz-kafel.zwyciezca { border-color:color-mix(in srgb,var(--plus) 35%,transparent); box-shadow:0 0 24px color-mix(in srgb,var(--plus) 8%,transparent); }
+.arbitraz-naglowek-karty { display:flex; justify-content:space-between; align-items:center; }
+.tag-strategii { font-size:var(--f-tekst); font-weight:700; color:var(--tekst); }
+.arbitraz-procent { font-size:clamp(28px,6vw,36px); font-weight:800; letter-spacing:-.03em; }
+.arbitraz-ekwiwalent { margin-top:var(--s2); padding-top:var(--s2); border-top:1px solid var(--linia); font-size:var(--f-drobna); color:var(--cichy); }
+.arbitraz-suwak-kontener { margin-top:var(--s2); display:grid; gap:4px; }
+.arbitraz-podsumowanie-banner { background:rgba(var(--swiatlo),.04); border:1px solid var(--linia); border-radius:var(--r-pole); padding:var(--s3) var(--s4); }
+.uzasadnienie-tekst { margin:0; font-size:var(--f-drobna); color:var(--tekst); line-height:1.5; }
+
+
+
+
+/* odznaki zmiany m/m i r/r pod liczbami podsumowania */
+.odznaki-zmiany { display:flex; flex-wrap:wrap; gap:var(--s1) var(--s2); margin-top:var(--s1); }
+.odznaka-zmiany { font-size:var(--f-mala); font-weight:600; color:var(--cichy); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.odznaka-zmiany.dobra { color:var(--plus); } .odznaka-zmiany.zla { color:var(--minus); }
+
+/* ukryty kontener filtrów SVG szkła (refrakcja) */
+.filtry-szkla { position:absolute; }

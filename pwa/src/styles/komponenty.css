@@ -1,0 +1,5 @@
+/* WYGLĄD, MIEJSCE 2 z 2: reguły komponentów (podzielone na pliki do 300 linii, kolejność importu = kolejność kaskady). Wartości w tokeny.css. */
+@import './komponenty/01-podstawa.css';
+@import './komponenty/02-ekrany.css';
+@import './komponenty/03-warstwy.css';
+@import './komponenty/04-start.css';

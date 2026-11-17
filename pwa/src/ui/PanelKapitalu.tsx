@@ -1,0 +1,14 @@
+import type { Kapital, ProfilKapitalu } from '../lib/kapital/typy.ts';
+import { kwota } from '../lib/format/kwota.ts';
+
+type Props = { kapital: Kapital; profil: ProfilKapitalu; plan: ()=>void; niepelny: boolean; pokazPrzeplywy: boolean };
+export function PanelKapitalu({kapital:a,profil:p,plan,niepelny,pokazPrzeplywy}:Props){
+ return <>
+  <section className="hero kapital-hero"><p className="nadtytul">Kapitał i kierunek</p><p className="cichy">Majątek netto ujęty w aplikacji · PLN</p><h2 className="saldo liczby">{kwota(a.netto)}</h2><p className="cichy">Obecne salda + dodane aktywa − dodane zobowiązania</p><button className="link" onClick={plan}>Zarządzaj majątkiem i planem ↗</button></section>
+  {pokazPrzeplywy && <div className="metryki kapital-metryki"><section className="panel"><p className="cichy">Wpływy w miesiącu</p><strong className="metryka liczby">{kwota(a.wplywy)}</strong><p className="cichy">Cel: {kwota(p.celDochodu)}</p><progress className="postep-kapitalu" max={100} value={Math.min(a.postepCelu*100,100)} aria-label="Realizacja celu wpływów"/><small className="cichy">{Math.round(a.postepCelu*100)}% celu{niepelny?' · miesiąc trwa':''}</small></section>
+   <section className="panel"><p className="cichy">Nadwyżka przepływów</p><strong className={a.nadwyzka<0?'metryka minus liczby':'metryka plus liczby'}>{kwota(a.nadwyzka)}</strong><p className="cichy">{a.stopa===null?'Brak wpływów do obliczenia udziału.':`${a.stopa.toLocaleString('pl-PL')}% wpływów pozostaje po wydatkach.`}</p></section></div>}
+  <section className="panel kapital-podzial"><div><span className="cichy">Środki na kontach i gotówka</span><b className="liczby">{kwota(a.plynne)}</b></div><div><span className="cichy">Dodane aktywa</span><b className="liczby">{kwota(a.aktywa)}</b></div><div><span className="cichy">Dodane zobowiązania</span><b className="liczby">{kwota(a.dlugi)}</b></div></section>
+  <p className="uwaga-danych">Salda i majątek są aktualne; przepływy dotyczą wybranego miesiąca. Wpływy mogą zawierać zwroty. Nadwyżka przepływów nie jest pomiarem wzrostu majątku.{a.nieprzeliczoneKonta>0?' Konta w innych walutach pominięto — brak kursów przeliczeniowych.':''}</p>
+  <section className="panel"><div className="panel-naglowek"><h2>Plan podziału wpływów</h2><p className="cichy">Twoje proporcje, bez automatycznego wykonywania przelewów.</p></div><div className="kapital-podzial"><div><span>Inwestowanie · {p.inwestycjeProcent}%</span><b className="liczby">{kwota(a.inwestycjePlan)}</b></div><div><span>Cele · {p.celeProcent}%</span><b className="liczby">{kwota(a.celePlan)}</b></div><div><span>Po wydatkach i planie alokacji</span><b className={a.poAlokacji<0?'minus liczby':'plus liczby'}>{kwota(a.poAlokacji)}</b></div></div><p className="cichy">Kwota planistyczna z przepływów miesiąca, nie dostępne saldo. Nie odejmujemy tu rezerwy ani przyszłych rachunków.</p><button className="link" onClick={plan}>Dostosuj podział ↗</button></section>
+ </>;
+}

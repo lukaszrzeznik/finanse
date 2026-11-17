@@ -1,0 +1,12 @@
+import {useUstawienia} from '../hooks/useUstawienia.ts';
+import type {PreferencjeAI} from '../lib/inteligencja/typy.ts';
+export function UstawieniaInteligencji(){
+ const {ustawienia,zmien}=useUstawienia();const p=ustawienia.inteligencja;const ustaw=(x:Partial<PreferencjeAI>)=>zmien({inteligencja:{...p,...x}});
+ const przelaczniki:[keyof PreferencjeAI,string][]=[['wlaczona','Asystent Gemini'],['automatycznyBrief','Brief raz dziennie po otwarciu aplikacji'],['nazwyKontrahentow','Udostępniaj Gemini nazwy kontrahentów'],['duplikaty','Możliwe powtórzenia płatności'],['podwyzki','Zmiany stałych opłat'],['nietypowe','Wydatki większe niż zwykle']];
+ return <div className="formularz"><h3 className="podtytul">Inteligencja i prywatność</h3><p className="cichy">Gemini otrzymuje agregaty, sygnały i do 80 pozycji wybranego miesiąca bez opisów. Nazwy są domyślnie zastępowane pseudonimami. Wyłączenie AI nie wyłącza lokalnego wykrywania zdarzeń.</p><ul className="sekcje-lista">{przelaczniki.map(([id,nazwa])=><li key={id}><label><span>{nazwa}</span><input type="checkbox" role="switch" checked={p[id]===true} onChange={e=>ustaw({[id]:e.target.checked})}/></label></li>)}</ul>
+ <label className="suwak"><span>Limit zapytań AI na dzień <b>{p.limitDzienny}</b></span><input type="range" aria-label="Limit zapytań AI" min="1" max="30" step="1" value={p.limitDzienny} onChange={e=>ustaw({limitDzienny:Number(e.target.value)})}/></label>
+ <label className="suwak"><span>Próg podwyżki <b>{p.progPodwyzki}%</b></span><input type="range" aria-label="Próg podwyżki opłaty" min="5" max="100" step="5" value={p.progPodwyzki} onChange={e=>ustaw({progPodwyzki:Number(e.target.value)})}/></label>
+ <label className="suwak"><span>Nietypowy wydatek <b>{p.mnoznikNietypowego}× mediany</b></span><input type="range" aria-label="Mnożnik nietypowego wydatku" min="2" max="10" step="1" value={p.mnoznikNietypowego} onChange={e=>ustaw({mnoznikNietypowego:Number(e.target.value)})}/></label>
+ <label className="suwak"><span>Minimalna kwota sygnału <b>{p.minimalnaKwota} zł</b></span><input type="range" aria-label="Minimalna kwota sygnału" min="50" max="10000" step="50" value={p.minimalnaKwota} onChange={e=>ustaw({minimalnaKwota:Number(e.target.value)})}/></label>
+ <p className="cichy">Reguły, zatwierdzenia i progi zmienisz w Planie. Limit aplikacji ogranicza liczbę wywołań, nie zastępuje limitów rozliczeniowych konta Google.</p></div>;
+}

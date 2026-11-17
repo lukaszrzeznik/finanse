@@ -1,0 +1,62 @@
+/* WYGLĄD, MIEJSCE 1 z 2: tokeny (kolory, promienie, odstępy, typografia, szkło, czasy, układ).
+   Zmiana wyglądu aplikacji = zmiana wartości tutaj. Parametry ruchu w JS: lib/ruch/ustawienia.ts. */
+:root {
+  /* kolory (ciemny) - wysoki kontrast, głęboka czerń, zero zacierania się */
+  --tlo:#080A0F; --karta:#121622; --karta2:#181F2E; --linia:rgba(255,255,255,0.08); --tekst:#F8FAFC; --cichy:#94A3B8;
+  --akcent-tekst:var(--akcent); --akcent:#A3E635; --na-akcencie:#080A0F; --plus:#34D399; --minus:#F87171; --ostrzezenie:#FBBF24; --zaslona:rgba(0,0,0,.7);
+  --swiatlo:255,255,255; --cien:0,0,0;
+  /* promienie: karty 16, pola 10, pigułki pełne, szuflada 24, kreska 5 */
+  --r-karta:16px; --r-pole:10px; --r-pigulka:999px; --r-szuflada:24px; --r-kreska:5px; --r-kolo:50%;
+  /* odstępy (skala 4) */
+  --gestosc:1; --aura-mnoznik:1; --szklo-mnoznik:1; /* nadpisywane z ustawień (lib/ustawienia/zastosujMotyw.ts) */
+  --s1:calc(4px * var(--gestosc)); --s2:calc(8px * var(--gestosc)); --s3:calc(12px * var(--gestosc)); --s4:calc(16px * var(--gestosc)); --s5:calc(20px * var(--gestosc)); --s6:calc(24px * var(--gestosc)); --s7:calc(28px * var(--gestosc)); --s8:calc(32px * var(--gestosc)); --s9:calc(40px * var(--gestosc));
+  /* typografia */
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+  --f-mala:12px; --f-drobna:13px; --f-tekst:15px; --f-baza:16px; --f-duza:20px; --f-tytul:34px; --f-szczegol:36px; --f-saldo:clamp(36px,12vw,52px);
+  /* układ */
+  --szer-ekranu:520px; --szer-konta:184px; --dotyk:44px; --awatar:40px; --kropka:12px; --kreska-wys:10px; --dolny-zapas:96px; --fab:52px;
+  /* ruch w CSS */
+  --ease:cubic-bezier(.23,1,.32,1); --t-press:.12s; --t-zmiana:.2s;
+  /* szkło */
+  --szklo-blur:28px; --szklo-nasycenie:180%; --szklo-jasnosc:1.06; --szklo-blur-szuflada:40px; --szklo-blur-pasek:20px;
+  --szklo-gora:.16; --szklo-dol:.05; --szklo-krawedz:.30; --szklo-obrys:.10; --szklo-blask:.26; --szklo-karta:38%; --szklo-karta-szuflada:55%;
+  --szklo-cien:0 10px 40px rgba(var(--cien),.32);
+  /* odcienie jednego akcentu (kreska i kropki kategorii) */
+  --krycie-1:1; --krycie-2:.72; --krycie-3:.52; --krycie-4:.38; --krycie-5:.28; --krycie-6:.2; --krycie-7:.14;
+  /* tło otoczenia: głębokie, eleganckie, bez chaotycznych linii i zielonych plam */
+  --aura-1:30,58,138; --aura-2:15,23,42; --aura-3:16,185,129; --aura-moc-1:.12; --aura-moc-2:.15; --aura-moc-3:.08; --aura-rozmiar:80vmax;
+  --dryf-a:52s; --dryf-b:64s; --dryf-c:78s; --linie-moc:0; --ziarno:.02; --winieta:.40;
+  color-scheme: dark light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-motyw=ciemny]) {
+    --tlo:#F4F6F9; --karta:#FFFFFF; --karta2:#EEF1F5; --linia:#E2E6EC; --tekst:#0E1116; --cichy:#4E5768;
+    --akcent-tekst:color-mix(in srgb,var(--akcent) 35%,#000); --akcent:#2E7D14; --na-akcencie:#FFFFFF; --plus:#0F8A55; --minus:#C2412F; --ostrzezenie:#B45309;
+    --cien:20,30,50; --szklo-gora:.72; --szklo-dol:.38; --szklo-krawedz:.9; --szklo-obrys:.55; --szklo-blask:0;
+    --szklo-cien:0 10px 40px rgba(var(--cien),.16);
+    --aura-1:150,220,90; --aura-2:120,170,230; --aura-3:90,200,170; --aura-moc-1:.42; --aura-moc-2:.30; --aura-moc-3:.30;
+    --linie-moc:.10; --ziarno:.05; --winieta:.10;
+  }
+}
+:root[data-motyw=jasny] {
+    --tlo:#F4F6F9; --karta:#FFFFFF; --karta2:#EEF1F5; --linia:#E2E6EC; --tekst:#0E1116; --cichy:#4E5768;
+    --akcent-tekst:color-mix(in srgb,var(--akcent) 35%,#000); --akcent:#2E7D14; --na-akcencie:#FFFFFF; --plus:#0F8A55; --minus:#C2412F; --ostrzezenie:#B45309;
+    --cien:20,30,50; --szklo-gora:.72; --szklo-dol:.38; --szklo-krawedz:.9; --szklo-obrys:.55; --szklo-blask:0;
+    --szklo-cien:0 10px 40px rgba(var(--cien),.16);
+    --aura-1:150,220,90; --aura-2:120,170,230; --aura-3:90,200,170; --aura-moc-1:.42; --aura-moc-2:.30; --aura-moc-3:.30;
+    --linie-moc:.10; --ziarno:.05; --winieta:.10;
+}
+:root[data-motyw=jasny] { color-scheme:light; }
+:root[data-motyw=ciemny] { color-scheme:dark; }
+
+/* Cztery ekrany: wspólne wymiary nawigacji i paneli. */
+:root {
+  --dolny-zapas:116px; --nav-szer:500px; --nav-wys:66px; --nav-ikona:23px;
+  --nav-etykieta:10px; --nav-gap:8px; --nav-krawedz:12px; --nav-kolo:54px;
+  --soczewka:color-mix(in srgb,var(--tekst) 11%,transparent);
+  --linia-wykresu:color-mix(in srgb,var(--tekst) 9%,transparent);
+  --wykres-wydatki:color-mix(in srgb,var(--akcent) 36%,var(--karta));
+  --f-ekran:clamp(27px,7vw,34px); --f-metryka:clamp(25px,6vw,34px);
+  --panel-odstep:16px; --tabela-min:370px; --waska-kwota:14px;
+}
+:root { --f-kapital:clamp(30px,9vw,46px); }

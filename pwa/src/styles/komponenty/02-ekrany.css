@@ -1,0 +1,260 @@
+/* Kapitał: główny widok majątku i świadomego podziału wpływów. */
+.kapital-hero { text-align:left; }
+.kapital-hero .saldo { margin-block:var(--s3); font-size:var(--f-kapital); overflow-wrap:anywhere; }
+.kapital-hero > .cichy:last-of-type { margin-top:var(--s3); font-size:var(--f-drobna); }
+.kapital-podzial { display:grid; gap:var(--s3); }
+.kapital-podzial > div { display:flex; align-items:baseline; justify-content:space-between; gap:var(--s3); padding-block:var(--s2); border-bottom:1px solid var(--linia); }
+.kapital-podzial span { min-width:0; font-size:var(--f-drobna); color:var(--cichy); }
+.kapital-podzial b { flex:none; font-size:var(--f-baza); }
+.postep-kapitalu { width:100%; height:var(--s2); accent-color:var(--akcent); margin-block:var(--s3); border:0; border-radius:var(--r-pigulka); overflow:hidden; }
+.postep-kapitalu::-webkit-progress-bar { background:var(--linia); }
+.postep-kapitalu::-webkit-progress-value { background:var(--akcent); border-radius:var(--r-pigulka); }
+.postep-kapitalu::-moz-progress-bar { background:var(--akcent); }
+.plan-kapitalu { margin-top:var(--s5); }
+.plan-kapitalu .suwak span { flex-wrap:wrap; gap:var(--s2); }
+.pozycje-majatku { margin-block:var(--s4); }
+.pozycje-majatku .wiersz { padding-inline:0; }
+.wynik-scenariusza { border-top:1px solid var(--linia); padding-top:var(--s4); }
+.budzety-szczegoly > summary { margin:var(--s5); min-height:var(--dotyk); cursor:pointer; color:var(--akcent-tekst); }
+@media(max-width:360px){ .kapital-podzial > div { flex-direction:column; gap:var(--s1); } }
+.kapital-metryki { grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); }
+/* Kontrolki nawigacji i spójny wybór zamiast systemowych list. */
+.przycisk-ikona { display:inline-grid; place-items:center; width:var(--dotyk); height:var(--dotyk); flex:none; border-radius:var(--r-kolo); color:var(--akcent-tekst); font-size:var(--f-duza); transition:background var(--t-press),transform var(--t-press); }
+.przycisk-ikona svg { width:var(--nav-ikona); height:var(--nav-ikona); }
+.przycisk-ikona:active { background:var(--soczewka); transform:scale(.94); }
+.wybor-pole { display:flex; align-items:center; justify-content:space-between; gap:var(--s3); min-height:var(--dotyk); width:100%; min-width:0; border:1px solid var(--linia); background:var(--karta); color:var(--tekst); border-radius:var(--r-pole); padding:var(--s3) var(--s4); }
+.wybor-pole > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.wybor-pole svg { flex:none; width:var(--s5); height:var(--s5); color:var(--cichy); }
+.filtry-wybor > .wybor-pole:last-child { grid-column:1/-1; }
+.wybor-dialog { position:fixed; inset:auto 0 var(--s4); margin-inline:auto; width:calc(100% - var(--s6)); max-width:var(--szer-ekranu); max-height:80dvh; padding:0; color:var(--tekst); border:1px solid var(--linia); border-radius:var(--r-szuflada); overflow:hidden; }
+.wybor-dialog::backdrop { background:var(--zaslona); }
+.wybor-zawartosc { padding:var(--s4); background:color-mix(in srgb,var(--karta) 76%,transparent); }
+.wybor-zawartosc > header { display:flex; align-items:center; justify-content:space-between; gap:var(--s3); margin-bottom:var(--s3); }
+.wybor-zawartosc h2 { margin:0; font-size:var(--f-duza); }
+.wybor-zawartosc input { width:100%; margin-bottom:var(--s3); }
+.wybor-opcje { display:grid; gap:var(--s1); max-height:55dvh; overflow-y:auto; overscroll-behavior:contain; }
+.wybor-opcja { display:flex; align-items:center; justify-content:space-between; gap:var(--s3); padding:var(--s3) var(--s4); min-height:var(--dotyk); border-radius:var(--r-pole); color:var(--tekst); }
+.wybor-opcja span:first-child { overflow-wrap:anywhere; min-width:0; }
+.wybor-opcja.zaznaczona { background:var(--soczewka); color:var(--akcent-tekst); font-weight:600; }
+.wybor-znacznik { flex:none; width:var(--s5); }
+@media(hover:hover) and (pointer:fine){.wybor-opcja:hover,.przycisk-ikona:hover { background:var(--soczewka); }}
+.inteligencja-panel { border:1px solid var(--linia); }
+.inteligencja-panel .nadtytul { font-size:var(--f-mala); }
+.sygnaly { display:grid; gap:var(--s3); margin-block:var(--s4); }
+.sygnal { padding:var(--s4); margin-block:var(--s3); background:var(--karta2); border-radius:var(--r-pole); overflow-wrap:anywhere; }
+.sygnal h3,.odpowiedz-ai h3,.monitor-zwrotu h3 { margin:0 0 var(--s2); font-size:var(--f-baza); font-weight:600; }
+.sygnal p,.odpowiedz-ai p { font-size:var(--f-tekst); line-height:1.55; }
+.odpowiedz-ai { margin-top:var(--s5); padding-top:var(--s5); border-top:1px solid var(--linia); overflow-wrap:anywhere; }
+.odpowiedz-ai small { display:block; }
+.inteligencja-panel textarea { width:100%; }
+.inteligencja-panel button:disabled { opacity:.55; cursor:default; }
+.monitor-zwrotu { margin-top:var(--s5); padding-top:var(--s4); border-top:1px solid var(--linia); }
+.uklad-widzety li { display:flex; align-items:center; justify-content:space-between; gap:var(--s2); }
+.uklad-widzety label { justify-content:flex-start; gap:var(--s3); flex:1; min-width:0; }
+.uklad-widzety input { flex:none; }
+.lista-kategorii { max-height:42dvh; overflow-y:auto; overscroll-behavior:contain; }
+.kategoria-edycja { padding-block:0; }
+.opis-przycisk { flex:1; min-width:0; min-height:var(--dotyk); display:flex; align-items:center; }
+.strzalki { display:flex; } .strzalki button { width:var(--dotyk); height:var(--dotyk); text-align:center; color:var(--akcent); font-size:var(--f-duza); } .strzalki button:disabled { color:var(--cichy); opacity:.35; }
+
+/* przyciski-ikony w nagłówku */
+.ikona-przycisk { width:var(--dotyk); height:var(--dotyk); border-radius:var(--r-kolo); display:grid; place-items:center; color:var(--akcent); transition:background var(--t-press); }
+.ikona-przycisk:active { background:rgba(var(--swiatlo),.14); }
+@media (hover:hover) and (pointer:fine) { .ikona-przycisk:hover { background:rgba(var(--swiatlo),.10); } }
+.ikona { width:22px; height:22px; }
+
+
+/* =========================================================
+   NOWE MODUŁY: NAWIGACJA, KREDYT, ALOKACJA, MAJĄTEK NETTO
+   ========================================================= */
+
+/* nawigacja zakładek */
+.nawigacja-zakladek { display:flex; gap:var(--s2); padding:var(--s2) var(--s5); max-width:var(--szer-ekranu); margin:0 auto; }
+.zakladka-przycisk { flex:1; display:flex; align-items:center; justify-content:center; gap:var(--s2); padding:var(--s2) var(--s3); min-height:var(--dotyk); border-radius:var(--r-pigulka); background:var(--karta); color:var(--cichy); font-size:var(--f-tekst); font-weight:600; transition:all var(--t-zmiana) var(--ease); }
+.zakladka-przycisk.aktywna { background:var(--akcent); color:var(--na-akcencie); }
+.zakladka-przycisk .ikona { width:18px; height:18px; }
+
+/* odznaka majątku w hero */
+.hero-etykieta-grupa { display:flex; flex-direction:column; align-items:center; gap:var(--s1); }
+.odznaka-majatek { display:inline-flex; align-items:center; gap:var(--s1); padding:4px 12px; border-radius:var(--r-pigulka); background:rgba(var(--swiatlo),.07); border:1px solid var(--linia); font-size:var(--f-drobna); color:var(--cichy); margin-top:4px; }
+.odznaka-majatek b { color:var(--tekst); }
+
+/* moduły kart (kredyt & alokacja) */
+.karta-modul { margin:var(--s5) var(--s5) 0; padding:var(--s5); border-radius:var(--r-karta); background:var(--karta); border:1px solid var(--linia); display:grid; gap:var(--s4); box-shadow:0 6px 24px rgba(var(--cien),.4), inset 0 1px 0 rgba(var(--swiatlo),.06); }
+.naglowek-sekcji { display:flex; justify-content:space-between; align-items:flex-start; gap:var(--s3); border-bottom:1px solid var(--linia); padding-bottom:var(--s3); }
+.etykieta-kicker { display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--akcent); }
+.etykieta-kicker.ogien { color:var(--plus); }
+.tytul-duzy { margin:4px 0 2px; font-size:clamp(28px,7vw,38px); font-weight:800; letter-spacing:-.03em; color:var(--tekst); }
+.tytul-sekcji { margin:0; font-size:var(--f-duza); font-weight:700; letter-spacing:-.02em; }
+
+/* pasek postępu i LTV */
+.ltv-sekcja { display:grid; gap:var(--s3); background:var(--karta2); border:1px solid var(--linia); padding:var(--s4); border-radius:var(--r-pole); }
+.pasek-postepu { height:14px; border-radius:var(--r-pigulka); background:rgba(var(--cien),.5); border:1px solid var(--linia); overflow:hidden; display:flex; }
+.pasek-wypelnienie { height:100%; border-radius:inherit; transition:width var(--t-zmiana) var(--ease); }
+.pasek-wypelnienie.akcent { background:linear-gradient(90deg,var(--akcent),var(--plus)); }
+.ltv-liczby { display:flex; justify-content:space-between; font-size:var(--f-drobna); color:var(--cichy); }
+
+/* siatka metryk */
+.metryki-siatka { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:var(--s3); }
+.metryka-kafel { background:var(--karta2); border:1px solid var(--linia); padding:var(--s3) var(--s4); border-radius:var(--r-pole); display:grid; gap:4px; }
+.metryka-kafel small { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--cichy); font-weight:600; }
+.metryka-kafel b { font-size:var(--f-duza); font-weight:700; color:var(--tekst); }
+.drobny-opis { font-size:var(--f-mala); color:var(--cichy); margin-top:2px; }
+
+/* symulator nadpłat */
+.symulator { background:linear-gradient(180deg,var(--karta),var(--karta2)); }
+.presety-nadplat { display:flex; gap:var(--s2); overflow-x:auto; padding-bottom:2px; }
+.preset-przycisk { flex:1; min-width:80px; padding:var(--s2) var(--s3); border-radius:var(--r-pole); background:rgba(var(--swiatlo),.07); border:1px solid var(--linia); color:var(--tekst); font-size:var(--f-drobna); font-weight:600; text-align:center; transition:all var(--t-press); }
+.preset-przycisk.aktywny { background:var(--akcent); color:var(--na-akcencie); border-color:var(--akcent); }
+.pole-kwoty-nadplaty label { display:grid; gap:var(--s1); font-size:var(--f-drobna); color:var(--cichy); }
+.input-z-waluta { position:relative; display:flex; align-items:center; }
+.input-z-waluta input { width:100%; padding:12px 90px 12px 14px; border-radius:var(--r-pole); border:1px solid var(--linia); background:var(--karta); font-size:var(--f-baza); font-weight:600; }
+.input-z-waluta .waluta { position:absolute; right:14px; font-size:var(--f-drobna); color:var(--cichy); pointer-events:none; }
+.wybor-strategii { display:grid; gap:var(--s2); }
+
+/* wyniki symulacji */
+.wyniki-symulacji { display:grid; gap:var(--s3); padding:var(--s4); border-radius:var(--r-pole); background:rgba(var(--swiatlo),.05); border:1px solid var(--linia); }
+.wynik-glowny { display:grid; gap:4px; text-align:center; }
+.wynik-glowny small { font-size:var(--f-drobna); color:var(--cichy); }
+.wynik-glowny strong { font-size:clamp(28px,8vw,36px); font-weight:700; letter-spacing:-.03em; }
+.wyniki-poboczne { display:grid; grid-template-columns:1fr; gap:var(--s2); text-align:center; padding-top:var(--s2); border-top:1px solid var(--linia); }
+.wyniki-poboczne div { display:grid; gap:2px; }
+.wyniki-poboczne small { font-size:var(--f-mala); color:var(--cichy); }
+.wyniki-poboczne b { font-size:var(--f-duza); font-weight:600; }
+
+/* widok alokacji */
+.retencja-karta { text-align:center; }
+.retencja-liczba { font-size:clamp(44px,14vw,64px); font-weight:800; line-height:1; margin:var(--s2) 0; letter-spacing:-.04em; }
+.retencja-pasek-kontener { display:grid; gap:var(--s2); }
+.retencja-postep { height:16px; border-radius:var(--r-pigulka); }
+.retencja-wypelnienie { background:linear-gradient(90deg,var(--akcent),var(--plus)); }
+.retencja-prog { display:flex; justify-content:space-between; font-size:var(--f-drobna); color:var(--cichy); }
+
+/* 3 filary */
+.filar-kreska { display:flex; height:12px; border-radius:var(--r-kreska); overflow:hidden; gap:2px; }
+.filar-czesc.stale { background:var(--minus); }
+.filar-czesc.zycie { background:var(--cichy); }
+.filar-czesc.majatek { background:var(--plus); }
+.filary-lista { display:grid; gap:var(--s2); }
+.filar-kafel { background:var(--karta2); padding:var(--s3) var(--s4); border-radius:var(--r-pole); display:grid; gap:4px; }
+.filar-naglowek { display:flex; align-items:center; gap:var(--s2); }
+.filar-kropka { width:10px; height:10px; border-radius:var(--r-kolo); flex:none; }
+.filar-kropka.stale { background:var(--minus); }
+.filar-kropka.zycie { background:var(--cichy); }
+.filar-kropka.majatek { background:var(--plus); }
+.filar-nazwa { font-weight:600; font-size:var(--f-tekst); flex:1; }
+.filar-kwota { font-size:var(--f-tekst); font-weight:600; }
+.filar-stopka { display:flex; justify-content:space-between; font-size:var(--f-mala); }
+.nadwyzka-kafel { background:linear-gradient(135deg,rgba(var(--swiatlo),.08),rgba(var(--swiatlo),.03)); border:1px solid var(--linia); padding:var(--s4); border-radius:var(--r-pole); text-align:center; display:grid; gap:4px; }
+.nadwyzka-kafel strong { font-size:clamp(22px,6vw,28px); font-weight:700; letter-spacing:-.02em; }
+
+/* wykres słupkowy trendów */
+.wykres-slupkowy { display:flex; justify-content:space-around; align-items:flex-end; gap:var(--s3); height:160px; padding:var(--s3) 0 var(--s2); border-bottom:1px solid var(--linia); }
+.slupki-kolumna { display:flex; flex-direction:column; align-items:center; gap:6px; flex:1; }
+.slupki-para { display:flex; gap:4px; align-items:flex-end; height:120px; }
+.slupek { width:22px; border-radius:4px 4px 0 0; display:flex; justify-content:center; align-items:flex-start; padding-top:2px; transition:height var(--t-zmiana) var(--ease); }
+.slupek.wplywy { background:var(--plus); }
+.slupek.wydatki { background:var(--minus); }
+.slupek-kwota { font-size:10px; font-weight:700; color:var(--na-akcencie); line-height:1; }
+.slupki-etykieta { font-size:var(--f-mala); color:var(--cichy); font-weight:600; text-transform:capitalize; }
+.slupki-retencja { font-size:var(--f-mala); font-weight:700; color:var(--plus); }
+.legenda-wykresu { display:flex; justify-content:center; gap:var(--s4); font-size:var(--f-mala); color:var(--cichy); }
+.legenda-kropka { display:inline-block; width:8px; height:8px; border-radius:var(--r-kolo); margin-right:4px; vertical-align:middle; }
+.legenda-kropka.wplywy { background:var(--plus); }
+.legenda-kropka.wydatki { background:var(--minus); }
+
+
+/* =========================================================
+   MODUŁOWY KOKPIT I PERSONALIZACJA KAFELKÓW
+   ========================================================= */
+
+.kokpit-modulowy { display:grid; gap:var(--s4); padding:0 var(--s5) var(--s6); }
+.kokpit-pasek-akcji { display:flex; justify-content:space-between; align-items:center; padding:var(--s3) 0 var(--s1); font-size:var(--f-drobna); }
+.kokpit-siatka { display:grid; gap:var(--s4); }
+
+.kafelek-kokpitu { background:var(--karta); border:1px solid var(--linia); border-radius:var(--r-karta); padding:var(--s4); display:grid; gap:var(--s3); position:relative; overflow:hidden; box-shadow:0 6px 20px rgba(var(--cien),.35), inset 0 1px 0 rgba(var(--swiatlo),.06); }
+.kafelek-naglowek { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--linia); padding-bottom:var(--s2); }
+.kafelek-wartosc { margin:0; font-size:clamp(26px,6.5vw,36px); font-weight:800; letter-spacing:-.03em; line-height:1.1; color:var(--tekst); }
+.kafelek-wartosc.plus { color:var(--plus); }
+.kafelek-wartosc-grupa { display:flex; align-items:baseline; gap:var(--s2); }
+.kafelek-wartosc-kontener { display:flex; align-items:baseline; justify-content:space-between; gap:var(--s2); flex-wrap:wrap; }
+.odznaki-trendu { display:flex; align-items:center; gap:6px; }
+.odznaka-drobna.plus { background:color-mix(in srgb,var(--plus) 12%,transparent); color:var(--plus); font-weight:700; border:1px solid color-mix(in srgb,var(--plus) 25%,transparent); }
+.odznaka-drobna.cichy { background:rgba(var(--swiatlo),.05); color:var(--cichy); border:1px solid var(--linia); }
+
+.odznaka-drobna { font-size:var(--f-mala); padding:2px 8px; border-radius:var(--r-pigulka); background:rgba(var(--swiatlo),.08); color:var(--cichy); }
+.odznaka-drobna b { color:var(--tekst); }
+
+.kafelek-podzial-trzy { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s2); padding-top:var(--s2); border-top:1px solid var(--linia); margin-top:var(--s1); }
+.kafelek-podzial-trzy div { background:var(--karta2); border:1px solid var(--linia); padding:var(--s3); border-radius:var(--r-pole); display:grid; gap:2px; }
+.kafelek-podzial-trzy small { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--cichy); font-weight:600; }
+.kafelek-podzial-trzy b { font-size:14px; font-weight:700; color:var(--tekst); }
+
+.kafelek-podzial-dwa { display:grid; grid-template-columns:repeat(2,1fr); gap:var(--s2); padding-top:var(--s2); border-top:1px solid var(--linia); margin-top:var(--s1); }
+.kafelek-podzial-dwa div { background:var(--karta2); border:1px solid var(--linia); padding:var(--s3); border-radius:var(--r-pole); display:grid; gap:2px; }
+.kafelek-podzial-dwa small { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--cichy); font-weight:600; }
+.kafelek-podzial-dwa b { font-size:16px; font-weight:700; color:var(--tekst); }
+
+.kafelek-stopka-wiersz { display:flex; justify-content:space-between; font-size:var(--f-mala); color:var(--cichy); margin-top:4px; }
+.link.drobny { font-size:var(--f-mala); min-height:auto; padding:2px 0; }
+
+.kafelek-wlasny { border-left:3px solid var(--akcent); }
+.kafelek-wlasny.rodzaj-aktywo { border-left-color:var(--plus); }
+.kafelek-wlasny.rodzaj-notatka { border-left-color:var(--cichy); }
+.kafelek-tytul { margin:0; font-size:var(--f-tekst); font-weight:600; }
+.kafelek-tekst-notatki { margin:4px 0 0; font-size:var(--f-drobna); color:var(--tekst); line-height:1.4; white-space:pre-wrap; }
+
+.kokpit-stopka-akcji { text-align:center; padding:var(--s3) 0 var(--s2); }
+.przycisk-personalizacji { display:inline-flex; align-items:center; gap:var(--s2); padding:12px 20px; border-radius:var(--r-pigulka); background:rgba(var(--swiatlo),.06); border:1px solid var(--linia); color:var(--tekst); font-size:var(--f-drobna); font-weight:600; transition:all var(--t-press); }
+.przycisk-personalizacji:active { background:rgba(var(--swiatlo),.12); }
+
+/* zarządzanie kafelkami */
+.dostosuj-kokpit { display:grid; gap:var(--s4); max-height:75dvh; overflow-y:auto; overscroll-behavior:contain; }
+.kafelek-zarzadzaj-wiersz { display:flex; justify-content:space-between; align-items:center; padding:var(--s2) var(--s3); background:var(--karta2); border-radius:var(--r-pole); margin-bottom:var(--s2); }
+.etykieta-przelacznika { display:flex; align-items:center; gap:var(--s2); cursor:pointer; flex:1; }
+.zarzadzaj-przyciski { display:flex; gap:4px; }
+.przycisk-strzalka { width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:var(--r-pole); background:rgba(var(--swiatlo),.05); color:var(--tekst); font-size:12px; }
+.przycisk-strzalka:disabled { opacity:.3; cursor:not-allowed; }
+.przycisk-usun { width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:var(--r-pole); background:color-mix(in srgb,var(--minus) 10%,transparent); color:var(--minus); font-size:12px; }
+
+.sekcja-dodaj-wlasny { border-top:1px solid var(--linia); padding-top:var(--s3); margin-top:var(--s2); }
+.formularz-nowy-kafelek { display:grid; gap:var(--s3); margin-top:var(--s2); background:var(--karta2); padding:var(--s3); border-radius:var(--r-pole); }
+.formularz-nowy-kafelek input, .formularz-nowy-kafelek textarea { width:100%; box-sizing:border-box; background:var(--karta); border:1px solid var(--linia); border-radius:var(--r-pole); padding:8px 12px; color:var(--tekst); font-size:var(--f-tekst); }
+
+/* =========================================================
+   RYTUAŁ WYPŁATY I GRA O KREDYT (MILESTONES)
+   ========================================================= */
+
+.kokpit-akcje-prawa { display:flex; align-items:center; gap:var(--s3); }
+.link.akcent { color:var(--akcent); font-weight:600; }
+
+.gra-kredyt { display:grid; gap:var(--s4); }
+.podsumowanie-trofeum { display:grid; grid-template-columns:1fr 1fr; gap:var(--s3); }
+.trofeum-kafel { background:var(--karta2); border:1px solid var(--linia); border-radius:var(--r-pole); padding:var(--s3); display:flex; gap:var(--s3); align-items:flex-start; }
+.trofeum-kafel.glow { border-color:color-mix(in srgb,var(--akcent) 30%,transparent); box-shadow:0 0 24px color-mix(in srgb,var(--akcent) 8%,transparent); }
+.ikona-trofeum { font-size:24px; line-height:1; }
+.trofeum-liczba { font-size:clamp(16px,4.5vw,22px); font-weight:700; margin:4px 0 2px; }
+
+.lista-kamieni-milowych { display:grid; gap:var(--s2); }
+.kamien-karta { background:var(--karta2); border:1px solid var(--linia); border-radius:var(--r-pole); padding:var(--s3); display:grid; gap:var(--s2); }
+.kamien-karta.odblokowany { border-color:color-mix(in srgb,var(--plus) 30%,transparent); background:linear-gradient(135deg,color-mix(in srgb,var(--plus) 5%,transparent),transparent); }
+.kamien-naglowek { display:flex; align-items:center; gap:var(--s3); }
+.kamien-status-ikona { font-size:18px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; border-radius:var(--r-kolo); background:rgba(var(--swiatlo),.05); }
+.kamien-karta.odblokowany .kamien-status-ikona { background:var(--plus); color:var(--na-akcencie); font-weight:bold; }
+.kamien-info { flex:1; }
+.kamien-info strong { display:block; font-size:var(--f-tekst); }
+.odznaka-sukces { font-size:var(--f-mala); font-weight:700; background:color-mix(in srgb,var(--plus) 15%,transparent); color:var(--plus); padding:2px 8px; border-radius:var(--r-pigulka); }
+.kamien-pasek-kontener { display:grid; gap:4px; margin-top:4px; }
+.kamien-brak { font-size:var(--f-mala); color:var(--cichy); }
+
+/* Rytuał Wypłaty Modal */
+.rytual-kontener { display:grid; gap:var(--s4); max-height:80dvh; overflow-y:auto; overscroll-behavior:contain; padding-bottom:var(--s3); }
+.rytual-naglowek { display:flex; justify-content:space-between; align-items:flex-start; }
+.zamknij-przycisk { font-size:20px; color:var(--cichy); padding:4px 8px; }
+
+.sekcja-wplywu { display:grid; gap:var(--s2); }
+.etykieta-pola { font-size:var(--f-drobna); color:var(--cichy); font-weight:600; }
+.presety-wplywu { display:flex; gap:6px; flex-wrap:wrap; }
+.preset-wplyw { padding:6px 14px; border-radius:var(--r-pigulka); background:rgba(var(--swiatlo),.06); border:1px solid var(--linia); font-size:var(--f-drobna); color:var(--tekst); font-weight:600; }
+.preset-wplyw.aktywny { background:var(--akcent); color:var(--na-akcencie); border-color:var(--akcent); }
+.wplyw-reczny { display:flex; align-items:center; gap:var(--s2); max-width:220px; }
