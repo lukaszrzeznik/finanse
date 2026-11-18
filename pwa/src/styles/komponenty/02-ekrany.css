@@ -125,12 +125,12 @@
 .wyniki-poboczne b { font-size:var(--f-duza); font-weight:600; }
 
 /* widok alokacji */
-.retencja-karta { text-align:center; }
-.retencja-liczba { font-size:clamp(44px,14vw,64px); font-weight:800; line-height:1; margin:var(--s2) 0; letter-spacing:-.04em; }
-.retencja-pasek-kontener { display:grid; gap:var(--s2); }
-.retencja-postep { height:16px; border-radius:var(--r-pigulka); }
-.retencja-wypelnienie { background:linear-gradient(90deg,var(--akcent),var(--plus)); }
-.retencja-prog { display:flex; justify-content:space-between; font-size:var(--f-drobna); color:var(--cichy); }
+.stopa-karta { text-align:center; }
+.stopa-liczba { font-size:clamp(44px,14vw,64px); font-weight:800; line-height:1; margin:var(--s2) 0; letter-spacing:-.04em; }
+.stopa-pasek-kontener { display:grid; gap:var(--s2); }
+.stopa-postep { height:16px; border-radius:var(--r-pigulka); }
+.stopa-wypelnienie { background:linear-gradient(90deg,var(--akcent),var(--plus)); }
+.stopa-prog { display:flex; justify-content:space-between; font-size:var(--f-drobna); color:var(--cichy); }
 
 /* 3 filary */
 .filar-kreska { display:flex; height:12px; border-radius:var(--r-kreska); overflow:hidden; gap:2px; }
@@ -159,7 +159,7 @@
 .slupek.wydatki { background:var(--minus); }
 .slupek-kwota { font-size:10px; font-weight:700; color:var(--na-akcencie); line-height:1; }
 .slupki-etykieta { font-size:var(--f-mala); color:var(--cichy); font-weight:600; text-transform:capitalize; }
-.slupki-retencja { font-size:var(--f-mala); font-weight:700; color:var(--plus); }
+.slupki-stopa { font-size:var(--f-mala); font-weight:700; color:var(--plus); }
 .legenda-wykresu { display:flex; justify-content:center; gap:var(--s4); font-size:var(--f-mala); color:var(--cichy); }
 .legenda-kropka { display:inline-block; width:8px; height:8px; border-radius:var(--r-kolo); margin-right:4px; vertical-align:middle; }
 .legenda-kropka.wplywy { background:var(--plus); }

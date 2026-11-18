@@ -85,9 +85,10 @@ test('kredyt z formularza (bez kwoty początkowej) przeżywa zapis i odczyt usta
   });
 });
 
-test('stare zapisy z usuniętym rytuałem wypłaty (rytual, podzialRytualu) są przyjmowane i po cichu pomijane', () => {
-  const u = parsujUstawienia({ celRetencji: 0.6, rytual: { wplyw: 1 }, podzialRytualu: { nadplata: 50, inwestycje: 35 } });
-  assert.equal(u.celRetencji, 0.6);
+test('stare zapisy z usuniętymi polami (rytual, podzialRytualu, celRetencji) są przyjmowane i po cichu pomijane', () => {
+  const u = parsujUstawienia({ celOszczedzania: 0.2, celRetencji: 0.6, rytual: { wplyw: 1 }, podzialRytualu: { nadplata: 50, inwestycje: 35 } });
+  assert.equal(u.celOszczedzania, 0.2);
+  assert.equal('celRetencji' in u, false);
   assert.equal('rytual' in u, false);
   assert.equal('podzialRytualu' in u, false);
 });

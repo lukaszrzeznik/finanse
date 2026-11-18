@@ -36,7 +36,6 @@ export function parsujUstawienia(surowe: unknown): Ustawienia {
     reguly: parsujReguly(surowe.reguly),
     gotowka: typeof surowe.gotowka === 'boolean' ? surowe.gotowka : DOMYSLNE.gotowka,
     progRozjazdu: ogranicz(surowe.progRozjazdu, MAX_PROG_ROZJAZDU, DOMYSLNE.progRozjazdu),
-    celRetencji: ogranicz(surowe.celRetencji, 1, DOMYSLNE.celRetencji),
     celOszczedzania: ogranicz(surowe.celOszczedzania, MAX_CEL_OSZCZEDZANIA, DOMYSLNE.celOszczedzania),
   };
 }

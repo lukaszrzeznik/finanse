@@ -29,7 +29,7 @@ test('klasyfikujFilar: automatycznie rozpoznaje koszty stałe, majątek i życie
   assert.equal(klasyfikujFilar(t('5', -150, 'Biedronka', 'Zakupy')), 'zycie');
 });
 
-test('obliczAlokacje: liczy filary, retencję majątku i wolną nadwyżkę dla wysokich zarobków', () => {
+test('obliczAlokacje: liczy filary i wolną nadwyżkę dla wysokich zarobków', () => {
   const transakcje: Transakcja[] = [
     t('1', 25000, 'Firma B2B', 'Wynagrodzenie kontrakt'),
     t('2', -4000, 'Bank Millennium', 'Rata kredytu'),
@@ -38,7 +38,7 @@ test('obliczAlokacje: liczy filary, retencję majątku i wolną nadwyżkę dla w
     t('5', -6000, 'Konto oszczędnościowe', 'Inwestycje'),
   ];
 
-  const alokacja = obliczAlokacje(transakcje, konta, '2026-11', 800);
+  const alokacja = obliczAlokacje(transakcje, konta, '2026-11');
 
   assert.equal(alokacja.wplywy, 25000);
   assert.equal(alokacja.staleKwota, 5000); // 4000 + 1000
@@ -46,8 +46,6 @@ test('obliczAlokacje: liczy filary, retencję majątku i wolną nadwyżkę dla w
   assert.equal(alokacja.majatekKwota, 6000);
   // Wolna nadwyżka: 25000 - 5000 - 3000 = 17000
   assert.equal(alokacja.wolnaNadwyzka, 17000);
-  // Retencja: (6000 + 800 rata kapitałowa) / 25000 * 100 = 6800 / 25000 = 27%
-  assert.equal(alokacja.retencjaProcent, 27);
 });
 
 test('obliczNetWorth: poprawnie sumuje płynne aktywa, kapitał własny nieruchomości i dług', () => {

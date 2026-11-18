@@ -48,10 +48,7 @@ export function useModelFinansowy({ transakcje, budzety, konta, miesiac, wybrane
   const koperty = useMemo(() => polaczZBudzetami(kategorieMiesiaca, budzety, tempo, kategorie), [kategorieMiesiaca, budzety, tempo, kategorie]);
   const kapital = useMemo(() => liczKapital(transakcje, konta, miesiac, profilKapitalu), [transakcje, konta, miesiac, profilKapitalu]);
   const netWorth = useMemo(() => obliczNetWorth(konta, kredyt), [konta, kredyt]);
-  const alokacja = useMemo(() => {
-    const odsetki = kredyt.pozostalyKapital * (kredyt.oprocentowanieRoczne / 100 / 12);
-    return obliczAlokacje(pln, konta, miesiac, Math.max(0, kredyt.rataMiesieczna - odsetki));
-  }, [pln, konta, miesiac, kredyt]);
+  const alokacja = useMemo(() => obliczAlokacje(pln, konta, miesiac), [pln, konta, miesiac]);
   const runway = useMemo(() => obliczRunway(saldo, alokacja.staleKwota, kredyt.rataMiesieczna), [saldo, alokacja.staleKwota, kredyt.rataMiesieczna]);
   const podatkiB2B = useMemo(() => obliczPodatkiB2B(alokacja.wplywy, profilB2B), [alokacja.wplywy, profilB2B]);
   const naDzis = useMemo(() => obliczNaDzis({ transakcje: pln, konta, miesiac, dzis: new Date(), celOszczedzania, cykliczne: zaplanowane }), [pln, konta, miesiac, celOszczedzania, zaplanowane]);

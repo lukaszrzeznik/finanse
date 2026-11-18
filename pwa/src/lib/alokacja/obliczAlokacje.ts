@@ -7,7 +7,6 @@ export function obliczAlokacje(
   transakcje: Transakcja[],
   konta: Konto[],
   miesiac: string,
-  rataKapitalowaKredytu = 0,
 ): PodsumowanieAlokacji {
   let wplywy = 0;
   let staleKwota = 0;
@@ -69,11 +68,6 @@ export function obliczAlokacje(
   ];
 
   const wolnaNadwyzka = Math.max(0, wplywy - staleKwota - zycieKwota);
-  // Retencja majątku: (zaoszczędzone/zainwestowane + część kapitałowa raty) / wpływy
-  const retencjaProcent = wplywy > 0
-    ? Math.min(100, Math.round(((majatekKwota + rataKapitalowaKredytu) / wplywy) * 100))
-    : 0;
-
   return {
     wplywy,
     wydatkiCalkowite,
@@ -81,7 +75,6 @@ export function obliczAlokacje(
     staleKwota,
     zycieKwota,
     majatekKwota,
-    retencjaProcent,
     wolnaNadwyzka,
   };
 }

@@ -25,7 +25,6 @@ import { RamkaEdycji } from './RamkaEdycji.tsx';
 import { KafelekKredyt } from './KafelekKredyt.tsx';
 import { KafelekMajatek } from './KafelekMajatek.tsx';
 import { KafelekNadwyzka } from './KafelekNadwyzka.tsx';
-import { KafelekRetencja } from './KafelekRetencja.tsx';
 import { KafelekWlasny } from './KafelekWlasny.tsx';
 import { KartaRunway } from './KartaRunway.tsx';
 import { KartaPodatkiB2B } from './KartaPodatkiB2B.tsx';
@@ -172,10 +171,6 @@ export function KokpitModulowy({
                 wydatki={alokacja.wydatkiCalkowite}
               />
             );
-          }
-
-          if (id === 'retencja') {
-            return <KafelekRetencja key={id} retencjaProcent={alokacja.retencjaProcent} />;
           }
 
           if (id === 'rachunki') return <KafelekRachunki key={id} konta={konta} wybrane={wybraneKonto} wybierz={wybierzKonto} />;

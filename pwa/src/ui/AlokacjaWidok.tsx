@@ -1,30 +1,18 @@
-import { motion } from 'motion/react';
 import { useMemo } from 'react';
-import { useUstawienia } from '../hooks/useUstawienia.ts';
+import { KartaStopyOszczedzania } from './KartaStopyOszczedzania.tsx';
 import { obliczAlokacje } from '../lib/alokacja/obliczAlokacje.ts';
 import { obliczTrendy } from '../lib/alokacja/obliczTrendy.ts';
 import type { Konto, Transakcja } from '../lib/dane/typy.ts';
 import { kwota } from '../lib/format/kwota.ts';
-import type { ParametryKredytu } from '../lib/kredyt/typy.ts';
 
 type Props = {
   transakcje: Transakcja[];
   konta: Konto[];
   miesiac: string;
-  kredyt: ParametryKredytu;
 };
 
-export function AlokacjaWidok({ transakcje, konta, miesiac, kredyt }: Props) {
-  const { ustawienia } = useUstawienia();
-  const celRetencji = Math.round(ustawienia.celRetencji * 100);
-  const alokacja = useMemo(() => {
-    // Część kapitałowa raty bazowej
-    const r = (kredyt.oprocentowanieRoczne / 100) / 12;
-    const odsetki = kredyt.pozostalyKapital * r;
-    const rataKapitalowa = Math.max(0, kredyt.rataMiesieczna - odsetki);
-
-    return obliczAlokacje(transakcje, konta, miesiac, rataKapitalowa);
-  }, [transakcje, konta, miesiac, kredyt]);
+export function AlokacjaWidok({ transakcje, konta, miesiac }: Props) {
+  const alokacja = useMemo(() => obliczAlokacje(transakcje, konta, miesiac), [transakcje, konta, miesiac]);
 
   const trendy = useMemo(() => obliczTrendy(transakcje, konta, 4), [transakcje, konta]);
 
@@ -34,32 +22,7 @@ export function AlokacjaWidok({ transakcje, konta, miesiac, kredyt }: Props) {
 
   return (
     <div className="alokacja-widok">
-      {/* 1. Wskaźnik Retencji Kapitału */}
-      <section className="karta-modul retencja-karta">
-        <div className="naglowek-sekcji">
-          <div>
-            <span className="etykieta-kicker">Wskaźnik Retencji Kapitału</span>
-            <h2 className="retencja-liczba plus liczby">{alokacja.retencjaProcent}%</h2>
-            <p className="cichy">Z każdego 1 000 zł zostawiasz w swoim majątku <b>{alokacja.retencjaProcent * 10} zł</b></p>
-          </div>
-        </div>
-
-        <div className="retencja-pasek-kontener">
-          <div className="pasek-postepu retencja-postep">
-            <motion.div
-              className="pasek-wypelnienie retencja-wypelnienie"
-              style={{ width: `${alokacja.retencjaProcent}%` }}
-              layout
-            />
-          </div>
-          <div className="retencja-prog">
-            <span>Twój cel: <b>min. {celRetencji}%</b></span>
-            <span className={alokacja.retencjaProcent >= celRetencji ? 'plus' : 'cichy'}>
-              {alokacja.retencjaProcent >= celRetencji ? 'Świetne tempo akumulacji!' : 'Warto zoptymalizować koszty bazy'}
-            </span>
-          </div>
-        </div>
-      </section>
+      <KartaStopyOszczedzania transakcje={transakcje} konta={konta} miesiac={miesiac} />
 
       <div className="alokacja-kolumny">
         {/* 2. Podział na 3 Filary */}
@@ -125,7 +88,7 @@ export function AlokacjaWidok({ transakcje, konta, miesiac, kredyt }: Props) {
                     </div>
                   </div>
                   <span className="slupki-etykieta">{tr.etykieta}</span>
-                  <span className="slupki-retencja liczby">{tr.retencjaProcent}%</span>
+                  <span className="slupki-stopa liczby">{tr.stopaOszczedzania === null ? '—' : `${Math.round(tr.stopaOszczedzania)}%`}</span>
                 </div>
               );
             })}
@@ -134,7 +97,7 @@ export function AlokacjaWidok({ transakcje, konta, miesiac, kredyt }: Props) {
           <div className="legenda-wykresu">
             <span><i className="legenda-kropka wplywy" /> Wpływy</span>
             <span><i className="legenda-kropka wydatki" /> Wydatki</span>
-            <span>Liczba na dole: <b>% Retencji</b></span>
+            <span>Liczba na dole: <b>% oszczędzania</b></span>
           </div>
         </section>
       )}

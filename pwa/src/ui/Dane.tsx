@@ -118,7 +118,7 @@ export function Dane({ zrodlo, wyloguj }: Props) {
             <div hidden={ekran !== 'hipoteka'}><EkranHipoteki kredyt={kredyt} wroc={() => zmienEkran('plan')} edytuj={() => otworz('kredyt')} /></div>
             <div hidden={ekran !== 'plan'} className="ekran-planu-siatka">
               <PrzyciskHipoteki kredyt={kredyt} otworz={() => zmienEkran('hipoteka')} />
-              <AlokacjaWidok transakcje={m.pln} konta={konta} miesiac={miesiac} kredyt={kredyt} />
+              <AlokacjaWidok transakcje={m.pln} konta={konta} miesiac={miesiac} />
               <div className="plan-para-modulow">
                 <PortfelMajatku />
               </div>

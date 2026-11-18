@@ -16,7 +16,6 @@ export const DEFINICJE_KAFELKOW: [IdKafelkaSystemowego, string, string][] = [
   ['podatki', 'Szacunek podatkowy B2B', 'Czyste pieniądze po odcięciu VAT, PIT i ZUS'],
   ['czas_wolnosc', 'Wartość czasu pracy', 'Wycena czasu pracy: ile dni spłaca ratę i koszty'],
   ['rachunki', 'Konta', 'Salda kont bankowych i oszczędnościowych'],
-  ['retencja', 'Retencja kapitału', '% dochodu zatrzymany w majątku'],
   ['platnosci', 'Nadchodzące płatności', 'Rachunki i opłaty w najbliższych dniach'],
   ['transakcje', 'Ostatnie operacje', 'Ostatnie operacje z szybkim wejściem do historii'],
 ];
