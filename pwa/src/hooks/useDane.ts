@@ -1,6 +1,7 @@
 import { useUstawienia } from './useUstawienia.ts';
 import { useEffect, useMemo, useState } from 'react';
 import type { Budzet } from '../lib/budzety/typy.ts';
+import type { StanSynchronizacji } from '../lib/synchronizacja/typy.ts';
 import type { Migawka } from '../lib/historia/typy.ts';
 import type { Konto, Transakcja, Zrodlo } from '../lib/dane/typy.ts';
 import { czyReczna } from '../lib/gotowka/czyReczna.ts';
@@ -8,7 +9,7 @@ import { kontoGotowki } from '../lib/gotowka/kontoGotowki.ts';
 import type { NowaPozycja } from '../lib/gotowka/typy.ts';
 import type { IdKategorii } from '../lib/kategorie/typy.ts';
 
-type Stan = { konta: Konto[]; transakcje: Transakcja[]; budzety: Budzet[]; migawki: Migawka[] };
+type Stan = { konta: Konto[]; transakcje: Transakcja[]; budzety: Budzet[]; migawki: Migawka[]; synchronizacja: StanSynchronizacji | null };
 
 /** Ładuje dane, dokłada wirtualne konto Gotówka i udostępnia zapis pozycji ręcznych oraz budżetów. */
 export function useDane(zrodlo: Zrodlo) {
@@ -20,8 +21,8 @@ export function useDane(zrodlo: Zrodlo) {
   useEffect(() => {
     let zywy = true;
     setBlad(false);
-    Promise.all([zrodlo.konta(), zrodlo.transakcje(), zrodlo.budzety(), zrodlo.migawki()]).then(
-      ([konta, transakcje, budzety, migawki]) => { if (zywy) setStan({ konta, transakcje, budzety, migawki }); },
+    Promise.all([zrodlo.konta(), zrodlo.transakcje(), zrodlo.budzety(), zrodlo.migawki(), zrodlo.stanSynchronizacji()]).then(
+      ([konta, transakcje, budzety, migawki, synchronizacja]) => { if (zywy) setStan({ konta, transakcje, budzety, migawki, synchronizacja }); },
       () => { if (zywy) setBlad(true); },
     );
     return () => { zywy = false; };

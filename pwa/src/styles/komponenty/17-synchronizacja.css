@@ -1,0 +1,9 @@
+/* Pasek stanu synchronizacji: mała, spokojna linia; ostrzeżenia dostają kolor i obrys. */
+.synchronizacja { margin:0 var(--s5) var(--s3); display:grid; gap:var(--s1); font-size:var(--f-mala); color:var(--cichy); }
+.synchronizacja p { margin:0; }
+.synchronizacja-tekst { display:flex; align-items:center; gap:var(--s2); }
+.synchronizacja-kropka { flex:none; width:8px; height:8px; border-radius:var(--r-kolo); background:var(--plus); }
+.synchronizacja.poziom-uwaga .synchronizacja-kropka { background:var(--ostrzezenie); }
+.synchronizacja.poziom-blad .synchronizacja-kropka { background:var(--minus); }
+.synchronizacja-ostrzezenie { padding:var(--s2) var(--s3); border-radius:var(--r-pole); border:1px solid color-mix(in srgb,var(--ostrzezenie) 45%,transparent); background:color-mix(in srgb,var(--ostrzezenie) 12%,var(--karta)); color:var(--tekst); }
+.poziom-blad .synchronizacja-ostrzezenie { border-color:color-mix(in srgb,var(--minus) 50%,transparent); background:color-mix(in srgb,var(--minus) 12%,var(--karta)); }

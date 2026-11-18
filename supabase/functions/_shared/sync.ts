@@ -60,7 +60,7 @@ async function synchronizujKonto(db: SupabaseClient, p: Poswiadczenia, uid: stri
   }
   if (dalej !== null) throw new Error('Za dużo stron transakcji: przerwano, żeby nie zgubić starszych');
   const wiersze = (await nadajKlucze(wszystkie)).map((t) => ({
-    konto_uid: uid, klucz: t.klucz, data: t.data, data_transakcji: t.dataTransakcji, data_waluty: t.dataWaluty,
+    konto_uid: uid, klucz: t.klucz, data: t.data, data_transakcji: t.dataTransakcji, data_waluty: t.dataWaluty, mcc: t.mcc,
     kwota: t.kwota, waluta: t.waluta, kontrahent: t.kontrahent, opis: t.opis, status: t.status,
   }));
   for (let i = 0; i < wiersze.length; i += 500) {

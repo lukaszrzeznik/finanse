@@ -1,6 +1,7 @@
 import { czyWlasny } from '../analiza/czyWlasny.ts';
 import type { Konto, Transakcja } from '../dane/typy.ts';
 import { kategoria } from './kategoria.ts';
+import { podpowiedzZMcc } from './podpowiedzZMcc.ts';
 import { podpowiedzZWiedzy } from './podpowiedzZWiedzy.ts';
 import { etykietaSprzedawcy, kluczSprzedawcy, miastoZKarty } from './kluczSprzedawcy.ts';
 import { ID_INNE, MIN_DLUGOSC_SLOWA, MIN_DOWODOW, SLOWA_POMIJANE } from './stale.ts';
@@ -51,6 +52,7 @@ export function rozstrzygnij(transakcje: Transakcja[], konta: Konto[], kategorie
   const maRegule = new Set(reguly.filter((r) => kategorie.some((k) => k.id === r.kategoria)).map((r) => r.kontrahent));
   const znane = new Map<string, IdKategorii>();
   const grupy = new Map<string, GrupaSprzedawcy>();
+  const mccSprzedawcy = new Map<string, string>(); // kod MCC z banku (pierwszy znany dla sprzedawcy)
   const teksty = new Map<string, string>(); // kontrahent + opis pierwszej transakcji sprzedawcy: materiał dla wbudowanej wiedzy
   const zeSlowem = new Set<string>(); // sprzedawcy, których część wydatków łapie słowo kluczowe: reguła automatyczna by je przepięła
   for (const t of wydatki) {
@@ -64,6 +66,7 @@ export function rozstrzygnij(transakcje: Transakcja[], konta: Konto[], kategorie
     if (kategoria(t, kategorie, reguly) === ID_INNE) { g.ile += 1; g.suma = Math.round((g.suma - t.kwota) * 100) / 100; }
     grupy.set(klucz, g);
     if (!teksty.has(klucz)) teksty.set(klucz, `${t.kontrahent} ${t.opis}`);
+    if (t.mcc && !mccSprzedawcy.has(klucz)) mccSprzedawcy.set(klucz, t.mcc);
   }
   const dowody = zbierzDowody(znane, pomijane);
   const auto: GrupaSprzedawcy[] = [];
@@ -73,7 +76,7 @@ export function rozstrzygnij(transakcje: Transakcja[], konta: Konto[], kategorie
     const trafienie = najlepszeTrafienie(g.klucz, dowody, pomijane);
     if (trafienie) (trafienie.pewne && !zeSlowem.has(g.klucz) ? auto : nieznane).push({ ...g, kategoria: trafienie.kategoria, powod: powod(trafienie) });
     else {
-      const wiedza = podpowiedzZWiedzy(teksty.get(g.klucz) ?? '', kategorie);
+      const wiedza = podpowiedzZMcc(mccSprzedawcy.get(g.klucz), kategorie) ?? podpowiedzZWiedzy(teksty.get(g.klucz) ?? '', kategorie);
       nieznane.push(wiedza ? { ...g, kategoria: wiedza.kategoria, powod: wiedza.powod } : g);
     }
   }

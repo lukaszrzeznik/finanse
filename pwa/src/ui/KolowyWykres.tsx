@@ -1,4 +1,5 @@
 import { kwota } from '../lib/format/kwota.ts';
+import { rozmiarSumyKola } from '../lib/kategorie/rozmiarSumyKola.ts';
 import { segmentyKola } from '../lib/kategorie/segmentyKola.ts';
 import type { WierszKola } from '../lib/kategorie/typy.ts';
 
@@ -24,7 +25,7 @@ export function KolowyWykres({ wiersze, razem }: Props) {
         );
       })}
       <text className="kolo-etykieta" x="60" y="56" textAnchor="middle">Wydatki</text>
-      <text className="kolo-suma liczby" x="60" y="72" textAnchor="middle">{kwota(razem)}</text>
+      <text className="kolo-suma liczby" x="60" y="72" textAnchor="middle" style={{ fontSize: rozmiarSumyKola(kwota(razem)) }}>{kwota(razem)}</text>
     </svg>
   );
 }

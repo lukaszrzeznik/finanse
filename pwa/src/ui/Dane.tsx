@@ -21,6 +21,7 @@ import { DolnyPasek } from './DolnyPasek.tsx';
 import { PortfelMajatku } from './PortfelMajatku.tsx';
 import { PrzyciskMotywu } from './PrzyciskMotywu.tsx';
 import { PrzyciskWylogowania } from './PrzyciskWylogowania.tsx';
+import { PasekSynchronizacji } from './PasekSynchronizacji.tsx';
 import { PrzyciskZgraj } from './PrzyciskZgraj.tsx';
 import { EkranHipoteki } from './EkranHipoteki.tsx';
 import { PrzyciskHipoteki } from './PrzyciskHipoteki.tsx';
@@ -67,6 +68,7 @@ export function Dane({ zrodlo, wyloguj }: Props) {
     <>
       <header className="pasek" inert={blokada}><span>finanse</span><span className="akcje-paska"><PrzyciskZgraj zgraj={zrodlo.zgraj} odswiez={ponow} /><button type="button" className="przycisk-ikona" aria-label="Ustawienia" title="Ustawienia" onClick={() => otworz('ustawienia')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16"/><path d="M2 9h6m1 7h6m1-9h6"/></svg></button><PrzyciskMotywu /><PrzyciskWylogowania wyloguj={wyloguj} /></span></header>
       <main className="ekran" inert={blokada}>
+        {stan?.synchronizacja && <PasekSynchronizacji stan={stan.synchronizacja} zawsze={ekran === 'start'} />}
         {blad && <StanBledu ponow={ponow} />}
         {!stan && !blad && <Szkielet />}
         {stan && (

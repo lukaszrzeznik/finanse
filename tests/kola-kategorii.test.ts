@@ -27,3 +27,12 @@ test('segmenty koła: długości i przesunięcia składają się na cały obwód
   assert.equal(segmentyKola([1], 100, 2)[0]?.dlugosc, 100); // jeden wycinek bez przerwy
   assert.equal(segmentyKola([0.001, 0.999], 100, 2)[0]?.dlugosc, 0);
 });
+
+test('rozmiar sumy w kole: krótka kwota ma pełny rozmiar, długa jest zmniejszana, ale nie poniżej minimum', async () => {
+  const { rozmiarSumyKola } = await import('../pwa/src/lib/kategorie/rozmiarSumyKola.ts');
+  assert.equal(rozmiarSumyKola('0,00 zł'), 13);
+  assert.ok(rozmiarSumyKola('14 966,16 zł') < 10, 'kwota z pięcioma cyframi musi być mniejsza');
+  assert.ok(rozmiarSumyKola('14 966,16 zł') >= rozmiarSumyKola('1 234 567,89 zł'), 'dłuższa kwota nie jest większa od krótszej');
+  assert.equal(rozmiarSumyKola('123 456 789 012,34 zł'), 7);
+  assert.equal(rozmiarSumyKola(''), 13);
+});

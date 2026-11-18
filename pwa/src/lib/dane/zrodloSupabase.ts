@@ -3,6 +3,7 @@ import { doBudzetu } from './doBudzetu.ts';
 import { doKonta } from './doKonta.ts';
 import { doMigawki } from './doMigawki.ts';
 import { doPozycjiRecznej } from './doPozycjiRecznej.ts';
+import { doStanuSynchronizacji } from './doStanuSynchronizacji.ts';
 import { doTransakcji } from './doTransakcji.ts';
 import type { Zrodlo } from './typy.ts';
 import { zbierz } from './zbierz.ts';
@@ -44,6 +45,10 @@ export const zrodloSupabase = (db: SupabaseClient): Zrodlo => ({
     return error ? [] : zbierz(data, doMigawki);
   },
   zgraj: () => zgrajZBanku(db),
+  async stanSynchronizacji() {
+    const { data, error } = await db.rpc('stan_synchronizacji');
+    return error || !Array.isArray(data) ? null : doStanuSynchronizacji(data[0]);
+  },
   async ustawBudzet(kategoria, limit) {
     const { error } = limit === null
       ? await db.from('budzety_kategorii').delete().eq('kategoria', kategoria)
