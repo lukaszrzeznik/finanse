@@ -69,11 +69,11 @@ test.describe('Ustawienia: suwaki i progi', () => {
     expect(Number(await suwak.getAttribute('max'))).toBeLessThanOrEqual(0.6);
   });
 
-  test('próg rozjazdu i cel retencji zmieniają się niezależnie', async ({ page }) => {
+  test('próg rozjazdu i cel oszczędzania zmieniają się niezależnie', async ({ page }) => {
     await ustawienia(page).getByRole('slider', { name: 'Próg rozjazdu w analizie' }).fill('0.3');
-    await ustawienia(page).getByRole('slider', { name: 'Cel retencji kapitału' }).fill('0.8');
+    await ustawienia(page).getByRole('slider', { name: 'Cel oszczędzania (część przychodu)' }).fill('0.4');
     await expect(ustawienia(page).getByText('Próg rozjazdu w analizie')).toContainText('30%');
-    await expect(ustawienia(page).getByText('Cel retencji kapitału')).toContainText('80%');
+    await expect(ustawienia(page).getByText(/Cel oszczędzania/).first()).toContainText('40%');
   });
 
   test('wyłączenie ręcznych wpisów gotówkowych chowa Gotówkę z kont', async ({ page }) => {

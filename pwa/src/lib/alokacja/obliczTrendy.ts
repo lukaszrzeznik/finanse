@@ -1,5 +1,7 @@
 import { nazwaMiesiaca } from '../format/nazwaMiesiaca.ts';
 import type { Konto, Transakcja } from '../dane/typy.ts';
+import { stopaOszczedzania } from '../analiza/stopaOszczedzania.ts';
+import { sumyMiesiaca } from '../analiza/sumyMiesiaca.ts';
 import { obliczAlokacje } from './obliczAlokacje.ts';
 import type { MiesiecznyTrend } from './typy.ts';
 
@@ -15,6 +17,7 @@ export function obliczTrendy(transakcje: Transakcja[], konta: Konto[], liczbaMie
 
   return posortowane.map((m) => {
     const alokacja = obliczAlokacje(transakcje, konta, m);
+    const sumy = sumyMiesiaca(transakcje, konta, m);
     const [rokStr] = m.split('-');
     const pelnaNazwa = nazwaMiesiaca(m);
     const slowo = pelnaNazwa.split(' ')[0] ?? '';
@@ -26,7 +29,7 @@ export function obliczTrendy(transakcje: Transakcja[], konta: Konto[], liczbaMie
       wplywy: alokacja.wplywy,
       wydatki: alokacja.wydatkiCalkowite,
       nadwyzka: alokacja.wolnaNadwyzka,
-      retencjaProcent: alokacja.retencjaProcent,
+      stopaOszczedzania: stopaOszczedzania(sumy.wplywy, sumy.bilans),
     };
   });
 }

@@ -11,7 +11,6 @@ export type IdKafelkaSystemowego =
   | 'nadwyzka'
   | 'czas_wolnosc'
   | 'rachunki'
-  | 'retencja'
   | 'platnosci'
   | 'transakcje';
 

@@ -15,8 +15,6 @@ export type PodsumowanieAlokacji = {
   staleKwota: number;
   zycieKwota: number;
   majatekKwota: number;
-  /** Procent wpływów, który zasilił majątek (inwestycje, oszczędności + nadpłata kapitału). */
-  retencjaProcent: number;
   /** Czysta wolna nadwyżka po kosztach życia i opłatach stałych. */
   wolnaNadwyzka: number;
 };
@@ -27,5 +25,6 @@ export type MiesiecznyTrend = {
   wplywy: number;
   wydatki: number;
   nadwyzka: number;
-  retencjaProcent: number;
+  /** Stopa oszczędzania miesiąca w % (jedno źródło: sumy miesiąca); null bez wpływów. */
+  stopaOszczedzania: number | null;
 };

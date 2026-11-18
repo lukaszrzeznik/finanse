@@ -18,7 +18,7 @@ test('domyślny Start jest minimalny: widoczne tylko wartość netto, konta, kat
   assert.equal(DOMYSLNA_KONFIGURACJA_KOKPITU, PRESET_MINIMALNY);
   assert.deepEqual(DOMYSLNA_KONFIGURACJA_KOKPITU.wlasne, []);
   assert.equal(PRESET_PELNY.ukryte.length, 0);
-  assert.equal(new Set(PRESET_PELNY.kolejnosc).size, 15);
+  assert.equal(new Set(PRESET_PELNY.kolejnosc).size, 14);
   assert.match(KLUCZ_KOKPITU, /v7$/); // nowy klucz: wszyscy dostają minimalny Start
 });
 

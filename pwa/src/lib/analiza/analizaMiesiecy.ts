@@ -1,3 +1,4 @@
+import { stopaOszczedzania } from './stopaOszczedzania.ts';
 import type { Konto, Transakcja } from '../dane/typy.ts';
 import { kluczMiesiaca } from './kluczMiesiaca.ts';
 import { przesunMiesiac } from '../miesiac/przesunMiesiac.ts';
@@ -20,5 +21,5 @@ export function analizaMiesiecy(transakcje: Transakcja[], konta: Konto[], miesia
   const roznica = Math.round((Math.abs(obecny.wydatki) - Math.abs(poprzedni.wydatki)) * 100) / 100;
   return { miesiace, biezacy: obecny, poprzedni, niepelny: biezacy,
     zmianaProcent: poprzedni.wydatki === 0 ? null : Math.round(roznica / Math.abs(poprzedni.wydatki) * 10000) / 100,
-    stopaOszczedzania: obecny.wplywy > 0 ? Math.round(obecny.bilans / obecny.wplywy * 10000) / 100 : null };
+    stopaOszczedzania: stopaOszczedzania(obecny.wplywy, obecny.bilans) };
 }

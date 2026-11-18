@@ -25,7 +25,6 @@ export function Ustawienia({ edytujKategorie, dostosujKokpit, presetKokpitu, otw
           <p className="cichy">Zasady budżetowe, progi oszczędzania i organizacja środków</p>
         </div>
         <Suwak etykieta="Cel oszczędzania (część przychodu)" wartosc={u.celOszczedzania} max={MAX_CEL_OSZCZEDZANIA} zmien={(celOszczedzania) => zmien({ celOszczedzania })} />
-        <Suwak etykieta="Cel retencji kapitału" wartosc={u.celRetencji} max={1} zmien={(celRetencji) => zmien({ celRetencji })} />
         <Suwak etykieta="Próg rozjazdu w analizie" wartosc={u.progRozjazdu} max={MAX_PROG_ROZJAZDU} zmien={(progRozjazdu) => zmien({ progRozjazdu })} />
 
         <div className="ustawienia-przyciski-wiersz">

@@ -120,7 +120,6 @@
   .kafelek-majatek { grid-column: span 2; }
   .kafelek-kredyt { grid-column: span 1; }
   .kafelek-nadwyzka { grid-column: span 1; }
-  .kafelek-retencja { grid-column: span 1; }
   .kafelek-platnosci { grid-column: span 1; }
   .kafelek-rachunki { grid-column: 1 / -1; }
   .kafelek-transakcje { grid-column: 1 / -1; }
