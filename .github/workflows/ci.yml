@@ -18,8 +18,9 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             pwa/package-lock.json
-      - name: Install (root i pwa)
-        run: npm ci && npm --prefix pwa ci
+            serwis/package-lock.json
+      - name: Install (root, pwa i serwis)
+        run: npm ci && npm --prefix pwa ci && npm --prefix serwis ci
       - name: Lint
         run: npm run lint
       - name: Typecheck
@@ -41,8 +42,9 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             pwa/package-lock.json
-      - name: Install (root i pwa)
-        run: npm ci && npm --prefix pwa ci
+            serwis/package-lock.json
+      - name: Install (root, pwa i serwis)
+        run: npm ci && npm --prefix pwa ci && npm --prefix serwis ci
       - name: Testy end-to-end (Playwright, Chrome, zamockowany backend)
         run: npx playwright test --reporter=list
       - name: Raport przy porażce
