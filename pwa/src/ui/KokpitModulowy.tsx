@@ -50,7 +50,6 @@ type Props = {
   edytujBudzet: (kategoria: IdKategorii | null) => void;
   wszystkieCykliczne: Cykliczna[];
   otworzDostosuj: () => void;
-  otworzRytual?: () => void;
   usunWlasny: (id: string) => void;
   netWorth: PodsumowanieNetWorth;
   kredyt: ParametryKredytu;
@@ -85,7 +84,6 @@ export function KokpitModulowy({
   edytujBudzet,
   wszystkieCykliczne,
   otworzDostosuj,
-  otworzRytual,
   usunWlasny,
   netWorth,
   kredyt,
@@ -135,7 +133,7 @@ export function KokpitModulowy({
           }
 
           if (id === 'runway') {
-            return <KartaRunway key={id} runway={runway} otworzRytual={otworzRytual} />;
+            return <KartaRunway key={id} runway={runway} />;
           }
 
           if (id === 'kredyt') {
@@ -214,7 +212,7 @@ export function KokpitModulowy({
 
       {edycja && <UkryteKafelki ukryte={ukryte} nazwa={nazwa} dodaj={(id) => zmienKonfiguracje(przelaczKafelek(konfiguracja, id, true))} />}
 
-      <PasekAkcjiStartu edycja={edycja} przelacz={() => ustawEdycje(!edycja)} rytual={widoczne.includes('runway') ? otworzRytual : undefined} wlasny={otworzDostosuj} />
+      <PasekAkcjiStartu edycja={edycja} przelacz={() => ustawEdycje(!edycja)} wlasny={otworzDostosuj} />
     </div>
   );
 }

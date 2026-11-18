@@ -5,7 +5,6 @@ import { KLUCZ_KREDYTU, PUSTY_KREDYT } from '../pwa/src/lib/kredyt/stale.ts';
 import { wybierzKredyt } from '../pwa/src/lib/kredyt/wybierzKredyt.ts';
 import { parsujProfilB2B } from '../pwa/src/lib/executive/parsujProfilB2B.ts';
 import { DOMYSLNY_PROFIL_B2B, KLUCZ_PROFILU_B2B } from '../pwa/src/lib/executive/stale.ts';
-import { parsujRytual } from '../pwa/src/lib/alokacja/parsujRytual.ts';
 import { KLUCZ_KOKPITU } from '../pwa/src/lib/kafelki/stale.ts';
 import { parsujUstawienia } from '../pwa/src/lib/ustawienia/parsujUstawienia.ts';
 import { wczytajUstawienia } from '../pwa/src/lib/ustawienia/wczytajUstawienia.ts';
@@ -29,14 +28,12 @@ test('kredyt: poprawny zapis przechodzi, uszkodzony lub niepełny daje null i wt
   assert.deepEqual(wybierzKredyt(kredyt), kredyt);
 });
 
-test('profil B2B i rytuał: błędne pola wracają do domyślnych, nie psują reszty', () => {
+test('profil B2B: błędne pola wracają do domyślnych, nie psują reszty', () => {
   assert.deepEqual(parsujProfilB2B(null), DOMYSLNY_PROFIL_B2B);
   const p = parsujProfilB2B({ formaOpodatkowania: 'liniowy_19', stawkaVat: 'abc', miesiecznyZus: 3000 });
   assert.equal(p.formaOpodatkowania, 'liniowy_19');
   assert.equal(p.stawkaVat, DOMYSLNY_PROFIL_B2B.stawkaVat);
   assert.equal(p.miesiecznyZus, 3000);
-  assert.equal(parsujRytual({ dataZatwierdzenia: 'x', miesiac: '2026-11', wplyw: 1 }), null);
-  assert.equal(parsujRytual({ dataZatwierdzenia: 'x', miesiac: '2026-11', wplyw: 1, nadplataKredytu: 2, inwestycjePoduszka: 3, portfelWolny: 4 })?.portfelWolny, 4);
 });
 
 test('migracja: dawne osobne klucze trafiają do ustawień i są usuwane, a pole już zapisane w ustawieniach wygrywa', () => {
@@ -66,7 +63,7 @@ test('jedno miejsce: układ Startu, kredyt i profil B2B zapisują się razem z u
     assert.equal(w.profilB2B.stawkaDniowka, 2000);
     assert.deepEqual(w.kokpit.ukryte, ['koperty']);
   });
-  assert.deepEqual(parsujUstawienia({ kredyt: 5, kokpit: 'x', profilB2B: [], rytual: {} }).kredyt, null);
+  assert.deepEqual(parsujUstawienia({ kredyt: 5, kokpit: 'x', profilB2B: [] }).kredyt, null);
 });
 
 test('układ Startu: kafelek nieznany w zapisie dostaje domyślną widoczność (subskrypcje ukryte), a zapisane ukrycia zostają', async () => {
@@ -86,4 +83,11 @@ test('kredyt z formularza (bez kwoty początkowej) przeżywa zapis i odczyt usta
     zapiszUstawienia({ ...DOMYSLNE, kredyt: zFormularza }, 'konto:x');
     assert.equal(wczytajUstawienia('konto:x').kredyt?.pozostalyKapital, 400000);
   });
+});
+
+test('stare zapisy z usuniętym rytuałem wypłaty (rytual, podzialRytualu) są przyjmowane i po cichu pomijane', () => {
+  const u = parsujUstawienia({ celRetencji: 0.6, rytual: { wplyw: 1 }, podzialRytualu: { nadplata: 50, inwestycje: 35 } });
+  assert.equal(u.celRetencji, 0.6);
+  assert.equal('rytual' in u, false);
+  assert.equal('podzialRytualu' in u, false);
 });

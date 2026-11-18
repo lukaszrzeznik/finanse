@@ -12,10 +12,9 @@ type Props = {
   konta: Konto[];
   miesiac: string;
   kredyt: ParametryKredytu;
-  otworzRytual?: () => void;
 };
 
-export function AlokacjaWidok({ transakcje, konta, miesiac, kredyt, otworzRytual }: Props) {
+export function AlokacjaWidok({ transakcje, konta, miesiac, kredyt }: Props) {
   const { ustawienia } = useUstawienia();
   const celRetencji = Math.round(ustawienia.celRetencji * 100);
   const alokacja = useMemo(() => {
@@ -98,14 +97,9 @@ export function AlokacjaWidok({ transakcje, konta, miesiac, kredyt, otworzRytual
 
         <div className="nadwyzka-kafel">
           <div>
-            <small className="cichy">Czysta wolna nadwyżka (Free Cash Flow w tym miesiącu)</small>
+            <small className="cichy">Czysta wolna nadwyżka w tym miesiącu</small>
             <strong className="plus liczby">{kwota(alokacja.wolnaNadwyzka)}</strong>
           </div>
-          {otworzRytual && (
-            <button type="button" className="preset-przycisk aktywny" onClick={otworzRytual}>
-              ⚡ Uruchom Rytuał Wypłaty
-            </button>
-          )}
         </div>
       </section>
 

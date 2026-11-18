@@ -224,7 +224,7 @@
 .formularz-nowy-kafelek input, .formularz-nowy-kafelek textarea { width:100%; box-sizing:border-box; background:var(--karta); border:1px solid var(--linia); border-radius:var(--r-pole); padding:8px 12px; color:var(--tekst); font-size:var(--f-tekst); }
 
 /* =========================================================
-   RYTUAŁ WYPŁATY I GRA O KREDYT (MILESTONES)
+   GRA O KREDYT (MILESTONES)
    ========================================================= */
 
 .kokpit-akcje-prawa { display:flex; align-items:center; gap:var(--s3); }
@@ -249,17 +249,11 @@
 .kamien-pasek-kontener { display:grid; gap:4px; margin-top:4px; }
 .kamien-brak { font-size:var(--f-mala); color:var(--cichy); }
 
-/* Rytuał Wypłaty Modal */
-.rytual-kontener { display:grid; gap:var(--s4); max-height:80dvh; overflow-y:auto; overscroll-behavior:contain; padding-bottom:var(--s3); }
-.rytual-naglowek { display:flex; justify-content:space-between; align-items:flex-start; }
-.zamknij-przycisk { font-size:20px; color:var(--cichy); padding:4px 8px; }
 
-.sekcja-wplywu { display:grid; gap:var(--s2); }
 .etykieta-pola { font-size:var(--f-drobna); color:var(--cichy); font-weight:600; }
 .presety-wplywu { display:flex; gap:6px; flex-wrap:wrap; }
 .preset-wplyw { padding:6px 14px; border-radius:var(--r-pigulka); background:rgba(var(--swiatlo),.06); border:1px solid var(--linia); font-size:var(--f-drobna); color:var(--tekst); font-weight:600; }
 .preset-wplyw.aktywny { background:var(--akcent); color:var(--na-akcencie); border-color:var(--akcent); }
-.wplyw-reczny { display:flex; align-items:center; gap:var(--s2); max-width:220px; }
 /* Wybór w siatce kafelków (kategorie): ikona w kolorze kategorii nad nazwą. */
 .wybor-opcje.kafelki { grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:var(--s2); }
 .kafelki .wybor-opcja { position:relative; flex-direction:column; justify-content:flex-start; gap:var(--s2); padding:var(--s2); min-height:0; text-align:center; font-size:var(--f-mala); line-height:1.2; border:1px solid var(--linia); background:var(--karta2); }

@@ -52,7 +52,7 @@ export function Dane({ zrodlo, wyloguj }: Props) {
   }, [ekran]);
   const [wybrane, setWybrane] = useState<string | null>(null);
   const [szuflada, ustawSzuflade] = useState<OtwartaSzuflada | null>(null);
-  const otworz = (rodzaj: 'dodaj' | 'ustawienia' | 'uklad' | 'rytual' | 'naDzis' | 'kredyt') => ustawSzuflade({ rodzaj });
+  const otworz = (rodzaj: 'dodaj' | 'ustawienia' | 'uklad' | 'naDzis' | 'kredyt') => ustawSzuflade({ rodzaj });
   const { ustawienia, zmien } = useUstawienia();
 
   const kredyt = wybierzKredyt(ustawienia.kredyt);
@@ -77,6 +77,7 @@ export function Dane({ zrodlo, wyloguj }: Props) {
                 konfiguracja={kokpit}
                 zmienKonfiguracje={(kokpit) => zmien({ kokpit })}
                 naDzis={naDzis}
+                alokacja={alokacja}
                 celOszczedzania={ustawienia.celOszczedzania}
                 otworzNaDzis={() => otworz('naDzis')}
                 zmiany={zmiany}
@@ -88,14 +89,12 @@ export function Dane({ zrodlo, wyloguj }: Props) {
                 edytujBudzet={(kategoria) => ustawSzuflade({ rodzaj: 'budzet', kategoria })}
                 wszystkieCykliczne={m.cykliczne}
                 otworzDostosuj={() => otworz('uklad')}
-                otworzRytual={() => otworz('rytual')}
                 usunWlasny={(id) => {
                   const nowa = { ...kokpit, wlasne: kokpit.wlasne.filter((k) => k.id !== id), kolejnosc: kokpit.kolejnosc.filter((kId) => kId !== id) };
                   zmien({ kokpit: nowa });
                 }}
                 netWorth={netWorth}
                 kredyt={kredyt}
-                alokacja={alokacja}
                 runway={runway}
                 podatkiB2B={wynikB2B}
                 profilB2B={profilB2B}
@@ -117,7 +116,7 @@ export function Dane({ zrodlo, wyloguj }: Props) {
             <div hidden={ekran !== 'hipoteka'}><EkranHipoteki kredyt={kredyt} wroc={() => zmienEkran('plan')} edytuj={() => otworz('kredyt')} /></div>
             <div hidden={ekran !== 'plan'} className="ekran-planu-siatka">
               <PrzyciskHipoteki kredyt={kredyt} otworz={() => zmienEkran('hipoteka')} />
-              <AlokacjaWidok transakcje={m.pln} konta={konta} miesiac={miesiac} kredyt={kredyt} otworzRytual={() => otworz('rytual')} />
+              <AlokacjaWidok transakcje={m.pln} konta={konta} miesiac={miesiac} kredyt={kredyt} />
               <div className="plan-para-modulow">
                 <PortfelMajatku />
               </div>
@@ -126,7 +125,7 @@ export function Dane({ zrodlo, wyloguj }: Props) {
         )}
       </main>
       <DolnyPasek ekran={ekran} zmien={zmienEkran} dodaj={() => otworz('dodaj')} ukryty={blokada} />
-      <SzufladyAplikacji szuflada={szuflada} ustaw={ustawSzuflade} konta={konta} transakcje={stan?.transakcje ?? []} transakcjePLN={m.pln} budzety={stan?.budzety ?? []} reguly={efektywneReguly} kredyt={kredyt} alokacja={alokacja} dodaj={dodaj} usun={usun} ustawBudzet={ustawBudzet} />
+      <SzufladyAplikacji szuflada={szuflada} ustaw={ustawSzuflade} konta={konta} transakcje={stan?.transakcje ?? []} transakcjePLN={m.pln} budzety={stan?.budzety ?? []} reguly={efektywneReguly} kredyt={kredyt} dodaj={dodaj} usun={usun} ustawBudzet={ustawBudzet} />
     </>
   );
 }

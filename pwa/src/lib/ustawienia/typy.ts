@@ -1,4 +1,3 @@
-import type { ZapisanyRytual } from '../alokacja/typy.ts';
 import type { ProfilB2B } from '../executive/typy.ts';
 import type { KonfiguracjaKokpitu } from '../kafelki/typy.ts';
 import type { ParametryKredytu } from '../kredyt/typy.ts';
@@ -16,8 +15,6 @@ export type Ustawienia = {
   /** Kredyt użytkownika; null = brak (aplikacja nie zaszywa parametrów kredytu). */
   kredyt: ParametryKredytu | null;
   profilB2B: ProfilB2B;
-  /** Ostatnio zatwierdzony rytuał wypłaty. */
-  rytual: ZapisanyRytual | null;
   inteligencja: PreferencjeAI;
   kapital: ProfilKapitalu;
   motyw: 'systemowy' | 'jasny' | 'ciemny';
@@ -45,6 +42,4 @@ export type Ustawienia = {
   celRetencji: number;
   /** Próg rozjazdu w analizie (ułamek): odchylenie wydatków od Twojej średniej powyżej tego jest sygnalizowane. */
   progRozjazdu: number;
-  /** Ostatnio użyty podział rytuału wypłaty (procent nadwyżki: nadpłata kredytu i inwestycje; reszta to portfel wolny). */
-  podzialRytualu: { nadplata: number; inwestycje: number };
 };

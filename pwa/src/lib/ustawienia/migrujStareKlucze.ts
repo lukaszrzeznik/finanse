@@ -1,5 +1,3 @@
-import { KLUCZ_RYTUALU } from '../alokacja/stale.ts';
-import { parsujRytual } from '../alokacja/parsujRytual.ts';
 import { KLUCZ_PROFILU_B2B } from '../executive/stale.ts';
 import { parsujProfilB2B } from '../executive/parsujProfilB2B.ts';
 import { parsujKokpit } from '../kafelki/parsujKokpit.ts';
@@ -24,7 +22,7 @@ function usun(klucze: string[]): void {
   }
 }
 
-/** Jednorazowo wciąga dawne osobne zapisy (układ Startu, kredyt, profil B2B, rytuał) do ustawień; pole zapisane już w ustawieniach wygrywa. */
+/** Jednorazowo wciąga dawne osobne zapisy (układ Startu, kredyt, profil B2B) do ustawień; pole zapisane już w ustawieniach wygrywa. */
 export function migrujStareKlucze(u: Ustawienia, surowe: unknown): Ustawienia {
   const jest = (pole: string) => jestObiekt(surowe) && pole in surowe;
   const wynik = { ...u };
@@ -38,7 +36,6 @@ export function migrujStareKlucze(u: Ustawienia, surowe: unknown): Ustawienia {
   wciagnij('kokpit', KLUCZ_KOKPITU, parsujKokpit);
   wciagnij('kredyt', KLUCZ_KREDYTU, parsujKredyt);
   wciagnij('profilB2B', KLUCZ_PROFILU_B2B, parsujProfilB2B);
-  wciagnij('rytual', KLUCZ_RYTUALU, parsujRytual);
   usun(zuzyte);
   return wynik;
 }
