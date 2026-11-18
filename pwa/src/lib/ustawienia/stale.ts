@@ -3,7 +3,7 @@ import { DOMYSLNY_PROFIL_B2B } from '../executive/stale.ts';
 import { parsujPreferencjeAI } from '../inteligencja/parsujPreferencjeAI.ts';
 import { KATEGORIE_DOMYSLNE } from '../kategorie/domyslne.ts';
 import { GRUPY_DOMYSLNE } from '../kategorie/grupyDomyslne.ts';
-import { DOMYSLNY_CEL_RETENCJI, DOMYSLNY_PODZIAL_RYTUALU } from '../alokacja/stale.ts';
+import { DOMYSLNY_CEL_RETENCJI } from '../alokacja/stale.ts';
 import { DOMYSLNY_PROG_ROZJAZDU } from '../okres/stale.ts';
 import { DOMYSLNY_CEL_OSZCZEDZANIA } from '../naDzis/stale.ts';
 import type { Gestosc, Ustawienia } from './typy.ts';
@@ -29,7 +29,6 @@ export const DOMYSLNE: Ustawienia = {
   kokpit: PRESET_MINIMALNY,
   kredyt: null,
   profilB2B: DOMYSLNY_PROFIL_B2B,
-  rytual: null,
   inteligencja: parsujPreferencjeAI(null),
   kapital: {celDochodu:50000,rezerwa:0,inwestycjeProcent:0,celeProcent:0,pozycje:[]},
   motyw: 'systemowy',
@@ -46,5 +45,4 @@ export const DOMYSLNE: Ustawienia = {
   celOszczedzania: DOMYSLNY_CEL_OSZCZEDZANIA,
   celRetencji: DOMYSLNY_CEL_RETENCJI,
   progRozjazdu: DOMYSLNY_PROG_ROZJAZDU,
-  podzialRytualu: DOMYSLNY_PODZIAL_RYTUALU,
 };

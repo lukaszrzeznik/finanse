@@ -5,10 +5,9 @@ import type { WynikRunway } from '../lib/executive/typy.ts';
 
 type Props = {
   runway: WynikRunway;
-  otworzRytual?: () => void;
 };
 
-export function KartaRunway({ runway, otworzRytual }: Props) {
+export function KartaRunway({ runway }: Props) {
   const procentDoCelu = Math.min(
     100,
     Math.round((runway.plynneSrodki / (runway.kolejnyCelMiesiace * runway.miesiecznyBurnRate)) * 100),
@@ -48,11 +47,6 @@ export function KartaRunway({ runway, otworzRytual }: Props) {
         </div>
       </div>
 
-      {otworzRytual && (
-        <button type="button" className="link drobny" onClick={otworzRytual}>
-          Zasil poduszkę w Rytuale Wypłaty ›
-        </button>
-      )}
     </article>
   );
 }

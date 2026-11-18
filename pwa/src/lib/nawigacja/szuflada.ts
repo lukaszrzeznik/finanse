@@ -5,4 +5,4 @@ import type { IdKategorii } from '../kategorie/typy.ts';
 export type OtwartaSzuflada =
   | { rodzaj: 'transakcja'; transakcja: Transakcja }
   | { rodzaj: 'budzet'; kategoria: IdKategorii | null }
-  | { rodzaj: 'dodaj' | 'ustawienia' | 'kategorie' | 'kredyt' | 'uklad' | 'rytual' | 'naDzis' };
+  | { rodzaj: 'dodaj' | 'ustawienia' | 'kategorie' | 'kredyt' | 'uklad' | 'naDzis' };

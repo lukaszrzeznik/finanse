@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { obliczStanGryKredytu } from '../pwa/src/lib/kredyt/obliczStanGryKredytu.ts';
-import { obliczRytual } from '../pwa/src/lib/alokacja/obliczRytual.ts';
 import type { ParametryKredytu } from '../pwa/src/lib/kredyt/typy.ts';
 
 const testKredyt: ParametryKredytu = {
@@ -33,15 +32,4 @@ test('obliczStanGryKredytu: liczy odebrane odsetki bankowi i kamienie milowe', (
   const ltv50 = gra.kamienieMilowe.find((k) => k.id === 'ltv-50');
   assert.equal(ltv50?.osiagniety, false);
   assert.equal(ltv50?.brakujacaKwota, 540000 - 425000);
-});
-
-test('obliczRytual: poprawnie dzieli nadwyżkę na nadpłatę, inwestycje i portfel wolny', () => {
-  const wynik = obliczRytual(25000, 8500, 50, 35, testKredyt);
-
-  // Nadwyżka: 25000 - 8500 = 16500 zł
-  assert.equal(wynik.nadwyzka, 16500);
-  assert.equal(wynik.nadplataKredytu, 8250); // 50% z 16500
-  assert.equal(wynik.inwestycjePoduszka, 5775); // 35% z 16500
-  assert.equal(wynik.portfelWolny, 2475); // reszta na życie na luzie
-  assert.ok(wynik.zaoszczedzoneOdsetki > 350000, 'Zaoszczędzone odsetki przy nadpłacie 8.2k powinny przekraczać 350k');
 });

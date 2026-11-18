@@ -29,24 +29,3 @@ export type MiesiecznyTrend = {
   nadwyzka: number;
   retencjaProcent: number;
 };
-
-export type ZapisanyRytual = {
-  dataZatwierdzenia: string;
-  miesiac: string;
-  wplyw: number;
-  nadplataKredytu: number;
-  inwestycjePoduszka: number;
-  portfelWolny: number;
-};
-
-export type WynikRytualu = {
-  wplyw: number;
-  kosztyBazy: number;
-  nadwyzka: number;
-  nadplataKredytu: number;
-  inwestycjePoduszka: number;
-  portfelWolny: number;
-  zaoszczedzoneOdsetki: number;
-  zaoszczedzoneMiesiace: number;
-  zaoszczedzonyCzasTekst: string;
-};

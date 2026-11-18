@@ -1,6 +1,5 @@
 import type { Budzet } from '../lib/budzety/typy.ts';
 import type { Konto, Transakcja } from '../lib/dane/typy.ts';
-import type { PodsumowanieAlokacji } from '../lib/alokacja/typy.ts';
 import { czyWlasny } from '../lib/analiza/czyWlasny.ts';
 import { czyReczna } from '../lib/gotowka/czyReczna.ts';
 import type { NowaPozycja } from '../lib/gotowka/typy.ts';
@@ -22,7 +21,6 @@ import { FormularzBudzetu } from './FormularzBudzetu.tsx';
 import { FormularzKredytu } from './FormularzKredytu.tsx';
 import { FormularzPozycji } from './FormularzPozycji.tsx';
 import { ListaRegulKategorii } from './ListaRegulKategorii.tsx';
-import { RytualWyplaty } from './RytualWyplaty.tsx';
 import { Szczegoly } from './Szczegoly.tsx';
 import { Szuflada } from './Szuflada.tsx';
 import { Ustawienia } from './Ustawienia.tsx';
@@ -38,14 +36,13 @@ type Props = {
   /** Reguły użytkownika razem z nauczonymi automatycznie (do podglądu kategorii). */
   reguly: Regula[];
   kredyt: ParametryKredytu;
-  alokacja: PodsumowanieAlokacji;
   dodaj: (p: NowaPozycja, kategoriaId?: IdKategorii) => Promise<boolean>;
   usun: (id: string) => Promise<boolean>;
   ustawBudzet: (kategoria: IdKategorii, limit: number | null) => Promise<boolean>;
 };
 
 /** Wszystkie szuflady aplikacji w jednym miejscu; otwarta jest najwyżej jedna (stan z `szuflada`). */
-export function SzufladyAplikacji({ szuflada, ustaw, konta, transakcje, transakcjePLN, budzety, reguly, kredyt, alokacja, dodaj, usun, ustawBudzet }: Props) {
+export function SzufladyAplikacji({ szuflada, ustaw, konta, transakcje, transakcjePLN, budzety, reguly, kredyt, dodaj, usun, ustawBudzet }: Props) {
   const { ustawienia, zmien } = useUstawienia();
   const zamknij = () => ustaw(null);
   const jest = (rodzaj: OtwartaSzuflada['rodzaj']) => szuflada?.rodzaj === rodzaj;
@@ -70,9 +67,6 @@ export function SzufladyAplikacji({ szuflada, ustaw, konta, transakcje, transakc
       </Szuflada>
       <Szuflada otwarta={jest('kredyt')} zamknij={zamknij} tytul="Kredyt i nieruchomość">
         <FormularzKredytu kredyt={kredyt} zapisz={(k) => zmien({ kredyt: k })} zamknij={zamknij} />
-      </Szuflada>
-      <Szuflada otwarta={jest('rytual')} zamknij={zamknij} tytul="Rytuał wypłaty">
-        <RytualWyplaty kredyt={kredyt} wplywStart={alokacja.wplywy} kosztyStart={alokacja.staleKwota} zamknij={zamknij} />
       </Szuflada>
       <Szuflada otwarta={jest('ustawienia')} zamknij={zamknij} tytul="Ustawienia">
         <Ustawienia edytujKategorie={() => ustaw({ rodzaj: 'kategorie' })} dostosujKokpit={() => ustaw({ rodzaj: 'uklad' })}

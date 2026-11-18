@@ -1,4 +1,3 @@
-.wplyw-reczny input { width:100%; background:var(--karta2); border:1px solid var(--linia); border-radius:var(--r-pole); padding:8px 12px; color:var(--tekst); font-size:var(--f-tekst); }
 
 .sekcja-kosztow-bazy { background:var(--karta2); border:1px solid var(--linia); border-radius:var(--r-pole); padding:var(--s3); display:grid; gap:var(--s2); }
 .koszt-pasek { display:flex; justify-content:space-between; align-items:center; font-size:var(--f-drobna); color:var(--cichy); gap:var(--s2); }

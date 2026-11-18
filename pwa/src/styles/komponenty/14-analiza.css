@@ -86,3 +86,7 @@
 }
 .ramka-edycji-narzedzia button { transition:transform var(--t-press) var(--ease), background var(--t-press) var(--ease); }
 .ramka-edycji-narzedzia button:not(:disabled):active { transform:scale(.92); }
+
+/* Plan: etykieta nadwyżki nad kwotą (nie w jednej linii z liczbą). */
+.nadwyzka-kafel small, .nadwyzka-kafel strong { display:block; }
+.nadwyzka-kafel strong { margin-top:var(--s1); }
