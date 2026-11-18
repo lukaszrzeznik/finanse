@@ -50,5 +50,6 @@ test.describe('Dostępność (axe, WCAG 2.1 AA)', () => {
 
 test('logowanie: brak poważnych naruszeń', async ({ page }) => {
   await otworz(page, { zalogowany: false });
+  await page.waitForTimeout(900); // karta logowania wjeżdża z animacją; axe mierzy kontrast dopiero po niej
   expect(await powazne(page)).toEqual([]);
 });

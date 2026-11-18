@@ -1,0 +1,30 @@
+/* Ekran logowania: zdjęcie na całe tło (public/tlo-logowania.jpg), ciemna nakładka dla kontrastu i szklana karta. Tekst zawsze jasny, bo tło jest ciemne w obu motywach. */
+.logowanie-ekran { position:relative; min-height:100dvh; display:grid; place-items:center; padding:calc(env(safe-area-inset-top) + var(--s6)) var(--s5) calc(env(safe-area-inset-bottom) + var(--s6)); isolation:isolate; overflow:hidden; color:rgb(var(--swiatlo)); }
+.logowanie-tlo { position:fixed; inset:0; z-index:-1; background:radial-gradient(120% 90% at 20% 0%,color-mix(in srgb,var(--akcent) 22%,transparent),transparent 60%),radial-gradient(90% 80% at 90% 100%,color-mix(in srgb,var(--kat-2) 18%,transparent),transparent 60%),rgb(var(--cien)); }
+.logowanie-foto { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:35% 45%; opacity:0; transform:scale(1.04); transition:opacity .8s var(--ease),transform 1.6s var(--ease); }
+.logowanie-foto.gotowe { opacity:1; transform:scale(1); }
+.logowanie-nakladka { position:absolute; inset:0; background:linear-gradient(180deg,rgba(var(--cien),.35),rgba(var(--cien),.62)); }
+.logowanie-ekran .logowanie { position:relative; width:100%; max-width:400px; margin:0; padding:var(--s8) var(--s7); display:grid; gap:var(--s3); border-radius:var(--r-szuflada); background:linear-gradient(160deg,rgba(var(--swiatlo),.14),rgba(var(--swiatlo),.04) 65%),rgba(var(--cien),.42); -webkit-backdrop-filter:blur(var(--szklo-blur)) saturate(var(--szklo-nasycenie)); backdrop-filter:blur(var(--szklo-blur)) saturate(var(--szklo-nasycenie)); box-shadow:inset 0 1px 0 rgba(var(--swiatlo),.32),inset 0 0 0 1px rgba(var(--swiatlo),.14),0 24px 80px rgba(var(--cien),.45); animation:wejscie-logowania .6s var(--ease) both; }
+.logowanie-znak { width:44px; height:44px; border-radius:var(--r-pole); }
+.logowanie-ekran .logowanie h1 { margin:0; font-size:var(--f-tytul); letter-spacing:-.03em; }
+.logowanie-opis { margin:0 0 var(--s2); color:rgba(var(--swiatlo),.78); }
+.logowanie-ekran form { display:grid; gap:var(--s3); margin:0; }
+.logowanie-ekran input { width:100%; min-height:52px; padding:0 var(--s4); border-radius:var(--r-pole); border:1px solid rgba(var(--swiatlo),.22); background:rgba(var(--swiatlo),.1); color:rgb(var(--swiatlo)); font:inherit; }
+.logowanie-ekran input::placeholder { color:rgba(var(--swiatlo),.7); }
+.logowanie-ekran input:focus-visible { outline:2px solid var(--akcent); outline-offset:2px; background:rgba(var(--swiatlo),.14); }
+.pole-hasla { position:relative; display:block; }
+.pole-hasla input { padding-right:56px; }
+.pokaz-haslo { position:absolute; top:0; right:0; width:52px; height:52px; display:grid; place-items:center; color:rgba(var(--swiatlo),.8); border-radius:var(--r-pole); }
+.pokaz-haslo svg { width:22px; height:22px; }
+.logowanie-ekran .glowny { min-height:52px; }
+.logowanie-ekran .blad { margin:0; color:rgb(var(--swiatlo)); background:color-mix(in srgb,var(--minus) 38%,transparent); border-radius:var(--r-pole); padding:var(--s2) var(--s3); }
+@keyframes wejscie-logowania { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce) { .logowanie-ekran .logowanie { animation:none; } .logowanie-foto { transition:none; transform:none; } }
+@media (prefers-reduced-transparency:reduce) { .logowanie-ekran .logowanie { background:rgb(var(--cien)); -webkit-backdrop-filter:none; backdrop-filter:none; } }
+
+/* Telefon: karta przy dolnej krawędzi, a zdjęcie (panorama miasta) w górnej części ekranu, żeby karta go nie zasłaniała. */
+@media (max-width:600px) {
+  .logowanie-ekran { align-items:end; }
+  .logowanie-foto { height:68%; object-position:28% 50%; }
+  .logowanie-nakladka { background:linear-gradient(180deg,rgba(var(--cien),.2) 0%,rgba(var(--cien),.25) 40%,rgb(var(--cien)) 78%); }
+}
