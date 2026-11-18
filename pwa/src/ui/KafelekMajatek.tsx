@@ -29,6 +29,7 @@ export function KafelekMajatek({ netWorth, przejdzDoPlanu, zmianaMoM, zmianaYoY 
       </div>
 
       <p className="cichy">Aktywa płynne + wartość mieszkania − pozostały kredyt</p>
+      {netWorth.kontaWObcejWalucie > 0 && <p className="cichy drobny">Nie wliczono kont w innych walutach: {netWorth.kontaWObcejWalucie}.</p>}
 
       <div className="kafelek-podzial-trzy">
         <div>

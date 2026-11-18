@@ -1,8 +1,11 @@
+import { kafelekKategorii } from '../lib/kategorie/kafelekKategorii.ts';
 import { OczekiwanyZwrot } from './OczekiwanyZwrot.tsx';
 import { Wybor } from './Wybor.tsx';
 import { useEffect, useState } from 'react';
 import type { Transakcja } from '../lib/dane/typy.ts';
 import { kwota } from '../lib/format/kwota.ts';
+import { ladnaNazwa } from '../lib/format/ladnaNazwa.ts';
+import { etykietaSprzedawcy } from '../lib/kategorie/kluczSprzedawcy.ts';
 import type { DefinicjaKategorii, IdKategorii } from '../lib/kategorie/typy.ts';
 
 type Props = {
@@ -33,13 +36,13 @@ export function Szczegoly({ t, usun, kategoria, waluta = 'PLN' }: Props) {
 
   return (
     <div className="szczegoly">
-      <p className="cichy">{t.kontrahent || 'Transakcja'}</p>
+      <p className="cichy">{ladnaNazwa(etykietaSprzedawcy(t)) || 'Transakcja'}</p>
       <h2 className={t.kwota < 0 ? 'liczby' : 'plus liczby'}>{kwota(t.kwota,waluta)}</h2>
       <dl><dt>Opis</dt><dd>{t.opis || '—'}</dd><dt>Data</dt><dd>{t.data}</dd><dt>Status</dt><dd>{t.status || '—'}</dd></dl>
       {kategoria && (
         <div className="pole-tekstowe">
           <span className="cichy">Kategoria{t.status !== 'RĘCZNA' && t.kontrahent ? ` (zapamiętam dla: ${t.kontrahent})` : ''}</span>
-          <Wybor etykieta="Kategoria transakcji" wartosc={kategoria.aktualna} zmien={(id)=>{kategoria.zmien(id);setZapamietano(t.status==='RĘCZNA'?'Zmieniono kategorię tego wpisu.':t.kontrahent?'Zapamiętano dla tego kontrahenta.':'');}} opcje={kategoria.lista.map(k=>[k.id,k.nazwa])}/>
+          <Wybor etykieta="Kategoria transakcji" wartosc={kategoria.aktualna} zmien={(id)=>{kategoria.zmien(id);setZapamietano(t.status==='RĘCZNA'?'Zmieniono kategorię tego wpisu.':t.kontrahent?'Zapamiętano dla tego kontrahenta.':'');}} opcje={kategoria.lista.map(k=>[k.id,k.nazwa])} kafelek={kafelekKategorii(kategoria.lista)}/>
           {zapamietano && <small className="plus" role="status">{zapamietano}</small>}
         </div>
       )}

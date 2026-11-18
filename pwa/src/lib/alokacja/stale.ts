@@ -9,3 +9,6 @@ export const KROK_WPLYWU = 500;
 
 /** Domyślny cel retencji: odsetek przychodu zasilający majątek (ułamek). Użytkownik zmienia go w ustawieniach. */
 export const DOMYSLNY_CEL_RETENCJI = 0.5;
+
+/** Górna granica wpisywanego wpływu w rytuale (zabezpieczenie przed absurdalnymi liczbami, które psują obliczenia). */
+export const MAX_WPLYW_RYTUALU = 1_000_000_000;

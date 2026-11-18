@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { WyborWplywu } from './WyborWplywu.tsx';
 import { kwota } from '../lib/format/kwota.ts';
 import { obliczRytual } from '../lib/alokacja/obliczRytual.ts';
+import { MAX_WPLYW_RYTUALU } from '../lib/alokacja/stale.ts';
 import { wplywyPrzyciskow } from '../lib/alokacja/wplywyPrzyciskow.ts';
 import { useUstawienia } from '../hooks/useUstawienia.ts';
 import type { ParametryKredytu } from '../lib/kredyt/typy.ts';
@@ -73,7 +74,7 @@ export function RytualWyplaty({ kredyt, wplywStart, kosztyStart, zamknij }: Prop
               type="number"
               step="500"
               value={kosztyBazy || ''}
-              onChange={(e) => setKosztyBazy(Number.parseFloat(e.target.value) || 0)}
+              onChange={(e) => setKosztyBazy(Math.min(MAX_WPLYW_RYTUALU, Math.max(0, Number.parseFloat(e.target.value) || 0)))}
             />
             <span>PLN</span>
           </div>

@@ -6,6 +6,7 @@ import { useDane } from '../hooks/useDane.ts';
 import { useModelFinansowy } from '../hooks/useModelFinansowy.ts';
 import { wybierzKredyt } from '../lib/kredyt/wybierzKredyt.ts';
 import { useMiesiac } from '../hooks/useMiesiac.ts';
+import { najstarszyMiesiac } from '../lib/miesiac/najstarszyMiesiac.ts';
 import { useUstawienia } from '../hooks/useUstawienia.ts';
 import type { Zrodlo } from '../lib/dane/typy.ts';
 import { useEkran } from '../hooks/useEkran.ts';
@@ -13,12 +14,13 @@ import { EkranTransakcji } from './EkranTransakcji.tsx';
 import { EkranAnalizy } from './EkranAnalizy.tsx';
 import { EkranKategorii } from './EkranKategorii.tsx';
 import { dodajRegule } from '../lib/kategorie/dodajRegule.ts';
+import { dodajReguly } from '../lib/kategorie/dodajReguly.ts';
 import { NaglowekEkranu } from './NaglowekEkranu.tsx';
 import type { Ekran } from '../lib/nawigacja/typy.ts';
 import { DolnyPasek } from './DolnyPasek.tsx';
 import { PortfelMajatku } from './PortfelMajatku.tsx';
+import { PrzyciskMotywu } from './PrzyciskMotywu.tsx';
 import { PrzyciskWylogowania } from './PrzyciskWylogowania.tsx';
-import { ScenariuszKapitalu } from './ScenariuszKapitalu.tsx';
 import { EkranHipoteki } from './EkranHipoteki.tsx';
 import { PrzyciskHipoteki } from './PrzyciskHipoteki.tsx';
 import { AlokacjaWidok } from './AlokacjaWidok.tsx';
@@ -32,7 +34,7 @@ type Props = { zrodlo: Zrodlo; wyloguj: () => void };
 
 export function Dane({ zrodlo, wyloguj }: Props) {
   const { stan, konta, blad, ponow, dodaj, usun, ustawBudzet } = useDane(zrodlo);
-  const { miesiac, poprzedni, nastepny } = useMiesiac();
+  const { miesiac, poprzedni, nastepny } = useMiesiac(najstarszyMiesiac(stan?.transakcje ?? []));
   const { ekran, zmien: przejdz } = useEkran();
   const [filtrKategorii, ustawFiltrKategorii] = useState('');
   const [wejscieHistorii, ustawWejscieHistorii] = useState(0);
@@ -56,13 +58,13 @@ export function Dane({ zrodlo, wyloguj }: Props) {
   const kokpit = ustawienia.kokpit;
   const profilB2B = ustawienia.profilB2B;
   const m = useModelFinansowy({ transakcje: stan?.transakcje ?? [], budzety: stan?.budzety ?? [], konta, miesiac, wybrane, ustawienia, kredyt });
-  const { rozstrzygniecia, efektywneReguly, grupyMiesiaca, tempo, wkrotce, analiza, zmiany, koperty, kapital, netWorth, alokacja, runway, podatkiB2B: wynikB2B, naDzis, poprzedniPelny } = m;
+  const { rozstrzygniecia, efektywneReguly, grupyMiesiaca, tempo, wkrotce, analiza, zmiany, koperty, netWorth, alokacja, runway, podatkiB2B: wynikB2B, naDzis } = m;
   const blokada = szuflada !== null;
   usePrzesuwanie(ekran, zmienEkran, !blokada);
 
   return (
     <>
-      <header className="pasek" inert={blokada}><span>finanse</span><span className="akcje-paska"><button type="button" className="przycisk-ikona" aria-label="Ustawienia" title="Ustawienia" onClick={() => otworz('ustawienia')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16"/><path d="M2 9h6m1 7h6m1-9h6"/></svg></button><PrzyciskWylogowania wyloguj={wyloguj} /></span></header>
+      <header className="pasek" inert={blokada}><span>finanse</span><span className="akcje-paska"><button type="button" className="przycisk-ikona" aria-label="Ustawienia" title="Ustawienia" onClick={() => otworz('ustawienia')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16"/><path d="M2 9h6m1 7h6m1-9h6"/></svg></button><PrzyciskMotywu /><PrzyciskWylogowania wyloguj={wyloguj} /></span></header>
       <main className="ekran" inert={blokada}>
         {blad && <StanBledu ponow={ponow} />}
         {!stan && !blad && <Szkielet />}
@@ -109,15 +111,14 @@ export function Dane({ zrodlo, wyloguj }: Props) {
               />
             </div>
             <div hidden={ekran !== 'transakcje'}><EkranTransakcji key={wejscieHistorii} lista={(stan?.transakcje ?? []).filter(t=>t.data.startsWith(miesiac) && (!filtrKategorii || konta.some(k=>k.uid===t.kontoUid && k.waluta==='PLN')))} konta={konta} kategorie={ustawienia.kategorie} reguly={efektywneReguly} otworz={(transakcja) => ustawSzuflade({ rodzaj: 'transakcja', transakcja })} kategoria={filtrKategorii} zmienKategorie={ustawFiltrKategorii} dodajGotowke={ustawienia.gotowka ? () => otworz('dodaj') : undefined}/></div>
-            <div hidden={ekran !== 'kategorie'}><EkranKategorii rozstrzygniecia={rozstrzygniecia} kategorie={ustawienia.kategorie} wybierz={(klucz, kat) => zmien({ reguly: dodajRegule(ustawienia.reguly, klucz, kat) })} edytujKategorie={() => ustawSzuflade({ rodzaj: 'kategorie' })} /></div>
-            <div hidden={ekran !== 'analiza'}><EkranAnalizy transakcje={m.pln} konta={konta} reguly={efektywneReguly} /></div>
+            <div hidden={ekran !== 'kategorie'}><EkranKategorii rozstrzygniecia={rozstrzygniecia} kategorie={ustawienia.kategorie} wybierz={(klucz, kat) => zmien({ reguly: dodajRegule(ustawienia.reguly, klucz, kat) })} wybierzWiele={(pary) => zmien({ reguly: dodajReguly(ustawienia.reguly, pary) })} edytujKategorie={() => ustawSzuflade({ rodzaj: 'kategorie' })} /></div>
+            <div hidden={ekran !== 'analiza'}><EkranAnalizy transakcje={m.pln} konta={konta} reguly={efektywneReguly} migawki={stan?.migawki ?? []} /></div>
             <div hidden={ekran !== 'hipoteka'}><EkranHipoteki kredyt={kredyt} wroc={() => zmienEkran('plan')} edytuj={() => otworz('kredyt')} /></div>
             <div hidden={ekran !== 'plan'} className="ekran-planu-siatka">
               <PrzyciskHipoteki kredyt={kredyt} otworz={() => zmienEkran('hipoteka')} />
               <AlokacjaWidok transakcje={m.pln} konta={konta} miesiac={miesiac} kredyt={kredyt} otworzRytual={() => otworz('rytual')} />
               <div className="plan-para-modulow">
                 <PortfelMajatku />
-                <ScenariuszKapitalu key={miesiac} kapital={kapital.netto} wplywy={poprzedniPelny?.wplywy ?? 0} koszty={Math.abs(poprzedniPelny?.wydatki ?? 0)} />
               </div>
             </div>
           </>

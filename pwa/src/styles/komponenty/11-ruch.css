@@ -1,0 +1,32 @@
+/* Panele: natywny dialog zachowuje fokus i top layer aż do końca wyjścia. */
+.wybor-dialog {
+  opacity:0;
+  transform:translateY(var(--ruch-panel-y)) scale(var(--ruch-panel-skala));
+  transform-origin:center;
+  transition:opacity var(--t-panel) var(--ease),transform var(--t-panel) var(--ease),display var(--t-panel) allow-discrete,overlay var(--t-panel) allow-discrete;
+}
+.wybor-dialog[open] { opacity:1; transform:translateY(0) scale(1); }
+.wybor-dialog::backdrop { opacity:0; transition:opacity var(--t-panel) var(--ease),display var(--t-panel) allow-discrete,overlay var(--t-panel) allow-discrete; }
+.wybor-dialog[open]::backdrop { opacity:1; }
+@starting-style {
+  .wybor-dialog[open] { opacity:0; transform:translateY(var(--ruch-panel-y)) scale(var(--ruch-panel-skala)); }
+  .wybor-dialog[open]::backdrop { opacity:0; }
+}
+/* Wskaźnik przechodzi między opcjami, treść przycisków pozostaje nieruchoma. */
+.przelacznik { position:relative; isolation:isolate; }
+.segment-wskaznik { position:absolute; left:var(--s1); top:var(--s1); bottom:var(--s1); z-index:0; pointer-events:none; border-radius:calc(var(--r-pole) - var(--s1)); background:var(--powierzchnia); box-shadow:inset 0 0 0 1px var(--linia),var(--cien-karty); transition:transform var(--t-segment) var(--ease); }
+.przelacznik:has(> .segment-wskaznik) > button { position:relative; z-index:1; }
+.przelacznik:has(> .segment-wskaznik) > button.aktywny { background:transparent; box-shadow:none; }
+/* Rozwinięcie ma rzeczywistą wysokość treści, bez limitu max-height. */
+.rozwiniecie { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden; transition:grid-template-rows var(--t-panel) var(--ease),opacity var(--t-panel) var(--ease),visibility var(--t-panel) allow-discrete; }
+.rozwiniecie[data-otwarte=true] { grid-template-rows:1fr; opacity:1; visibility:visible; }
+.rozwiniecie-wnetrze { min-height:0; overflow:hidden; }
+.kategoria-strzalka { display:inline-block; transform:rotate(0); transition:transform var(--t-panel) var(--ease); }
+button[aria-expanded=true] .kategoria-strzalka { transform:rotate(90deg); }
+/* Klawiatura: natychmiastowa reakcja, bez przesunięć i opóźniania fokusu. */
+[data-bez-ruchu=true], [data-bez-ruchu=true] > .segment-wskaznik, .wybor-dialog[data-bez-ruchu=true]::backdrop { transition:none; }
+.kafelek-kategorie:has(.rozwiniecie[data-bez-ruchu=true]) .kategoria-strzalka, .panel:has(.rozwiniecie[data-bez-ruchu=true]) .kategoria-strzalka { transition:none; }
+@media (prefers-reduced-motion:reduce) {
+  .wybor-dialog, .wybor-dialog[open] { transform:none; }
+  .segment-wskaznik, .rozwiniecie, .kategoria-strzalka, .wybor-dialog, .wybor-dialog::backdrop { transition:none !important; }
+}

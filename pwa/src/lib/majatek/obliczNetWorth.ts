@@ -12,10 +12,13 @@ export type PodsumowanieNetWorth = {
   dlugHipoteczny: number;
   /** Kapitał własny zgromadzony w nieruchomości (Equity). */
   kapitalNieruchomosci: number;
+  /** Ile kont w walutach obcych pominięto (nie wyceniamy walut, więc nie dodajemy ich do złotówek). */
+  kontaWObcejWalucie: number;
 };
 
 export function obliczNetWorth(konta: Konto[], kredyt: ParametryKredytu): PodsumowanieNetWorth {
-  const plynneAktywa = konta.reduce((suma, k) => suma + (k.saldo || 0), 0);
+  const wPln = konta.filter((k) => k.waluta === 'PLN');
+  const plynneAktywa = wPln.reduce((suma, k) => suma + (k.saldo || 0), 0);
   const dlugHipoteczny = Math.max(0, kredyt.pozostalyKapital);
   const wartoscNieruchomosci = Math.max(0, kredyt.wartoscNieruchomosci);
   const kapitalNieruchomosci = Math.max(0, wartoscNieruchomosci - dlugHipoteczny);
@@ -27,5 +30,6 @@ export function obliczNetWorth(konta: Konto[], kredyt: ParametryKredytu): Podsum
     wartoscNieruchomosci,
     dlugHipoteczny,
     kapitalNieruchomosci,
+    kontaWObcejWalucie: konta.length - wPln.length,
   };
 }

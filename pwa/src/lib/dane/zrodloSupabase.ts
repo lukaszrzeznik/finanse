@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { doBudzetu } from './doBudzetu.ts';
 import { doKonta } from './doKonta.ts';
+import { doMigawki } from './doMigawki.ts';
 import { doPozycjiRecznej } from './doPozycjiRecznej.ts';
 import { doTransakcji } from './doTransakcji.ts';
 import type { Zrodlo } from './typy.ts';
@@ -36,6 +37,10 @@ export const zrodloSupabase = (db: SupabaseClient): Zrodlo => ({
     const { data, error } = await db.from('budzety_kategorii').select('*');
     if (error) throw new Error(error.message);
     return zbierz(data, doBudzetu);
+  },
+  async migawki() {
+    const { data, error } = await db.from('migawki_sald').select('*').order('dzien').limit(5000);
+    return error ? [] : zbierz(data, doMigawki);
   },
   async ustawBudzet(kategoria, limit) {
     const { error } = limit === null

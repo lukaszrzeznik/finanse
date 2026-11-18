@@ -26,8 +26,8 @@ export function WykresOkresow({ seria }: { seria: PunktSerii[] }) {
         })}
       </svg>
       <div className="legenda"><span><i className="znacznik-wplywy" />Wpływy</span><span><i className="znacznik-wydatki" />Wydatki</span></div>
-      <table className="sr-only"><caption>Wpływy i wydatki w kolejnych okresach</caption><thead><tr><th>Okres</th><th>Wpływy</th><th>Wydatki</th></tr></thead>
-        <tbody>{seria.map((p) => <tr key={p.okres.od}><th scope="row">{p.etykieta}</th><td>{kwota(p.wplywy)}</td><td>{kwota(p.wydatki)}</td></tr>)}</tbody></table>
+      <div className="sr-only">      <table><caption>Wpływy i wydatki w kolejnych okresach</caption><thead><tr><th>Okres</th><th>Wpływy</th><th>Wydatki</th></tr></thead>
+        <tbody>{seria.map((p) => <tr key={p.okres.od}><th scope="row">{p.etykieta}</th><td>{kwota(p.wplywy)}</td><td>{kwota(p.wydatki)}</td></tr>)}</tbody></table></div>
     </>
   );
 }

@@ -1,4 +1,5 @@
 // Formularz budżetu kategorii. Walidacja w lib/budzety/zSzkicuBudzetu.ts.
+import { kafelekKategorii } from '../lib/kategorie/kafelekKategorii.ts';
 import { Wybor } from './Wybor.tsx';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { limitTekst } from '../lib/budzety/limitTekst.ts';
@@ -35,7 +36,7 @@ export function FormularzBudzetu({ poczatkowa, kategorie, budzety, zapisz, zamkn
   return (
     <form className="formularz" onSubmit={wyslij} noValidate>
       <h2>Budżet miesięczny</h2>
-      <Wybor etykieta="Kategoria" wartosc={kategoria} zmien={(id)=>{setKategoria(id);setLimit(limitTekst(budzety,id));}} opcje={kategorie.map(k=>[k.id,k.nazwa])}/>
+      <Wybor etykieta="Kategoria" wartosc={kategoria} zmien={(id)=>{setKategoria(id);setLimit(limitTekst(budzety,id));}} opcje={kategorie.map(k=>[k.id,k.nazwa])} kafelek={kafelekKategorii(kategorie)}/>
       <label className="kwota-etykieta">
         <span className="cichy">Limit na miesiąc (zł)</span>
         <input ref={pole} className="kwota-pole liczby" inputMode="decimal" autoComplete="off" placeholder="0" value={limit} onChange={(e) => setLimit(e.target.value)} aria-label="Limit miesięczny w złotych" />

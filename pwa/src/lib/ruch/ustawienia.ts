@@ -11,3 +11,5 @@ export const PROG_ZAMKNIECIA_PX = 140;
 export const DROGA_TLA_PX = 320;
 export const WSP_RZUTU = 0.25;
 export const ZMIANA_MIESIACA = { duration: 0.18, ease: [0.23, 1, 0.32, 1] } as const;
+/** Przesuwanie kafelka w trybie edycji Startu: płynne przejście na nowe miejsce i krótkie podświetlenie. */
+export const SPREZYNA_PRZESUWANIA = { type: 'spring', bounce: 0.06, duration: 0.42 } as const;

@@ -32,7 +32,8 @@ test('kategorie domyślne: sprzedawcy z prawdziwych danych trafiają do właści
   assert.equal(k('Bar mleczny Pod Lipą'), 'restauracje');
   assert.equal(k('Media Expert Rzeszów'), 'elektronika');
   assert.equal(karta('RUBIN CLUB'), 'rozrywka');
-  assert.equal(k('Jan Kowalski', 'Przelew na telefon'), 'inne');
+  assert.equal(k('Jan Kowalski', 'Przelew na telefon'), 'osoby');
+  assert.equal(k('Jan Kowalski', 'za coś nieznanego'), 'inne');
 });
 
 test('kategorie okresu: wszystkie kategorie z sumą, udziałem i zmianą względem poprzedniego okresu', () => {

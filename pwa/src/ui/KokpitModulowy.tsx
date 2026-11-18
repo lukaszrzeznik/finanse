@@ -111,8 +111,6 @@ export function KokpitModulowy({
 
   return (
     <div className="kokpit-modulowy">
-      <PasekAkcjiStartu edycja={edycja} przelacz={() => ustawEdycje(!edycja)} rytual={widoczne.includes('runway') ? otworzRytual : undefined} wlasny={otworzDostosuj} />
-
       <div className={edycja ? "kokpit-siatka kokpit-siatka-edycja" : "kokpit-siatka"}>
         {widoczne.map((id, i) => {
           const zawartosc = (() => {
@@ -184,7 +182,10 @@ export function KokpitModulowy({
 
           if (id === 'rachunki') return <KafelekRachunki key={id} konta={konta} wybrane={wybraneKonto} wybierz={wybierzKonto} />;
 
-          if (id === 'platnosci') return <KafelekPlatnosci key={id} wkrotce={wkrotce} cykliczne={wszystkieCykliczne} />;
+          if (id === 'platnosci') {
+            if (!edycja && wkrotce.length === 0) return null;
+            return <KafelekPlatnosci key={id} wkrotce={wkrotce} cykliczne={wszystkieCykliczne} />;
+          }
 
           if (id === 'transakcje') return <KafelekTransakcje key={id} ostatnie={ostatnie} konta={konta} otworz={otworzTransakcje} wszystkie={przejdzDoTransakcji} />;
 
@@ -212,6 +213,8 @@ export function KokpitModulowy({
       </div>
 
       {edycja && <UkryteKafelki ukryte={ukryte} nazwa={nazwa} dodaj={(id) => zmienKonfiguracje(przelaczKafelek(konfiguracja, id, true))} />}
+
+      <PasekAkcjiStartu edycja={edycja} przelacz={() => ustawEdycje(!edycja)} rytual={widoczne.includes('runway') ? otworzRytual : undefined} wlasny={otworzDostosuj} />
     </div>
   );
 }

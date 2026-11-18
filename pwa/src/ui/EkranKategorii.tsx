@@ -5,17 +5,23 @@ type Props = {
   rozstrzygniecia: Rozstrzygniecia;
   kategorie: DefinicjaKategorii[];
   wybierz: (klucz: string, kategoria: string) => void;
+  /** Zapisuje kilka decyzji naraz jedną zmianą ustawień. */
+  wybierzWiele: (pary: { klucz: string; kategoria: string }[]) => void;
   edytujKategorie: () => void;
 };
 
 /** Zakładka Kategorie: aplikacja uczy się wyłącznie z Twoich decyzji; tu rozstrzygasz sprzedawców, których nie rozpoznaje, i poprawiasz to, co ustaliła sama. */
-export function EkranKategorii({ rozstrzygniecia, kategorie, wybierz, edytujKategorie }: Props) {
+export function EkranKategorii({ rozstrzygniecia, kategorie, wybierz, wybierzWiele, edytujKategorie }: Props) {
   const { nieznane, auto } = rozstrzygniecia;
+  const podpowiedzi = nieznane.flatMap((g) => (g.kategoria ? [{ klucz: g.klucz, kategoria: g.kategoria }] : []));
   return (
     <>
       <section className="panel" aria-label="Do rozstrzygnięcia">
         <h2>Do rozstrzygnięcia ({nieznane.length})</h2>
         <p className="cichy">Wybierz kategorię raz, a aplikacja zapamięta sprzedawcę, zastosuje to do wszystkich jego wydatków (także dawnych) i podpowie podobnych. „Inne” też jest decyzją: sprzedawca przestanie tu wracać.</p>
+        {podpowiedzi.length > 0 && (
+          <button type="button" className="glowny przyjmij-wszystkie" onClick={() => wybierzWiele(podpowiedzi)}>Przyjmij wszystkie podpowiedzi ({podpowiedzi.length})</button>
+        )}
         {nieznane.length === 0 ? (
           <div className="pusty-stan"><b>Wszystko ma kategorię</b><small>Nowe, nieznane wydatki pojawią się tutaj po synchronizacji z bankiem.</small></div>
         ) : (

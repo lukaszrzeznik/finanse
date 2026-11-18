@@ -1,3 +1,4 @@
+import { Rozwiniecie } from './Rozwiniecie.tsx';
 import { useState } from 'react';
 import { kwota } from '../lib/format/kwota.ts';
 import type { IdGrupy } from '../lib/kategorie/typy.ts';
@@ -9,6 +10,7 @@ type Props = { grupy: WierszGrupy<WierszKategoriiOkresu>[]; etykietaOkresu: stri
 
 /** Szeroki pogląd wydatków okresu według grup głównych ze zmianą względem poprzedniego okresu; grupa rozwija się do podkategorii (transakcje kategorii otwierasz ze Startu, gdzie okres to wybrany miesiąc). */
 export function WydatkiWgKategorii({ grupy, etykietaOkresu }: Props) {
+  const [bezRuchu, ustawBezRuchu] = useState(false);
   const [otwarte, ustawOtwarte] = useState<IdGrupy[]>([]);
   const przelacz = (id: IdGrupy) => ustawOtwarte((o) => (o.includes(id) ? o.filter((x) => x !== id) : [...o, id]));
   const razem = grupy.reduce((s, g) => s + g.suma, 0);
@@ -24,13 +26,13 @@ export function WydatkiWgKategorii({ grupy, etykietaOkresu }: Props) {
             const rozwinieta = otwarte.includes(g.grupa);
             return (
               <li key={g.grupa}>
-                <button type="button" className="kat-okresu-wiersz" aria-expanded={rozwinieta} onClick={() => przelacz(g.grupa)}>
-                  <span className="kat-okresu-nazwa">{g.nazwa} <span className="kategoria-strzalka" aria-hidden="true">{rozwinieta ? '▾' : '▸'}</span></span>
+                <button type="button" className="kat-okresu-wiersz" aria-expanded={rozwinieta} onClick={(e) => { ustawBezRuchu(e.detail === 0); przelacz(g.grupa); }}>
+                  <span className="kat-okresu-nazwa">{g.nazwa} <span className="kategoria-strzalka" aria-hidden="true">▸</span></span>
                   <span className="kwota liczby">{kwota(g.suma)}</span>
                   <span className="kat-okresu-pasek" aria-hidden="true"><i style={{ width: `${g.suma > 0 ? Math.max(2, Math.round(g.udzial * 100)) : 0}%` }} /></span>
                   <span className="kat-okresu-meta"><small className="cichy">{Math.round(g.udzial * 100)}%</small><OdznakaZmiany wartosc={g.procent} etykieta="" zlyWzrost /></span>
                 </button>
-                {rozwinieta && (
+                <Rozwiniecie otwarte={rozwinieta} bezRuchu={bezRuchu}>
                   <ul className="podkategorie">
                     {g.pozycje.map((p) => (
                       <li key={p.kategoria} className="kat-okresu-wiersz podkategoria">
@@ -40,7 +42,7 @@ export function WydatkiWgKategorii({ grupy, etykietaOkresu }: Props) {
                       </li>
                     ))}
                   </ul>
-                )}
+                </Rozwiniecie>
               </li>
             );
           })}

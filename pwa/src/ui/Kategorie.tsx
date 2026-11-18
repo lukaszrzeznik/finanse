@@ -1,10 +1,8 @@
 // Wydatki według kategorii + budżety. Odcienie z tokenów CSS (--krycie-N); klik w wiersz edytuje budżet kategorii.
-import { motion } from 'motion/react';
 import { opisBudzetu } from '../lib/budzety/opisBudzetu.ts';
 import type { WierszBudzetu } from '../lib/budzety/typy.ts';
 import { kwota } from '../lib/format/kwota.ts';
 import type { IdKategorii } from '../lib/kategorie/typy.ts';
-import { SPREZYNA_KRESKI } from '../lib/ruch/ustawienia.ts';
 import { PasekBudzetu } from './PasekBudzetu.tsx';
 
 type Props = { wiersze: WierszBudzetu[]; tempo: number; edytuj: (kategoria: IdKategorii | null) => void };
@@ -15,7 +13,7 @@ export function Kategorie({ wiersze, tempo, edytuj }: Props) {
       <h3 className="dzien">Wydatki wg kategorii</h3>
       {wiersze.some((w) => w.udzial > 0) && (
         <div className="kreska" role="img" aria-label={wiersze.filter((w) => w.udzial > 0).map((w) => `${w.nazwa} ${Math.round(w.udzial * 100)}%`).join(', ')}>
-          {wiersze.filter((w) => w.udzial > 0).map((w) => <motion.i key={w.kategoria} layout style={{ flexGrow: w.udzial }} transition={SPREZYNA_KRESKI} />)}
+          {wiersze.filter((w) => w.udzial > 0).map((w) => <i key={w.kategoria} style={{ flexGrow: w.udzial }} />)}
         </div>
       )}
       <ul className="grupa">

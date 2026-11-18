@@ -1,0 +1,20 @@
+{
+  "name": "finanse-serwis",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Serwis na VPS: codzienne migawki sald, odtworzenie historii z transakcji i szyfrowana kopia zapasowa danych aplikacji finanse",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/index.ts"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1"
+  }
+}

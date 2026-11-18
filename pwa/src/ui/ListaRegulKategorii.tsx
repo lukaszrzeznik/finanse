@@ -1,3 +1,4 @@
+import { kafelekKategorii } from '../lib/kategorie/kafelekKategorii.ts';
 import type { Transakcja } from '../lib/dane/typy.ts';
 import { liczTransakcjeReguly } from '../lib/kategorie/liczTransakcjeReguly.ts';
 import type { DefinicjaKategorii, Regula } from '../lib/kategorie/typy.ts';
@@ -25,7 +26,7 @@ export function ListaRegulKategorii({ reguly, kategorie, transakcje, zmien, usun
             return (
               <li key={r.kontrahent} className="regula-wiersz">
                 <span className="opis"><b>{r.kontrahent}</b><small className="cichy">{ile} {ile === 1 ? 'transakcja' : 'transakcji'}</small></span>
-                <Wybor etykieta={`Kategoria dla ${r.kontrahent}`} wartosc={r.kategoria} zmien={(id) => zmien(r.kontrahent, id)} opcje={kategorie.map((k): [string, string] => [k.id, k.nazwa])} />
+                <Wybor etykieta={`Kategoria dla ${r.kontrahent}`} wartosc={r.kategoria} zmien={(id) => zmien(r.kontrahent, id)} opcje={kategorie.map((k): [string, string] => [k.id, k.nazwa])} kafelek={kafelekKategorii(kategorie)} />
                 <button type="button" className="link drobny" onClick={() => usun(r.kontrahent)} aria-label={`Usuń regułę ${r.kontrahent}`}>Usuń</button>
               </li>
             );

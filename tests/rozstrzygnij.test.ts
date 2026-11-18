@@ -86,3 +86,51 @@ test('sprzedawca, którego część wydatków łapie słowo kluczowe, nie dostaj
   const wynik = rozstrzygnij(dane, konta, KATEGORIE_DOMYSLNE, reguly);
   assert.equal(wynik.auto.length, 0);
 });
+
+/** Jak u użytkownika: kategorie domyślne plus własne bez słów kluczowych (decyduje wiedza o sprzedawcach, nie słowa). */
+const wszystkie = [...KATEGORIE_DOMYSLNE.filter((k) => k.id !== 'osoby' && k.id !== 'sauna-i-wellness'), { id: 'sauna-i-wellness', nazwa: 'Sauna i wellness', slowa: [] }, { id: 'osoby', nazwa: 'Przelewy do osób', slowa: [] }];
+const podpowiedz = (tr: Transakcja, kategorie = wszystkie) => rozstrzygnij([tr], konta, kategorie, []).nieznane.find((g) => g.kategoria !== null);
+
+test('wiedza o sprzedawcach: nieznany sprzedawca dostaje PODPOWIEDŹ z powodem, ale nic nie jest zapisane ani zastosowane samo', () => {
+  const tr = karta('CHOCHOLOWSKIE TERMY SP', 'CHOCHOLOW');
+  const wynik = rozstrzygnij([tr], konta, wszystkie, []);
+  assert.equal(wynik.nieznane[0]?.kategoria, 'sauna-i-wellness');
+  assert.match(wynik.nieznane[0]?.powod ?? '', /termy/);
+  assert.deepEqual(wynik.auto, []);
+  assert.deepEqual(wynik.reguly, []);
+  assert.equal(kategoria(tr, wszystkie, []), 'inne');
+});
+
+test('wiedza o sprzedawcach: kategorii spoza ustawień użytkownika nie podpowiada', () => {
+  const bezWellness = wszystkie.filter((k) => k.id !== 'sauna-i-wellness');
+  assert.equal(podpowiedz(karta('CHOCHOLOWSKIE TERMY SP', 'CHOCHOLOW'), bezWellness), undefined);
+});
+
+test('wiedza o sprzedawcach: reguła użytkownika (także „Inne”) wyłącza podpowiedź', () => {
+  const tr = karta('HELIOS S.A. 02', 'RZESZOW');
+  assert.ok(podpowiedz(tr));
+  assert.equal(rozstrzygnij([tr], konta, wszystkie, [{ kontrahent: kluczSprzedawcy(tr), kategoria: 'inne' }]).nieznane.length, 0);
+});
+
+test('wiedza o sprzedawcach: przelew BLIK na telefon do osoby to „Przelewy do osób”', () => {
+  assert.equal(podpowiedz(t('Dominik', 'Przelew BLIK na telefon', -135))?.kategoria, 'osoby');
+});
+
+test('wiedza o sprzedawcach: krótkie słowa pasują tylko jako cały wyraz (SPAR to nie SPA, KFC to nie KFCX)', () => {
+  assert.equal(podpowiedz(karta('SPAR EXPRESS 1234', 'RZESZOW')), undefined);
+  assert.equal(podpowiedz(karta('GOLDEN SPA', 'RZESZOW'))?.kategoria, 'sauna-i-wellness');
+});
+
+test('wiedza o sprzedawcach: niewiadome zostają bez podpowiedzi (do ręcznej decyzji)', () => {
+  const wynik = rozstrzygnij([karta('ZUPEŁNIE NIEZNANY PUNKT 12', 'RZESZOW')], konta, wszystkie, []);
+  assert.equal(wynik.nieznane.length, 1);
+  assert.equal(wynik.nieznane[0]?.kategoria, null);
+});
+
+test('dodajReguly: wiele decyzji naraz, późniejsza dla tego samego sprzedawcy zastępuje wcześniejszą', async () => {
+  const { dodajReguly } = await import('../pwa/src/lib/kategorie/dodajReguly.ts');
+  const wynik = dodajReguly([{ kontrahent: 'stary', kategoria: 'dom' }], [{ klucz: 'Helios', kategoria: 'rozrywka' }, { klucz: 'dominik', kategoria: 'osoby' }, { klucz: 'helios', kategoria: 'zakupy' }]);
+  assert.equal(wynik.length, 3);
+  assert.equal(wynik.find((r) => r.kontrahent === 'helios')?.kategoria, 'zakupy');
+  assert.ok(wynik.some((r) => r.kontrahent === 'stary'));
+});

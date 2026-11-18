@@ -14,3 +14,5 @@ export type WierszKola = { klucz: string; nazwa: string; suma: number; udzial: n
 export type GrupaSprzedawcy = { klucz: string; etykieta: string; ile: number; suma: number; kategoria: IdKategorii | null; powod: string };
 /** `auto`: kategorie ustalone samodzielnie (pewne), `nieznane`: do ręcznego rozstrzygnięcia, `reguly`: reguły z `auto` gotowe do użycia obok reguł użytkownika. */
 export type Rozstrzygniecia = { auto: GrupaSprzedawcy[]; nieznane: GrupaSprzedawcy[]; reguly: Regula[] };
+/** Wygląd kategorii w wyborze: znak (ikona) i numer koloru 1..8 (null = neutralny). */
+export type KafelekKategorii = { znak: string; kolor: number | null };

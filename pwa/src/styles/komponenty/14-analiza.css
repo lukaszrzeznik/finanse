@@ -1,0 +1,88 @@
+/* Analiza: układ kart i zwarte zestawienie. Telefon: jedna kolumna, wskaźniki 2x2. Szeroki ekran: dwie kolumny. */
+.naglowek-sumy { display:flex; align-items:baseline; justify-content:space-between; gap:var(--s3); }
+.naglowek-sumy b { flex:none; font-size:var(--f-baza); }
+.panel .drobny { font-size:var(--f-mala); margin-top:var(--s1); }
+.kierunek-okresow .werdykt { margin:var(--s1) 0 0; }
+.kierunek-okresow .wykres-miesiecy { max-width:520px; margin-inline:auto; }
+
+@media (max-width:767px) {
+  .zestawienie-lista { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s2); }
+  .zestawienie-wiersz { display:flex; flex-direction:column; gap:var(--s1); min-width:0; padding:var(--s3); border-radius:var(--r-pole); background:var(--karta2); }
+  .zestawienie-wiersz + .zestawienie-wiersz { border-top:0; }
+  .zestawienie-wiersz > span:first-child { font-size:var(--f-drobna); color:var(--cichy); }
+  .zestawienie-wiersz b { text-align:left; font-size:var(--f-duza); letter-spacing:-.03em; overflow-wrap:anywhere; }
+  .zestawienie-wiersz small { overflow-wrap:anywhere; }
+  .zestawienie-wiersz .zmiany-komorka { justify-content:flex-start; }
+}
+
+/* Telefon: kolumny znikają, karty układa kolejność (kategorie, odbiorcy, źródła, kierunek, zmiany, historia). */
+.analiza-siatka { display:flex; flex-direction:column; }
+.analiza-kolumna { display:contents; }
+.pole-kategorie { order:1; } .pole-odbiorcy { order:2; } .pole-zrodla { order:3; } .pole-kierunek { order:4; } .pole-zmiany { order:5; } .pole-historia { order:6; }
+
+@media (min-width:900px) {
+  .analiza-siatka { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:var(--s5); padding:0 var(--s5); align-items:start; }
+  .analiza-kolumna { display:flex; flex-direction:column; gap:var(--s5); min-width:0; }
+  .analiza-pole > .panel { margin:0; }
+  .analiza-pole:empty { display:none; }
+}
+
+/* Karty kont w kafelku Start: bez dodatkowego odstępu bocznego (kafelek ma własny). */
+.kafelek-kokpitu .konta { padding:0; }
+
+.rozwin-liste { width:100%; justify-content:center; margin-top:var(--s2); border-top:1px solid var(--linia); border-radius:0; }
+
+/* Lista transakcji: ikona kategorii z miękką poświatą w kolorze kategorii, suma dnia przy nagłówku. */
+.dzien-suma { font-size:var(--f-drobna); font-weight:600; letter-spacing:0; text-transform:none; color:var(--cichy); }
+.awatar { font-size:18px; line-height:1; }
+.awatar[class*="awatar-kat-"] { box-shadow:0 0 0 1px color-mix(in srgb,var(--awatar-kolor) 30%,transparent), 0 0 16px color-mix(in srgb,var(--awatar-kolor) 38%,transparent); }
+.awatar-kat-1 { --awatar-kolor:var(--kat-1); } .awatar-kat-2 { --awatar-kolor:var(--kat-2); } .awatar-kat-3 { --awatar-kolor:var(--kat-3); } .awatar-kat-4 { --awatar-kolor:var(--kat-4); }
+.awatar-kat-5 { --awatar-kolor:var(--kat-5); } .awatar-kat-6 { --awatar-kolor:var(--kat-6); } .awatar-kat-7 { --awatar-kolor:var(--kat-7); } .awatar-kat-8 { --awatar-kolor:var(--kat-8); }
+
+.przyjmij-wszystkie { width:100%; margin:var(--s3) 0; }
+
+/* Kafelek Kategorie: lista grup pod wykresem. Nazwa i kwota, pod spodem pasek udziału (względem największej grupy) i procent. */
+.kategoria-grupa { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; grid-template-areas:"kropka nazwa kwota strzalka" ". pasek procent strzalka"; align-items:center; column-gap:var(--s3); row-gap:var(--s1); padding:var(--s3) var(--s2); border-radius:var(--r-pole); }
+.kategoria-grupa > .kropka-kategorii { grid-area:kropka; width:12px; height:12px; }
+.kategoria-grupa > .kategoria-nazwa { grid-area:nazwa; font-weight:500; overflow-wrap:anywhere; }
+.kategoria-grupa > .kategoria-kwota { grid-area:kwota; font-weight:600; letter-spacing:-.02em; }
+.kategoria-grupa > .kategoria-pasek { grid-area:pasek; }
+.kategoria-grupa > .kategoria-procent { grid-area:procent; text-align:right; font-variant-numeric:tabular-nums; }
+.kategoria-grupa > .kategoria-strzalka { grid-area:strzalka; align-self:center; }
+.kategoria-pasek { height:6px; border-radius:var(--r-pigulka); background:color-mix(in srgb,var(--tekst) 8%,transparent); overflow:hidden; }
+.kategoria-pasek i { display:block; height:100%; border-radius:inherit; }
+.kategoria-pasek.kat-1 i { background:var(--kat-1); } .kategoria-pasek.kat-2 i { background:var(--kat-2); } .kategoria-pasek.kat-3 i { background:var(--kat-3); } .kategoria-pasek.kat-4 i { background:var(--kat-4); }
+.kategoria-pasek.kat-5 i { background:var(--kat-5); } .kategoria-pasek.kat-6 i { background:var(--kat-6); } .kategoria-pasek.kat-7 i { background:var(--kat-7); } .kategoria-pasek.kat-8 i { background:var(--kat-8); }
+.kategoria-grupa[aria-expanded=true] { background:var(--karta2); }
+
+/* Telefon: cały kafelek Kategorie ma się zmieścić na jednym ekranie: mniejszy wykres i jednowierszowe pozycje z cienkim paskiem pod spodem. */
+@media (max-width:599px) {
+  .kafelek-kategorie { padding-block:var(--s3); }
+  .kafelek-kategorie .kategorie-uklad { gap:var(--s2); }
+  .kafelek-kategorie .kolo-wykres { width:min(148px,42vw); }
+  .kategoria-grupa { grid-template-columns:auto minmax(0,1fr) auto auto auto; grid-template-areas:"kropka nazwa kwota procent strzalka" ". pasek pasek pasek strzalka"; column-gap:var(--s2); row-gap:2px; padding:var(--s2); min-height:0; }
+  .kategoria-grupa > .kropka-kategorii { width:10px; height:10px; }
+  .kategoria-grupa > .kategoria-nazwa { font-size:var(--f-drobna); line-height:1.2; }
+  .kategoria-grupa > .kategoria-kwota { font-size:var(--f-drobna); white-space:nowrap; }
+  .kategoria-grupa > .kategoria-procent { min-width:3ch; font-size:var(--f-mala); }
+  .kategoria-grupa .kategoria-pasek { height:4px; }
+  .kategoria-wiersz.podkategoria { padding-block:var(--s1); min-height:0; }
+}
+
+/* Telefon: konta jako zwarte wiersze (nazwa po lewej, saldo po prawej) zamiast wysokich kart. */
+@media (max-width:767px) {
+  .kafelek-rachunki { padding-block:var(--s3); }
+  .kafelek-rachunki .konta { grid-template-columns:minmax(0,1fr); gap:var(--s1); margin-top:var(--s2); }
+  .kafelek-rachunki .konto { display:flex; align-items:center; justify-content:space-between; gap:var(--s3); padding:var(--s2) var(--s3); min-height:var(--dotyk); border-radius:var(--r-pole); }
+  .kafelek-rachunki .konto-nazwa { flex:1; min-width:0; font-size:var(--f-drobna); }
+  .kafelek-rachunki .konto strong { flex:none; font-size:var(--f-baza); }
+}
+
+/* Przesunięty kafelek w edycji Startu: krótki pierścień akcentu, który gaśnie (przy ograniczonym ruchu bez zaniku, samo podświetlenie). */
+.ramka-edycji.przesunieta { animation:przesuniecie-kafelka .9s ease-out; }
+@keyframes przesuniecie-kafelka {
+  0% { box-shadow:0 0 0 3px var(--akcent); }
+  100% { box-shadow:0 0 0 3px transparent; }
+}
+.ramka-edycji-narzedzia button { transition:transform var(--t-press) var(--ease), background var(--t-press) var(--ease); }
+.ramka-edycji-narzedzia button:not(:disabled):active { transform:scale(.92); }

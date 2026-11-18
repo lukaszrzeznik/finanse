@@ -27,7 +27,7 @@
 .wybor-pole { display:flex; align-items:center; justify-content:space-between; gap:var(--s3); min-height:var(--dotyk); width:100%; min-width:0; border:1px solid var(--linia); background:var(--karta); color:var(--tekst); border-radius:var(--r-pole); padding:var(--s3) var(--s4); }
 .wybor-pole > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .wybor-pole svg { flex:none; width:var(--s5); height:var(--s5); color:var(--cichy); }
-.filtry-wybor > .wybor-pole:last-child { grid-column:1/-1; }
+.wybor-pole.aktywny { border-color:var(--akcent); background:color-mix(in srgb,var(--akcent) 12%,var(--karta)); color:var(--akcent-tekst); font-weight:600; }
 .wybor-dialog { position:fixed; inset:auto 0 var(--s4); margin-inline:auto; width:calc(100% - var(--s6)); max-width:var(--szer-ekranu); max-height:80dvh; padding:0; color:var(--tekst); border:1px solid var(--linia); border-radius:var(--r-szuflada); overflow:hidden; }
 .wybor-dialog::backdrop { background:var(--zaslona); }
 .wybor-zawartosc { padding:var(--s4); background:color-mix(in srgb,var(--karta) 76%,transparent); }
@@ -260,3 +260,9 @@
 .preset-wplyw { padding:6px 14px; border-radius:var(--r-pigulka); background:rgba(var(--swiatlo),.06); border:1px solid var(--linia); font-size:var(--f-drobna); color:var(--tekst); font-weight:600; }
 .preset-wplyw.aktywny { background:var(--akcent); color:var(--na-akcencie); border-color:var(--akcent); }
 .wplyw-reczny { display:flex; align-items:center; gap:var(--s2); max-width:220px; }
+/* Wybór w siatce kafelków (kategorie): ikona w kolorze kategorii nad nazwą. */
+.wybor-opcje.kafelki { grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:var(--s2); }
+.kafelki .wybor-opcja { position:relative; flex-direction:column; justify-content:flex-start; gap:var(--s2); padding:var(--s2); min-height:0; text-align:center; font-size:var(--f-mala); line-height:1.2; border:1px solid var(--linia); background:var(--karta2); }
+.kafelki .wybor-opcja.zaznaczona { border-color:var(--akcent); }
+.kafelek-ikona { display:grid; place-items:center; width:36px; height:36px; border-radius:var(--r-kolo); background:var(--karta); font-size:18px; line-height:1; }
+.kafelki .wybor-znacznik { position:absolute; top:var(--s1); right:var(--s2); width:auto; }

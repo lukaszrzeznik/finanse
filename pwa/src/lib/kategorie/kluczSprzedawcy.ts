@@ -40,3 +40,6 @@ export function etykietaSprzedawcy(t: Pick<Transakcja, 'kontrahent' | 'opis'>): 
 
 /** Miasto z opłaty kartą (znormalizowane) albo pusty tekst. Służy do odsiewania nazw miejscowości z uczenia się. */
 export const miastoZKarty = (opis: string): string => normalizuj(rozbijKarte(opis)?.miasto ?? '');
+
+/** Miasto z opłaty kartą w oryginalnej pisowni albo pusty tekst. */
+export const miastoKarty = (opis: string): string => rozbijKarte(opis)?.miasto.trim() ?? '';

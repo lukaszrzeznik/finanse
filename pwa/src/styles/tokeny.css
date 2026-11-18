@@ -16,7 +16,7 @@
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
   --f-mala:12px; --f-drobna:13px; --f-tekst:15px; --f-baza:16px; --f-duza:20px; --f-tytul:34px; --f-szczegol:36px; --f-saldo:clamp(36px,12vw,52px);
   /* układ */
-  --szer-ekranu:520px; --szer-konta:184px; --dotyk:44px; --awatar:40px; --kropka:12px; --kreska-wys:10px; --dolny-zapas:96px; --fab:52px;
+  --szer-ekranu:520px; --dotyk:44px; --awatar:40px; --kropka:12px; --kreska-wys:10px; --dolny-zapas:96px; --fab:52px;
   /* ruch w CSS */
   --ease:cubic-bezier(.23,1,.32,1); --t-press:.12s; --t-zmiana:.2s;
   /* szkło */
@@ -33,7 +33,7 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-motyw=ciemny]) {
     --tlo:#F4F6F9; --karta:#FFFFFF; --karta2:#EEF1F5; --linia:#E2E6EC; --tekst:#0E1116; --cichy:#4E5768;
-    --akcent-tekst:color-mix(in srgb,var(--akcent) 35%,#000); --akcent:#2E7D14; --na-akcencie:#FFFFFF; --plus:#0F8A55; --minus:#C2412F; --ostrzezenie:#B45309;
+    --akcent-tekst:color-mix(in srgb,var(--akcent) 35%,#000); --akcent:#2E7D14; --na-akcencie:#FFFFFF; --plus:#0B7344; --minus:#C2412F; --ostrzezenie:#B45309;
     --cien:20,30,50; --szklo-gora:.72; --szklo-dol:.38; --szklo-krawedz:.9; --szklo-obrys:.55; --szklo-blask:0;
     --szklo-cien:0 10px 40px rgba(var(--cien),.16);
     --aura-1:150,220,90; --aura-2:120,170,230; --aura-3:90,200,170; --aura-moc-1:.42; --aura-moc-2:.30; --aura-moc-3:.30;
@@ -42,7 +42,7 @@
 }
 :root[data-motyw=jasny] {
     --tlo:#F4F6F9; --karta:#FFFFFF; --karta2:#EEF1F5; --linia:#E2E6EC; --tekst:#0E1116; --cichy:#4E5768;
-    --akcent-tekst:color-mix(in srgb,var(--akcent) 35%,#000); --akcent:#2E7D14; --na-akcencie:#FFFFFF; --plus:#0F8A55; --minus:#C2412F; --ostrzezenie:#B45309;
+    --akcent-tekst:color-mix(in srgb,var(--akcent) 35%,#000); --akcent:#2E7D14; --na-akcencie:#FFFFFF; --plus:#0B7344; --minus:#C2412F; --ostrzezenie:#B45309;
     --cien:20,30,50; --szklo-gora:.72; --szklo-dol:.38; --szklo-krawedz:.9; --szklo-obrys:.55; --szklo-blask:0;
     --szklo-cien:0 10px 40px rgba(var(--cien),.16);
     --aura-1:150,220,90; --aura-2:120,170,230; --aura-3:90,200,170; --aura-moc-1:.42; --aura-moc-2:.30; --aura-moc-3:.30;
@@ -75,3 +75,6 @@
   --szuflada-szer:680px; --szuflada-wys:88dvh; --probka:32px;
   --prasa:.98; --suwak-tor:4px; --suwak-kciuk:18px;
 }
+
+/* Ruch kontrolek i koszt materiału dużych paneli. */
+:root { --t-panel:.2s; --t-segment:.16s; --ruch-panel-y:8px; --ruch-panel-skala:.97; --szklo-blur-szuflada:16px; }

@@ -65,13 +65,13 @@ test('slug: bez ogonków, unikalny', () => {
 
 test('walidacja kategorii: nazwa, unikalność, limit, zachowanie id przy edycji', () => {
   assert.equal(zSzkicuKategorii('  ', '', K, null).ok, false);
-  assert.equal(zSzkicuKategorii('jedzenie', '', K, null).ok, false); // duplikat (bez względu na wielkość liter)
+  assert.equal(zSzkicuKategorii('zakupy spożywcze', '', K, null).ok, false); // duplikat (bez względu na wielkość liter)
   assert.equal(zSzkicuKategorii('x'.repeat(41), '', K, null).ok, false);
   const nowa = zSzkicuKategorii('Kot', 'karma, weterynarz', K, null);
   assert.ok(nowa.ok && nowa.kategoria.id === 'kot' && nowa.kategoria.slowa.length === 2);
   const zmiana = zSzkicuKategorii('Żywność', 'lidl', K, 'jedzenie');
   assert.ok(zmiana.ok && zmiana.kategoria.id === 'jedzenie' && zmiana.kategoria.nazwa === 'Żywność');
-  assert.equal(zSzkicuKategorii('Jedzenie', '', K, 'jedzenie').ok, true); // własna nazwa nie jest duplikatem
+  assert.equal(zSzkicuKategorii('Zakupy spożywcze', '', K, 'jedzenie').ok, true); // własna nazwa nie jest duplikatem
 });
 
 test('kategoria pojedynczej pozycji ma priorytet przed regułą kontrahenta', () => {

@@ -1,0 +1,8 @@
+/* Sterowanie układem wycentrowane; tryb edycji zachowuje opis i narzędzia. */
+.kokpit-pasek-akcji[data-edycja=false] { justify-content:center; }
+.kokpit-pasek-akcji[data-edycja=false] .kokpit-akcje-prawa { margin-inline:auto; justify-content:center; }
+/* Duże dekoracje nie potrzebują nieustannych warstw GPU. Poświata nadal jest regulowana w ustawieniach. */
+.aura { animation:none; will-change:auto; }
+/* Wypełnienie budżetu: transform zamiast zmiany geometrii co klatkę. */
+.budzet > i { width:100%; transform-origin:left center; transition:transform var(--t-zmiana) var(--ease); }
+@media (prefers-reduced-motion:reduce) { .budzet > i { transition:none !important; } }

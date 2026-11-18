@@ -11,7 +11,7 @@ const DOSTEP_DO_BAZY = [
 ];
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/node_modules/**', '.vercel/**', 'web/**', 'pwa/vite.config.ts'] },
+  { ignores: ['**/dist/**', '**/node_modules/**', '.vercel/**', 'web/**', 'pwa/vite.config.ts', 'e2e-raport/**', 'test-results/**', 'playwright-report/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -47,5 +47,5 @@ export default tseslint.config(
   },
   { files: ['**/*.{js,mjs}'], languageOptions: { globals: { process: 'readonly' } } },
   { files: ['tests/**/*.ts'], rules: { 'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }], 'max-lines-per-function': 'off' } },
-  { files: ['supabase/functions/**/*.ts'], rules: { 'no-console': 'off' } },
+  { files: ['supabase/functions/**/*.ts', 'serwis/src/**/*.ts'], rules: { 'no-console': 'off' } },
 );

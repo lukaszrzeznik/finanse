@@ -9,7 +9,7 @@ type Props = { kredyt: ParametryKredytu; otworz: () => void };
 export function PrzyciskHipoteki({ kredyt, otworz }: Props) {
   const pusty = czyPustyKredyt(kredyt);
   return (
-    <button type="button" className="przycisk-hipoteki" onClick={otworz} aria-label="Hipoteka: otwórz wyliczenia">
+    <button type="button" className="przycisk-hipoteki" onClick={otworz}>
       <span className="przycisk-hipoteki-opis">
         <b>Hipoteka</b>
         <small className="cichy">
