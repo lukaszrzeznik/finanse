@@ -1,0 +1,7 @@
+.zgraj { display:inline-flex; align-items:center; }
+.przycisk-zgraj { min-height:var(--dotyk); padding:0 var(--s3); border-radius:var(--r-pigulka); font-size:var(--f-drobna); font-weight:600; color:var(--akcent-tekst); border:1px solid var(--linia); background:transparent; }
+.przycisk-zgraj:disabled { opacity:.6; cursor:progress; }
+/* Komunikat wyniku jest zawsze w drzewie (czytnik ekranu go ogłasza), a widoczny tylko, gdy ma treść; przypięty do ekranu, żeby nie wychodził poza wąski ekran. */
+.zgraj-komunikat { position:fixed; top:calc(env(safe-area-inset-top, 0px) + 64px); right:var(--s4); left:auto; z-index:50; max-width:calc(100vw - 2 * var(--s4)); padding:var(--s2) var(--s3); border-radius:var(--r-pole); background:var(--karta); border:1px solid var(--linia); box-shadow:var(--cien-karty); font-size:var(--f-drobna); }
+.zgraj-komunikat:empty { display:none; }
+.zgraj-komunikat.blad { color:var(--minus); }

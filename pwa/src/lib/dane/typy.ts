@@ -4,7 +4,10 @@ import type { Migawka } from '../historia/typy.ts';
 import type { IdKategorii } from '../kategorie/typy.ts';
 
 export type Konto = { uid: string; nazwa: string; ibanKoniec: string; waluta: string; saldo: number; saldoData: string | null };
-export type Transakcja = { kategoriaId?: string; id: string; kontoUid: string; data: string; kwota: number; kontrahent: string; opis: string; status: string };
+/** `data` to data księgowania w banku; `dataTransakcji` (np. dzień płatności kartą) i `dataWaluty` bank podaje tylko dla części operacji. Godzin bank nie udostępnia. */
+export type Transakcja = { kategoriaId?: string; id: string; kontoUid: string; data: string; dataTransakcji?: string; dataWaluty?: string; kwota: number; kontrahent: string; opis: string; status: string };
+/** Wynik ręcznego zgrania z banku (przycisk Zgraj): liczba nowych transakcji albo opis błędu po polsku. */
+export type WynikZgrania = { ok: true; nowe: number } | { ok: false; blad: string };
 /** Źródło danych: konta bankowe, wszystkie transakcje (bank + ręczne), zapis pozycji ręcznych i budżety kategorii. */
 export type Zrodlo = {
   konta(): Promise<Konto[]>;
@@ -14,6 +17,8 @@ export type Zrodlo = {
   budzety(): Promise<Budzet[]>;
   /** Historia sald z serwisu na VPS; gdy tabeli nie ma albo serwis jeszcze nic nie zapisał, pusta lista (to nie jest błąd aplikacji). */
   migawki(): Promise<Migawka[]>;
+  /** Ręczne zgranie sald i transakcji z banku (użytkownik obecny, poza limitem odczytów w tle). */
+  zgraj(): Promise<WynikZgrania>;
   /** limit = null usuwa budżet kategorii. */
   ustawBudzet(kategoria: IdKategorii, limit: number | null): Promise<void>;
 };

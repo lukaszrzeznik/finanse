@@ -1,5 +1,5 @@
 # Konfiguracja funkcji Edge. Bez verify_jwt = false adres powrotu z banku (bank-callback) dostaje 401.
-# Autoryzacja: bank-start i bank-sync przez nagłówek x-admin-token, bank-callback przez jednorazowy state.
+# Autoryzacja: bank-start i bank-sync przez nagłówek x-admin-token, bank-callback przez jednorazowy state, zgraj przez zalogowanego użytkownika z listy dostep.
 project_id = "uhvgqxyclqqggoiilzea"
 
 [functions.bank-start]
@@ -9,6 +9,10 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.bank-sync]
+verify_jwt = false
+
+[functions.zgraj]
+# Użytkownik zalogowany w aplikacji (token Auth + lista dostep sprawdzane w funkcji): ręczne zgranie transakcji z banku.
 verify_jwt = false
 
 [functions.inteligencja]

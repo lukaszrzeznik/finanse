@@ -1,14 +1,14 @@
 // POST /functions/v1/bank-sync (nagłówek x-admin-token): pobiera salda i transakcje do bazy.
 import { poswiadczenia } from '../_shared/eb.ts';
 import { json, klientBazy, wymagajAdmina } from '../_shared/http.ts';
-import { synchronizuj, zarezerwuj } from './sync.ts';
+import { synchronizuj, zarezerwuj } from '../_shared/sync.ts';
 
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return json(405, { blad: 'Użyj POST' });
   const brak = await wymagajAdmina(req);
   if (brak !== null) return brak;
   const db = klientBazy();
-  const rezerwacja = await zarezerwuj(db);
+  const rezerwacja = await zarezerwuj(db, 'cron');
   if ('blad' in rezerwacja) return json(429, { blad: rezerwacja.blad });
   try {
     const wynik = await synchronizuj(db, poswiadczenia());

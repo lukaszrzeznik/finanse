@@ -3,11 +3,11 @@ import { jestObiekt, liczba, lista, tekst, wObiekcie } from './guardy.ts';
 import type { Konto, Saldo, Sesja, StronaTransakcji, Transakcja } from './eb-typy.ts';
 
 function parsujKonto(x: unknown): Konto | null {
-  if (typeof x === 'string') return { uid: x, ibanKoniec: null, nazwa: null, waluta: null };
+  if (typeof x === 'string') return { uid: x, ibanKoniec: null, nazwa: null, waluta: null, identificationHash: null };
   const uid = tekst(wObiekcie(x, 'uid'));
   if (uid === null) return null;
   const iban = tekst(wObiekcie(wObiekcie(x, 'account_id'), 'iban'));
-  return { uid, ibanKoniec: iban === null ? null : iban.slice(-4), nazwa: tekst(wObiekcie(x, 'name')), waluta: tekst(wObiekcie(x, 'currency')) };
+  return { uid, ibanKoniec: iban === null ? null : iban.slice(-4), nazwa: tekst(wObiekcie(x, 'name')), waluta: tekst(wObiekcie(x, 'currency')), identificationHash: tekst(wObiekcie(x, 'identification_hash')) };
 }
 
 export function parsujSesje(json: unknown): Sesja | null {
@@ -46,6 +46,8 @@ function parsujTransakcje(x: unknown): Transakcja | null {
   return {
     klucz: tekst(wObiekcie(x, 'entry_reference')) ?? tekst(wObiekcie(x, 'transaction_id')),
     data: data.slice(0, 10),
+    dataTransakcji: tekst(wObiekcie(x, 'transaction_date'))?.slice(0, 10) ?? null,
+    dataWaluty: tekst(wObiekcie(x, 'value_date'))?.slice(0, 10) ?? null,
     kwota: wskaznik === null ? kwota : obciazenie ? -Math.abs(kwota) : Math.abs(kwota),
     waluta,
     kontrahent,

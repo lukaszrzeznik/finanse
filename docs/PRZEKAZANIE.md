@@ -32,9 +32,9 @@ Podpis zapytań do Enable Banking: JWT RS256 (`kid` = id aplikacji, `iss` = `ena
 - Dzienny ping utrzymujący obie bazy właściciela przy życiu: workflow `ping-supabase` w **innym repo** (`lukaszrzeznik/rozliczenia-kb`, `.github/workflows/ping.yml`). Patrz pułapki.
 
 ## Harmonogram synchronizacji (17.11.2026)
-- Migracja `20261117180000_cron_bank_sync.sql`: funkcja `public.uruchom_bank_sync()` (security definer, brak dostępu dla anon/authenticated) woła `bank-sync` przez `pg_net`, trzy joby `pg_cron`: `bank-sync-rano` (06:00 UTC), `bank-sync-poludnie` (13:00), `bank-sync-wieczor` (20:00). Odstępy 7 h, 7 h, 10 h; limit 4 odczytów na dobę zostawia 1 na ręczne odświeżenie.
+- Migracja `20261117180000_cron_bank_sync.sql`: funkcja `public.uruchom_bank_sync()` (security definer, brak dostępu dla anon/authenticated) woła `bank-sync` przez `pg_net`, trzy joby `pg_cron`: `bank-sync-rano` (06:00 UTC), `bank-sync-poludnie` (13:00), `bank-sync-wieczor` (20:00). Odstępy 7 h, 7 h, 10 h; limit 4 odczytów na dobę dotyczy crona; ręczne Zgraj liczy się osobno (sekcja „Zgraj, daty z banku i wdrożenie”).
 - Token `ADMIN_TOKEN` leży w Vault pod nazwą `admin_token_sync` (nie w repo, nie w komendzie crona). **Rotacja tokenu = zmiana w dwóch miejscach**: sekret funkcji Edge `ADMIN_TOKEN` oraz sekret Vault (`vault.update_secret`). Po rotacji w jednym miejscu cron dostanie 401 po cichu.
-- Odmowa z `bank-sync` (429 odstęp/limit) nie zużywa budżetu odczytów. Ręczny odczyt przesuwa najbliższy cron (musi minąć 6 h).
+- Odmowa z `bank-sync` (429 odstęp/limit) nie zużywa budżetu odczytów. Ręczne Zgraj nie wpływa na budżet crona ani jego odstęp 6 h.
 - Wynik uruchomień: `select * from net._http_response order by id desc;` (czyszczone po kilku godzinach), `select * from cron.job_run_details order by start_time desc;` i `bank_sync_log`. **Brak alertu**: sprawdź, czy `bank_sync_log` ma wpis `ok` z ostatnich 24 h, i wygasła zgoda (ok. 13.05.2027) da ciche błędy.
 
 ## 5. Co zostało do zrobienia (kolejność)
@@ -65,7 +65,7 @@ Podpis zapytań do Enable Banking: JWT RS256 (`kid` = id aplikacji, `iss` = `ena
 ## 8. Pułapki i ograniczenia
 - **Zgoda wygasa po maks. 180 dniach** (Millennium). `bank-start` prosi o 179 dni. Odnowienie = ponowne logowanie w banku. Ostatni termin dla obecnego podpięcia w panelu: ok. **13.05.2027**. Dodaj przypomnienie i obsługę wygasłej sesji.
 - **Panel EB „Link accounts” nie tworzy sesji dostępnej dla naszego kodu.** Własną sesję daje dopiero przepływ `bank-start` -> bank -> `bank-callback`. Trzeba więc zalogować się w banku jeszcze raz.
-- **Limit PSD2: 4 odczyty na dobę na konto** bez obecności użytkownika. `bank-sync` ma to zaszyte, nie usuwaj.
+- **Limit PSD2: 4 odczyty na dobę na konto** bez obecności użytkownika. `bank-sync` ma to zaszyte, nie usuwaj. Ręczne Zgraj (z nagłówkami PSU użytkownika) tego limitu nie dotyczy.
 - Aplikacja jest w trybie **Restricted**: dostęp tylko do podpiętych kont właściciela. Pełna produkcja wymaga weryfikacji firmy w EB.
 - Plan **Free Supabase wstrzymuje projekt** po kilku dniach bez aktywności. Pinguje go workflow z repo `rozliczenia-kb` (wołanie `/rest/v1/rpc/ping`). To zależność między repozytoriami: jeśli tamto repo zostanie zarchiwizowane, ping stanie. Warto przenieść ten workflow tutaj.
 - Projekt Vercel stoi w zespole o nazwie `karolina-bartak`; automatyczny alias `finanse-karolina-bartak.vercel.app` nadal działa. Domena `finanse-dziennik.vercel.app` jest dodana ręcznie.
@@ -91,3 +91,11 @@ Podpis zapytań do Enable Banking: JWT RS256 (`kid` = id aplikacji, `iss` = `ena
 
 ## 11. Uprawnienia na GitHubie
 Repo jest na koncie osobistym właściciela. GitHub nie pozwala w takim repo nadać collaboratorowi roli administratora (tylko `read`/`write`). Developer ma `write`: może pushować i scalać pull requesty. Zmiana ustawień repo, usuwanie i zarządzanie dostępem zostają u właściciela. Pełne uprawnienia wymagałyby przeniesienia repo do organizacji GitHub (decyzja właściciela).
+
+
+## Zgraj, daty z banku i wdrożenie (18.11.2026)
+- **Przycisk Zgraj** (nagłówek aplikacji) woła funkcję Edge `zgraj` jako zalogowany użytkownik z listy `dostep` (token Auth + `dostep` sprawdzane w funkcji, `verify_jwt = false`; CORS z sekretu `APP_ORIGINS`, adresy po przecinku). Funkcja przekazuje do Enable Banking nagłówki użytkownika obecnego (`Psu-Ip-Address`, `Psu-User-Agent`): według FAQ Enable Banking bank nie stosuje wtedy limitu odczytów w tle (4/dobę). Millennium nie wymaga żadnych nagłówków PSU (`GET /aspsps`). Cron (`bank-sync`) nagłówków PSU nie wysyła.
+- **Limity** w `bank_sync_log` (kolumna `zrodlo`): cron 4/dobę i 6 h odstępu; ręczne Zgraj 30/dobę i 20 s odstępu, liczone osobno. Ręczny odczyt nie zużywa budżetu crona.
+- **Daty:** `transakcje.data` to data księgowania, obok `data_transakcji` (np. dzień płatności kartą) i `data_waluty`. API Enable Banking zwraca tylko daty, **godzin transakcji nie ma** (pola `booking_date`, `value_date`, `transaction_date` są datami RRRR-MM-DD). Szczegóły transakcji pokazują wszystkie trzy daty, gdy się różnią.
+- **`konta.identification_hash`:** stały identyfikator rachunku. Po ponownej zgodzie (przed ~13.05.2027) `uid` konta w Enable Banking jest inny; dopasuj nowe konta po tym haszu (jeszcze niezaimplementowane: bez tego powstanie drugie konto i zdublowane transakcje).
+- **Wdrożenie:** commity właściciela wdraża integracja Git z Vercel. Commity innych autorów Vercel blokuje (plan Hobby), dlatego job `wdrozenie` w `.github/workflows/ci.yml` po zielonym CI uruchamia Deploy Hook. Jednorazowo: utwórz hook (Vercel -> projekt -> Settings -> Git -> Deploy Hooks, gałąź `main`) i wpisz jego adres jako sekret `VERCEL_DEPLOY_HOOK` w GitHubie.

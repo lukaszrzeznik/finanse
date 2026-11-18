@@ -26,7 +26,7 @@ Deno.serve(async (req) => {
     // Kolejność ma znaczenie: stara sesja przestaje być aktywna dopiero, gdy nowa i jej konta są już zapisane.
     const s = await db.from('bank_sesje').insert({ id: sesja.id, bank: sesja.bank, kraj: sesja.kraj, wazna_do: sesja.wazneDo });
     if (s.error !== null) throw new Error('zapis sesji');
-    const konta = sesja.konta.map((k) => ({ uid: k.uid, sesja_id: sesja.id, iban_koniec: k.ibanKoniec, nazwa: k.nazwa, waluta: k.waluta }));
+    const konta = sesja.konta.map((k) => ({ uid: k.uid, sesja_id: sesja.id, iban_koniec: k.ibanKoniec, nazwa: k.nazwa, waluta: k.waluta, identification_hash: k.identificationHash }));
     const k = await db.from('konta').upsert(konta, { onConflict: 'uid' });
     if (k.error !== null) throw new Error('zapis kont');
     const stare = await db.from('bank_sesje').update({ status: 'zastapiona' }).eq('status', 'aktywna').neq('id', sesja.id);

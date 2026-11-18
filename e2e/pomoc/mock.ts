@@ -26,6 +26,8 @@ export type Scenariusz = {
   bladZapisu: number | null;
   /** Opóźnienie odpowiedzi logowania w ms. */
   opoznienieLogowaniaMs: number;
+  /** Odpowiedź funkcji `zgraj` (przycisk Zgraj); null = funkcje niedostępne (503). */
+  zgraj: { status: number; cialo: unknown; opoznienieMs?: number } | null;
 };
 
 export type Przechwycone = {
@@ -36,7 +38,7 @@ export type Przechwycone = {
 
 export const scenariuszDomyslny = (): Scenariusz => ({
   konta: [konto()], transakcje: zestawStandardowy(), reczne: [], budzety: [], migawki: [], ustawienia: null, zalogowany: true,
-  bladTabeli: {}, opoznienieMs: 0, zapisUstawien: 'ok', logowanie: 'bledne', opoznienieLogowaniaMs: 0, bladZapisu: null,
+  bladTabeli: {}, opoznienieMs: 0, zapisUstawien: 'ok', logowanie: 'bledne', opoznienieLogowaniaMs: 0, bladZapisu: null, zgraj: null,
 });
 
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': '*' };
@@ -103,6 +105,10 @@ export async function zamockuj(page: Page, nad: Partial<Scenariusz> = {}): Promi
       return odpowiedzLogowania(route, scenariusz.logowanie);
     }
     if (sciezka.startsWith('/auth/v1/logout')) return route.fulfill({ status: 204, headers: CORS });
+    if (sciezka === '/functions/v1/zgraj' && scenariusz.zgraj) {
+      if (scenariusz.zgraj.opoznienieMs) await new Promise((r) => setTimeout(r, scenariusz.zgraj?.opoznienieMs));
+      return json(route, scenariusz.zgraj.status, scenariusz.zgraj.cialo);
+    }
     if (sciezka.startsWith('/functions/v1/')) return json(route, 503, { error: 'AI niedostępne (mock)' });
     return json(route, 404, { message: `Brak mocka: ${sciezka}` });
   });

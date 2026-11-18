@@ -10,7 +10,7 @@ Konstytucja repozytorium. Nawigacja i właściciele informacji: [docs/README.md]
 4. **Jedno miejsce prawdy.** Wszystko, co użytkownik ustawia, jest w obiekcie `Ustawienia` (jeden zapis na zakres konta, synchronizacja z kontem); liczby ekranów liczy `useModelFinansowy`; sumy wpływów i wydatków pochodzą z `sumyMiesiaca`; nazwa kafelka z `nazwaKafelka`; otwarta szuflada to jeden stan `OtwartaSzuflada`. Przed dodaniem helpera sprawdź, czy już istnieje (`rg 'function <nazwa>' pwa/src`).
 5. **Sekrety nigdy w repo**, w logach ani w odpowiedziach API: klucz prywatny Enable Banking, `service_role`, hasło bazy, tokeny, `ADMIN_TOKEN`. Wzór zmiennych: `.env.example`.
 6. **Baza:** każda tabela w `public` ma RLS. Zmiana schematu = nowa migracja (nie edytuj wgranych). Po migracji `supabase/tests/audit.sql` zwraca 0 wierszy (wyjątek: `public.ping()`). Zmiany na bazie właściciela tylko po jego wyraźnym „tak".
-7. **Bank:** tylko odczyt kont (Account Information). Limit PSD2 (4 odczyty na dobę na konto) pilnuje `bank-sync`; nie obchodź go.
+7. **Bank:** tylko odczyt kont (Account Information). Odczyty w tle (cron, `bank-sync`) mają limit PSD2 4 na dobę na konto i odstęp 6 h: nie obchodź go. Ręczne Zgraj (`zgraj`) to odczyt z udziałem człowieka: wysyła nagłówki PSU użytkownika (wymaga ich), nie zużywa budżetu crona i ma własne limity (30 na dobę, 20 s odstępu).
 8. **Zakres:** zmiany wykraczające poza zadanie (wygląd, teksty, zakres) najpierw uzgodnij z właścicielem. Commit, push i wdrożenie robimy po prośbie; po „wypchnij i wdróż" wdrażasz od razu.
 
 ## Inżynieria (egzekwowane bramkami)

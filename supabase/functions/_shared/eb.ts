@@ -2,7 +2,7 @@
 import { podpiszJwt } from './jwt.ts';
 import { tekst, wObiekcie } from './guardy.ts';
 import { parsujSaldo, parsujSesje, parsujStroneTransakcji } from './eb-parse.ts';
-import type { Saldo, Sesja, StronaTransakcji } from './eb-typy.ts';
+import type { NaglowkiPsu, Saldo, Sesja, StronaTransakcji } from './eb-typy.ts';
 
 const API = 'https://api.enablebanking.com';
 
@@ -15,10 +15,14 @@ export function poswiadczenia(): Poswiadczenia {
   return { appId, pem };
 }
 
-async function zapytaj(p: Poswiadczenia, metoda: 'GET' | 'POST', sciezka: string, cialo?: object): Promise<unknown> {
+async function zapytaj(p: Poswiadczenia, metoda: 'GET' | 'POST', sciezka: string, cialo?: object, psu?: NaglowkiPsu): Promise<unknown> {
+  const naglowki: Record<string, string> = { Authorization: `Bearer ${await podpiszJwt(p.appId, p.pem)}`, 'Content-Type': 'application/json' };
+  if (psu?.ip) naglowki['Psu-Ip-Address'] = psu.ip;
+  if (psu?.userAgent) naglowki['Psu-User-Agent'] = psu.userAgent;
   const odp = await fetch(`${API}${sciezka}`, {
     method: metoda,
-    headers: { Authorization: `Bearer ${await podpiszJwt(p.appId, p.pem)}`, 'Content-Type': 'application/json' },
+    headers: naglowki,
+    signal: AbortSignal.timeout(30000),
     body: cialo === undefined ? undefined : JSON.stringify(cialo),
   });
   const json: unknown = await odp.json().catch(() => null);
@@ -45,12 +49,12 @@ export async function utworzSesje(p: Poswiadczenia, kod: string): Promise<Sesja>
   return sesja;
 }
 
-export async function pobierzSaldo(p: Poswiadczenia, uid: string): Promise<Saldo | null> {
-  return parsujSaldo(await zapytaj(p, 'GET', `/accounts/${encodeURIComponent(uid)}/balances`));
+export async function pobierzSaldo(p: Poswiadczenia, uid: string, psu?: NaglowkiPsu): Promise<Saldo | null> {
+  return parsujSaldo(await zapytaj(p, 'GET', `/accounts/${encodeURIComponent(uid)}/balances`, undefined, psu));
 }
 
-export async function pobierzTransakcje(p: Poswiadczenia, uid: string, od: string, dalej: string | null): Promise<StronaTransakcji> {
+export async function pobierzTransakcje(p: Poswiadczenia, uid: string, od: string, dalej: string | null, psu?: NaglowkiPsu): Promise<StronaTransakcji> {
   const q = new URLSearchParams({ date_from: od, transaction_status: 'BOOK' });
   if (dalej !== null) q.set('continuation_key', dalej);
-  return parsujStroneTransakcji(await zapytaj(p, 'GET', `/accounts/${encodeURIComponent(uid)}/transactions?${q.toString()}`));
+  return parsujStroneTransakcji(await zapytaj(p, 'GET', `/accounts/${encodeURIComponent(uid)}/transactions?${q.toString()}`, undefined, psu));
 }

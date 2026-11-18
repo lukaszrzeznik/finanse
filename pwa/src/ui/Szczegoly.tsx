@@ -38,7 +38,7 @@ export function Szczegoly({ t, usun, kategoria, waluta = 'PLN' }: Props) {
     <div className="szczegoly">
       <p className="cichy">{ladnaNazwa(etykietaSprzedawcy(t)) || 'Transakcja'}</p>
       <h2 className={t.kwota < 0 ? 'liczby' : 'plus liczby'}>{kwota(t.kwota,waluta)}</h2>
-      <dl><dt>Opis</dt><dd>{t.opis || '—'}</dd><dt>Data</dt><dd>{t.data}</dd><dt>Status</dt><dd>{t.status || '—'}</dd></dl>
+      <dl><dt>Opis</dt><dd>{t.opis || '—'}</dd><dt>{t.status === 'RĘCZNA' ? 'Data' : 'Data księgowania'}</dt><dd>{t.data}</dd>{t.dataTransakcji && t.dataTransakcji !== t.data && <><dt>Data transakcji</dt><dd>{t.dataTransakcji}</dd></>}{t.dataWaluty && t.dataWaluty !== t.data && <><dt>Data waluty</dt><dd>{t.dataWaluty}</dd></>}<dt>Status</dt><dd>{t.status || '—'}</dd></dl>
       {kategoria && (
         <div className="pole-tekstowe">
           <span className="cichy">Kategoria{t.status !== 'RĘCZNA' && t.kontrahent ? ` (zapamiętam dla: ${t.kontrahent})` : ''}</span>

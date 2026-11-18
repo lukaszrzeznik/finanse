@@ -6,6 +6,7 @@ import { doPozycjiRecznej } from './doPozycjiRecznej.ts';
 import { doTransakcji } from './doTransakcji.ts';
 import type { Zrodlo } from './typy.ts';
 import { zbierz } from './zbierz.ts';
+import { zgrajZBanku } from './zgrajZBanku.ts';
 
 export const zrodloSupabase = (db: SupabaseClient): Zrodlo => ({
   async konta() {
@@ -42,6 +43,7 @@ export const zrodloSupabase = (db: SupabaseClient): Zrodlo => ({
     const { data, error } = await db.from('migawki_sald').select('*').order('dzien').limit(5000);
     return error ? [] : zbierz(data, doMigawki);
   },
+  zgraj: () => zgrajZBanku(db),
   async ustawBudzet(kategoria, limit) {
     const { error } = limit === null
       ? await db.from('budzety_kategorii').delete().eq('kategoria', kategoria)
