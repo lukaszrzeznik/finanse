@@ -1,3 +1,4 @@
+import { kafelekKategorii } from '../lib/kategorie/kafelekKategorii.ts';
 import {useState,type FormEvent} from 'react';
 import {useUstawienia} from '../hooks/useUstawienia.ts';
 import {parsujRegule} from '../../../shared/inteligencja/parsujRegule.ts';
@@ -14,7 +15,7 @@ export function EdytorRegul(){
  <Wybor etykieta="Warunek reguły" wartosc={warunek} zmien={ustawWarunek} opcje={[["wplyw","Wpływ co najmniej…"],["wydatek","Wydatek co najmniej…"],["kontrahent","Nazwa kontrahenta zawiera…"]]}/>
  {warunek==='kontrahent'?<input aria-label="Kontrahent reguły" maxLength={120} placeholder="Nazwa kontrahenta" value={kontrahent} onChange={e=>ustawKontrahenta(e.target.value)}/>:<input aria-label="Próg kwotowy reguły" inputMode="decimal" value={prog} onChange={e=>ustawProg(e.target.value)}/>}
  <Wybor etykieta="Działanie reguły" wartosc={akcja} zmien={v=>{ustawAkcje(v);if(v==='kategoria'&&warunek==='wplyw')ustawWarunek('wydatek');if(v==='alokacja'&&warunek==='wydatek')ustawWarunek('wplyw');}} opcje={[["przypomnij","Pokaż przypomnienie"],["kategoria","Zaproponuj kategorię"],["alokacja","Przygotuj podział kwoty"]]}/>
- {akcja==='kategoria'&&<Wybor etykieta="Kategoria reguły" wartosc={kat} zmien={ustawKat} opcje={u.kategorie.map(k=>[k.id,k.nazwa])}/>}
+ {akcja==='kategoria'&&<Wybor etykieta="Kategoria reguły" wartosc={kat} zmien={ustawKat} opcje={u.kategorie.map(k=>[k.id,k.nazwa])} kafelek={kafelekKategorii(u.kategorie)}/>}
  {akcja==='alokacja'&&<><label className="suwak"><span>Inwestowanie <b>{inwestycje}%</b></span><input type="range" aria-label="Alokacja reguły na inwestowanie" min="0" max={100-cele} value={inwestycje} onChange={e=>ustawInwestycje(Number(e.target.value))}/></label><label className="suwak"><span>Cele <b>{cele}%</b></span><input type="range" aria-label="Alokacja reguły na cele" min="0" max={100-inwestycje} value={cele} onChange={e=>ustawCele(Number(e.target.value))}/></label></>}
  {blad&&<p className="blad" role="alert">{blad}</p>}<button className="glowny">{edycja?'Zapisz zmiany':'Zapisz i włącz'}</button>{edycja&&<button type="button" className="link" onClick={()=>{ustawEdycje(null);ustawNazwe('');}}>Anuluj edycję</button>}
  </form></details><details className="szczegoly-wpisu"><summary>Historia zatwierdzeń ({p.historia.length})</summary>{p.historia.length?p.historia.map(h=><p key={h.id} className="cichy">{new Date(h.data).toLocaleString('pl-PL')} · {h.opis}</p>):<p className="cichy">Zatwierdzone propozycje pojawią się tutaj.</p>}</details></section>;

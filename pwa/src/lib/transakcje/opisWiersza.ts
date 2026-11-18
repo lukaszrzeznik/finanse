@@ -4,6 +4,7 @@ import { ladnaNazwa } from '../format/ladnaNazwa.ts';
 import { czyReczna } from '../gotowka/czyReczna.ts';
 import { kategoria } from '../kategorie/kategoria.ts';
 import { etykietaSprzedawcy, miastoKarty } from '../kategorie/kluczSprzedawcy.ts';
+import { IKONY_KATEGORII } from '../kategorie/ikonyKategorii.ts';
 import { ID_INNE } from '../kategorie/stale.ts';
 import type { DefinicjaKategorii, Regula } from '../kategorie/typy.ts';
 
@@ -12,6 +13,8 @@ export type OpisWiersza = {
   podtytul: string;
   /** Znak w awatarze: pierwsza litera nazwy (nigdy "?"). */
   awatar: string;
+  /** Ikona kategorii (emoji) dla wydatku z rozpoznaną kategorią; null = pokaż `awatar`. */
+  ikona: string | null;
   /** Numer koloru kategorii (1..8) albo null dla wpływów i przelewów własnych. */
   kolor: number | null;
 };
@@ -33,5 +36,5 @@ export function opisWiersza(t: Transakcja, konta: Konto[], kategorie: DefinicjaK
   const podtytul = wlasny ? 'Przelew własny'
     : czyReczna(t) ? `Gotówka${t.opis ? ` · ${t.opis}` : ''}`
     : reszta.length > 0 ? reszta.join(' · ') : t.opis;
-  return { tytul, podtytul, awatar: (/\p{L}|\d/u.exec(tytul)?.[0] ?? '•').toUpperCase(), kolor: indeks >= 0 ? (indeks % LICZBA_KOLOROW) + 1 : null };
+  return { tytul, podtytul, ikona: idKategorii !== null && indeks >= 0 ? (IKONY_KATEGORII[idKategorii] ?? null) : null, awatar: (/\p{L}|\d/u.exec(tytul)?.[0] ?? '•').toUpperCase(), kolor: indeks >= 0 ? (indeks % LICZBA_KOLOROW) + 1 : null };
 }

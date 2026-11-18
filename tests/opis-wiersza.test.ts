@@ -24,7 +24,7 @@ test('nazwa wielkimi literami z banku jest zamieniona na zwykłą pisownię', ()
 test('kontrahent z banku ma pierwszeństwo, a kategoria trafia do podtytułu', () => {
   const o = opis({ kontrahent: 'Biedronka', opis: 'Zakupy' });
   assert.equal(o.tytul, 'Biedronka');
-  assert.match(o.podtytul, /Jedzenie/);
+  assert.match(o.podtytul, /Zakupy spożywcze/);
   assert.equal(o.awatar, 'B');
   assert.ok(o.kolor !== null && o.kolor >= 1 && o.kolor <= 8);
 });
@@ -50,4 +50,10 @@ test('ręczny wpis gotówkowy pokazuje opis po "Gotówka"', () => {
 test('nazwa zaczynająca się od cyfry lub znaku specjalnego daje sensowny awatar', () => {
   assert.equal(opis({ kontrahent: '7-ELEVEN' }).awatar, '7');
   assert.equal(opis({ kontrahent: '»»»' }).awatar, '•');
+});
+
+test('wydatek z rozpoznaną kategorią dostaje ikonę kategorii, a wpływ i nieznana kategoria nie', () => {
+  assert.ok((opis({ kontrahent: 'Biedronka' }).ikona ?? '').length > 0);
+  assert.equal(opis({ kontrahent: 'Pracodawca', kwota: 5000 }).ikona, null);
+  assert.equal(opis({ kontrahent: 'Zupełnie Nieznany Sklep XYZ' }).ikona, null);
 });

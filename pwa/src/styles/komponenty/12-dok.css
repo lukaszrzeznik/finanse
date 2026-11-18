@@ -1,0 +1,6 @@
+/* Jeden wskaźnik w nieruchomym torze: zmienia wyłącznie położenie X. */
+.dok-ze-wskaznikiem { position:relative; isolation:isolate; }
+.wskaznik-doku { position:absolute; top:var(--s1); bottom:var(--s1); left:var(--s1); z-index:0; pointer-events:none; border-radius:var(--r-pigulka); background:var(--soczewka); box-shadow:inset 0 0 0 1px var(--linia); transition:transform var(--t-zmiana) var(--ease); }
+.dok-ze-wskaznikiem > .zakladka { z-index:1; }
+.dok-ze-wskaznikiem[data-bez-ruchu=true] .wskaznik-doku { transition:none; }
+@media (prefers-reduced-motion:reduce) { .wskaznik-doku { transition:none !important; } }

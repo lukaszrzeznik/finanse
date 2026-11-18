@@ -1,3 +1,4 @@
+import { kafelekKategorii } from '../lib/kategorie/kafelekKategorii.ts';
 import { OczekiwanyZwrot } from './OczekiwanyZwrot.tsx';
 import { Wybor } from './Wybor.tsx';
 import { useEffect, useState } from 'react';
@@ -41,7 +42,7 @@ export function Szczegoly({ t, usun, kategoria, waluta = 'PLN' }: Props) {
       {kategoria && (
         <div className="pole-tekstowe">
           <span className="cichy">Kategoria{t.status !== 'RĘCZNA' && t.kontrahent ? ` (zapamiętam dla: ${t.kontrahent})` : ''}</span>
-          <Wybor etykieta="Kategoria transakcji" wartosc={kategoria.aktualna} zmien={(id)=>{kategoria.zmien(id);setZapamietano(t.status==='RĘCZNA'?'Zmieniono kategorię tego wpisu.':t.kontrahent?'Zapamiętano dla tego kontrahenta.':'');}} opcje={kategoria.lista.map(k=>[k.id,k.nazwa])}/>
+          <Wybor etykieta="Kategoria transakcji" wartosc={kategoria.aktualna} zmien={(id)=>{kategoria.zmien(id);setZapamietano(t.status==='RĘCZNA'?'Zmieniono kategorię tego wpisu.':t.kontrahent?'Zapamiętano dla tego kontrahenta.':'');}} opcje={kategoria.lista.map(k=>[k.id,k.nazwa])} kafelek={kafelekKategorii(kategoria.lista)}/>
           {zapamietano && <small className="plus" role="status">{zapamietano}</small>}
         </div>
       )}

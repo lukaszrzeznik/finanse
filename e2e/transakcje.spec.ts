@@ -71,10 +71,21 @@ test.describe('Transakcje: lista i wyszukiwanie', () => {
     await expect(page.locator('main.ekran')).not.toHaveAttribute('inert', '');
   });
 
-  test('nawigacja po miesiącach w historii: miesiąc bez transakcji pokazuje pusty stan', async ({ page }) => {
-    for (let i = 0; i < 12; i++) await page.getByRole('button', { name: 'Poprzedni miesiąc' }).click();
+  test('nawigacja po miesiącach w historii: miesiąc bez transakcji między miesiącami z danymi pokazuje pusty stan', async ({ page }) => {
+    await otworz(page, { transakcje: [transakcja('2026-11-10', -10, 'Biedronka'), transakcja('2026-08-10', -20, 'Lidl')] });
+    await wejdzNa(page, 'Transakcje');
+    await page.getByRole('button', { name: 'Poprzedni miesiąc' }).filter({ visible: true }).click();
     await expect(page.getByText('Brak pasujących transakcji')).toBeVisible();
     expect(await page.locator('body').innerText()).not.toMatch(SMIECI);
+  });
+
+  test('nie da się cofnąć przed najstarszy miesiąc z danymi', async ({ page }) => {
+    for (let i = 0; i < 12; i++) {
+      const wstecz = page.getByRole('button', { name: 'Poprzedni miesiąc' }).filter({ visible: true });
+      if (await wstecz.isDisabled()) break;
+      await wstecz.click();
+    }
+    await expect(page.getByRole('button', { name: 'Poprzedni miesiąc' }).filter({ visible: true })).toBeDisabled();
   });
 });
 
@@ -157,7 +168,7 @@ test.describe('Wpis ręczny (gotówka)', () => {
   test('poprawny wydatek zapisuje się i pojawia na liście', async ({ page }) => {
     await otworzFormularz(page);
     await kwota(page, '12,50');
-    await page.getByRole('dialog').getByRole('button', { name: 'Jedzenie', exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Zakupy spożywcze', exact: true }).click();
     await zapisz(page);
     await expect(page.getByRole('dialog', { name: 'Dodaj gotówkę' })).toHaveCount(0);
   });
@@ -191,5 +202,51 @@ test.describe('Wpis ręczny (gotówka)', () => {
     await przycisk.dblclick();
     await page.waitForTimeout(1500);
     expect(zapisy.length).toBe(1);
+  });
+});
+
+test.describe('Transakcje: ikona kategorii i suma dnia', () => {
+  const DZIEN = [transakcja('2026-11-16', -15, 'Biedronka'), transakcja('2026-11-16', -35, 'Biedronka'), transakcja('2026-11-16', 100, 'Pracodawca')];
+
+  test('wydatek ma ikonę kategorii, a wpływ literę; przy dniu jest suma', async ({ page }) => {
+    await otworz(page, { transakcje: DZIEN });
+    await wejdzNa(page, 'Transakcje');
+    const wiersz = page.locator('.wiersz').filter({ visible: true });
+    await expect(wiersz.filter({ hasText: 'Biedronka' }).first().locator('.awatar')).not.toHaveText('B');
+    await expect(wiersz.filter({ hasText: 'Pracodawca' }).first().locator('.awatar')).toHaveText('P');
+    await expect(page.locator('.dzien-suma').filter({ visible: true }).first()).toContainText(/\+?50,00\szł/);
+  });
+
+  test('ikona kategorii jest widoczna także na wąskim ekranie (340 px)', async ({ page }) => {
+    await page.setViewportSize({ width: 340, height: 800 });
+    await otworz(page, { transakcje: DZIEN });
+    await wejdzNa(page, 'Transakcje');
+    await expect(page.locator('.wiersz .awatar').filter({ visible: true }).first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+});
+
+test.describe('Kategorie: podpowiedzi z wiedzy o sprzedawcach', () => {
+  const PODPOWIEDZI = [transakcja('2026-11-10', -45, '', { opis: 'HELIOS S.A. 02  Rzeszow POL 2026-11-10' }), transakcja('2026-11-09', -135, 'Dominik', { opis: 'Przelew BLIK na telefon' }), transakcja('2026-11-08', -33, 'Tajemniczy Sklep XYZ')];
+
+  test('rozpoznany sprzedawca ma podpowiedź z powodem, a nieznany nadal czeka bez podpowiedzi', async ({ page }) => {
+    await otworz(page, { transakcje: PODPOWIEDZI });
+    await wejdzNa(page, 'Transakcje');
+    await page.getByRole('radio', { name: /Kategorie/ }).click();
+    const panel = page.getByRole('region', { name: 'Do rozstrzygnięcia' }).filter({ visible: true });
+    await expect(panel.getByText(/rozpoznano „helios”/)).toBeVisible();
+    await expect(panel.getByRole('button', { name: /Przyjmij: HELIOS S\.A\. jako/i })).toHaveCount(1);
+    await expect(panel.locator('li', { hasText: 'Tajemniczy Sklep XYZ' }).getByRole('button', { name: /Przyjmij/ })).toHaveCount(0);
+  });
+
+  test('„Przyjmij wszystkie podpowiedzi” zapisuje wszystkie reguły naraz, zostaje tylko nieznany', async ({ page }) => {
+    await otworz(page, { transakcje: PODPOWIEDZI });
+    await wejdzNa(page, 'Transakcje');
+    await page.getByRole('radio', { name: /Kategorie/ }).click();
+    const panel = page.getByRole('region', { name: 'Do rozstrzygnięcia' }).filter({ visible: true });
+    await panel.getByRole('button', { name: /Przyjmij wszystkie podpowiedzi \(\d+\)/ }).click();
+    await expect(page.getByText(/Do rozstrzygnięcia \(1\)/)).toBeVisible();
+    await expect(panel.getByText('Tajemniczy Sklep XYZ')).toBeVisible();
+    await expect(panel.getByRole('button', { name: /Przyjmij wszystkie/ })).toHaveCount(0);
   });
 });

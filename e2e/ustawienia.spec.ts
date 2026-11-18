@@ -161,7 +161,7 @@ test.describe('Kategorie: edytor', () => {
     await dialog.getByRole('button', { name: 'Dodaj kategorię' }).click();
     await dialog.getByRole('button', { name: 'Zapisz', exact: true }).click();
     await expect(dialog.getByRole('alert')).toBeVisible();
-    await dialog.getByLabel('Nazwa kategorii').fill('Jedzenie');
+    await dialog.getByLabel('Nazwa kategorii').fill('Zakupy spożywcze');
     await dialog.getByRole('button', { name: 'Zapisz', exact: true }).click();
     await expect(dialog.getByRole('alert')).toBeVisible();
   });
@@ -169,7 +169,7 @@ test.describe('Kategorie: edytor', () => {
   test('przesuwanie kategorii: pierwsza nie ma "wyżej", a "Inne" zostaje ostatnia', async ({ page }) => {
     await edytor(page);
     const dialog = page.getByRole('dialog', { name: 'Kategorie' });
-    await expect(dialog.getByRole('button', { name: 'Jedzenie: wyżej', exact: true })).toBeDisabled();
+    await expect(dialog.getByRole('button', { name: 'Zakupy spożywcze: wyżej', exact: true })).toBeDisabled();
     await expect(dialog.getByRole('button', { name: 'Inne: wyżej', exact: true })).toHaveCount(0);
   });
 

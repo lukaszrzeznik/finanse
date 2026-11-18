@@ -53,6 +53,6 @@ test('wydatki wg kategorii: bez wpływów i przelewów własnych, udziały sumuj
   const w = wydatkiWgKategorii(lista, konta, '2026-11', KATEGORIE_DOMYSLNE, []);
   assert.equal(w.length, 2);
   assert.equal(w[0]?.kategoria, 'jedzenie');
-  assert.equal(w[0]?.nazwa, 'Jedzenie');
+  assert.equal(w[0]?.nazwa, 'Zakupy spożywcze');
   assert.equal(Math.round(w.reduce((s, x) => s + x.udzial, 0) * 100), 100);
 });

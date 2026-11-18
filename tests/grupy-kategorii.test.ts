@@ -14,7 +14,7 @@ const w = (kategoria: string, suma: number, poprzednio = 0) => ({ kategoria, sum
 
 test('domyślne grupy: kilka grup głównych, "Inne" ostatnia, a każda kategoria ma istniejącą grupę', () => {
   const ids = new Set(GRUPY_DOMYSLNE.map((g) => g.id));
-  assert.ok(GRUPY_DOMYSLNE.length >= 5 && GRUPY_DOMYSLNE.length <= 8);
+  assert.ok(GRUPY_DOMYSLNE.length >= 5 && GRUPY_DOMYSLNE.length <= 10);
   assert.equal(GRUPY_DOMYSLNE.at(-1)?.id, ID_GRUPY_INNE);
   assert.ok(KATEGORIE_DOMYSLNE.every((k) => k.grupa !== undefined && ids.has(k.grupa)));
 });

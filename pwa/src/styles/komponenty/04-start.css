@@ -23,7 +23,13 @@
 .koperta .opis small { grid-column:1 / -1; grid-row:2; }
 .koperta .kwota { grid-column:2; grid-row:1; white-space:nowrap; }
 .subskrypcje-lista li { display:flex; justify-content:space-between; gap:var(--s3); font-size:var(--f-tekst); }
-.regula-wiersz { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:var(--s2); }
+/* Sprzedawca do rozstrzygnięcia: nazwa i dane w pierwszym wierszu, pod spodem wybór kategorii i szybkie „Przyjmij”. */
+.regula-wiersz { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--s2); padding-block:var(--s2); }
+.regula-wiersz > .opis { grid-column:1/-1; min-width:0; }
+.regula-wiersz > .opis small { white-space:normal; overflow-wrap:anywhere; }
+.regula-wiersz > .wybor-pole { min-width:0; }
+.regula-wiersz > .wybor-pole:last-child { grid-column:1/-1; }
+.regula-wiersz > .link { text-align:left; min-height:var(--dotyk); white-space:normal; }
 
 /* Koperty: pasek pod wierszem, wyrównany do jego lewej krawędzi (bez wcięcia z listy kategorii) */
 .koperty-lista .budzet { margin:0; }

@@ -1,16 +1,16 @@
 import { expect, test, type Page } from '@playwright/test';
 import { SMIECI, zbierzBledy } from './pomoc/bledy.ts';
 import { konto, reczna, transakcja } from './pomoc/dane.ts';
-import { otworz, wejdzNa } from './pomoc/start.ts';
+import { otworz } from './pomoc/start.ts';
 
 const tytuly = (page: Page) => page.locator('.kafelek-kokpitu .etykieta-kicker').allInnerTexts();
 const edytuj = (page: Page) => page.getByRole('button', { name: 'Edytuj układ' }).click();
 const gotowe = (page: Page) => page.getByRole('button', { name: 'Gotowe' }).click();
 
 test.describe('Start: układ domyślny', () => {
-  test('domyślnie widać sześć kafelków we właściwej kolejności, reszta jest ukryta', async ({ page }) => {
+  test('domyślnie widać pięć kafelków (puste płatności nie zaśmiecają ekranu), reszta jest ukryta', async ({ page }) => {
     await otworz(page);
-    expect((await tytuly(page)).map((t) => t.toLowerCase())).toEqual(['wartość netto', 'konta', 'kategorie', 'cashflow', 'nadchodzące płatności', 'ostatnie operacje']);
+    expect((await tytuly(page)).map((t) => t.toLowerCase())).toEqual(['wartość netto', 'konta', 'kategorie', 'cashflow', 'ostatnie operacje']);
   });
 
   test('Gotówka jest domyślnie widoczna jako konto obok kont bankowych', async ({ page }) => {
@@ -183,7 +183,9 @@ test.describe('Start: kategorie i cashflow', () => {
     await grupa.click();
     await expect(page.locator('button.podkategoria').first()).toBeVisible();
     await grupa.click();
-    await expect(page.locator('button.podkategoria')).toHaveCount(0);
+    // zwinięte podkategorie zostają w DOM (animacja), ale są ukryte i niedostępne dla fokusu
+    await expect(page.locator('button.podkategoria').first()).toBeHidden();
+    await expect(grupa).toHaveAttribute('aria-expanded', 'false');
   });
 
   test('cashflow bez wpływów nie pokazuje stopy oszczędzania i nie daje NaN', async ({ page }) => {
@@ -198,9 +200,12 @@ test.describe('Start: kategorie i cashflow', () => {
     await expect(page.locator('.kafelek-cashflow')).toContainText('100%');
   });
 
-  test('nadchodzące płatności: puste okno nie psuje kafelka', async ({ page }) => {
+  test('nadchodzące płatności: kafelek pojawia się tylko gdy są płatności, a w edycji da się nim zarządzać', async ({ page }) => {
     await otworz(page);
+    await expect(page.locator('.kafelek-platnosci')).toHaveCount(0);
+    await edytuj(page);
     await expect(page.locator('.kafelek-platnosci')).toBeVisible();
-    await wejdzNa(page, 'Start');
+    await gotowe(page);
+    await expect(page.locator('.kafelek-platnosci')).toHaveCount(0);
   });
 });

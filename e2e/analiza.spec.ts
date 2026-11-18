@@ -142,7 +142,7 @@ test.describe('Analiza: rozjazdy i ruchy kategorii', () => {
   test('największy ruch kategorii jest pokazany z kwotą i procentem', async ({ page }) => {
     await otworz(page, { transakcje: [transakcja('2026-10-05', -100, 'Biedronka'), transakcja('2026-11-05', -400, 'Biedronka'), transakcja('2026-10-06', 5000, 'Klient'), transakcja('2026-11-06', 5000, 'Klient')] });
     await wejdzNa(page, 'Analiza');
-    await expect(page.locator('.ruchy-kategorii li').first()).toContainText(/Jedzenie.*\+300,00\s?zł.*\+300%/s);
+    await expect(page.locator('.ruchy-kategorii li').first()).toContainText(/Zakupy spożywcze.*\+300,00\s?zł.*\+300%/s);
   });
 
   test('brak wyróżniających się zmian: jedno spokojne zdanie', async ({ page }) => {

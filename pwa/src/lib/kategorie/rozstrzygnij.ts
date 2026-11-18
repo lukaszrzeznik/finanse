@@ -1,6 +1,7 @@
 import { czyWlasny } from '../analiza/czyWlasny.ts';
 import type { Konto, Transakcja } from '../dane/typy.ts';
 import { kategoria } from './kategoria.ts';
+import { podpowiedzZWiedzy } from './podpowiedzZWiedzy.ts';
 import { etykietaSprzedawcy, kluczSprzedawcy, miastoZKarty } from './kluczSprzedawcy.ts';
 import { ID_INNE, MIN_DLUGOSC_SLOWA, MIN_DOWODOW, SLOWA_POMIJANE } from './stale.ts';
 import type { DefinicjaKategorii, GrupaSprzedawcy, IdKategorii, Regula, Rozstrzygniecia } from './typy.ts';
@@ -50,6 +51,7 @@ export function rozstrzygnij(transakcje: Transakcja[], konta: Konto[], kategorie
   const maRegule = new Set(reguly.filter((r) => kategorie.some((k) => k.id === r.kategoria)).map((r) => r.kontrahent));
   const znane = new Map<string, IdKategorii>();
   const grupy = new Map<string, GrupaSprzedawcy>();
+  const teksty = new Map<string, string>(); // kontrahent + opis pierwszej transakcji sprzedawcy: materiał dla wbudowanej wiedzy
   const zeSlowem = new Set<string>(); // sprzedawcy, których część wydatków łapie słowo kluczowe: reguła automatyczna by je przepięła
   for (const t of wydatki) {
     const klucz = kluczSprzedawcy(t);
@@ -61,6 +63,7 @@ export function rozstrzygnij(transakcje: Transakcja[], konta: Konto[], kategorie
     const g = grupy.get(klucz) ?? { klucz, etykieta: etykietaSprzedawcy(t), ile: 0, suma: 0, kategoria: null, powod: '' };
     if (kategoria(t, kategorie, reguly) === ID_INNE) { g.ile += 1; g.suma = Math.round((g.suma - t.kwota) * 100) / 100; }
     grupy.set(klucz, g);
+    if (!teksty.has(klucz)) teksty.set(klucz, `${t.kontrahent} ${t.opis}`);
   }
   const dowody = zbierzDowody(znane, pomijane);
   const auto: GrupaSprzedawcy[] = [];
@@ -69,7 +72,10 @@ export function rozstrzygnij(transakcje: Transakcja[], konta: Konto[], kategorie
     if (g.ile === 0 || znane.has(g.klucz)) continue;
     const trafienie = najlepszeTrafienie(g.klucz, dowody, pomijane);
     if (trafienie) (trafienie.pewne && !zeSlowem.has(g.klucz) ? auto : nieznane).push({ ...g, kategoria: trafienie.kategoria, powod: powod(trafienie) });
-    else nieznane.push(g);
+    else {
+      const wiedza = podpowiedzZWiedzy(teksty.get(g.klucz) ?? '', kategorie);
+      nieznane.push(wiedza ? { ...g, kategoria: wiedza.kategoria, powod: wiedza.powod } : g);
+    }
   }
   const poSumie = (a: GrupaSprzedawcy, b: GrupaSprzedawcy): number => b.suma - a.suma;
   return { auto: auto.sort(poSumie), nieznane: nieznane.sort(poSumie), reguly: auto.flatMap((g): Regula[] => (g.kategoria ? [{ kontrahent: g.klucz, kategoria: g.kategoria }] : [])) };

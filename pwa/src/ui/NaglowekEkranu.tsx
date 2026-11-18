@@ -2,7 +2,7 @@ import type { Ekran } from '../lib/nawigacja/typy.ts';
 import { Pigulka } from './Pigulka.tsx';
 
 const TYTULY = { start: 'Twój kapitał. Twój kierunek.', transakcje: 'Transakcje', kategorie: 'Kategorie', analiza: 'Twoje finanse w liczbach', plan: 'Plan budowania kapitału', hipoteka: 'Hipoteka' };
-type Props = { ekran: Ekran; miesiac: string; poprzedni: () => void; nastepny: (() => void) | null };
+type Props = { ekran: Ekran; miesiac: string; poprzedni: (() => void) | null; nastepny: (() => void) | null };
 export function NaglowekEkranu({ ekran, miesiac, poprzedni, nastepny }: Props) {
   return (
     <div className="naglowek-ekranu">

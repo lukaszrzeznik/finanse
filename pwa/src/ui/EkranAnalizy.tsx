@@ -5,6 +5,7 @@ import type { Konto, Transakcja } from '../lib/dane/typy.ts';
 import type { Regula } from '../lib/kategorie/typy.ts';
 import { kategorieOkresu } from '../lib/okres/kategorieOkresu.ts';
 import { zrodlaWplywow } from '../lib/analiza/zrodlaWplywow.ts';
+import { odbiorcyWydatkow } from '../lib/analiza/odbiorcyWydatkow.ts';
 import { analizaOkresu } from '../lib/okres/analizaOkresu.ts';
 import { okresDla } from '../lib/okres/okresDla.ts';
 import { przesunOkres } from '../lib/okres/przesunOkres.ts';
@@ -18,6 +19,7 @@ import { ZestawienieOkresu } from './ZestawienieOkresu.tsx';
 import { grupujWgGrup } from '../lib/kategorie/wgGrup.ts';
 import { WydatkiWgKategorii } from './WydatkiWgKategorii.tsx';
 import { ZrodlaWplywow } from './ZrodlaWplywow.tsx';
+import { OdbiorcyWydatkow } from './OdbiorcyWydatkow.tsx';
 
 type Props = { transakcje: Transakcja[]; konta: Konto[]; reguly: Regula[]; migawki: Migawka[] };
 
@@ -36,17 +38,23 @@ export function EkranAnalizy({ transakcje, konta, reguly, migawki }: Props) {
   const kategorieWOkresie = useMemo(() => kategorieOkresu(transakcje, konta, okres, dzisIso, ustawienia.kategorie, reguly), [transakcje, konta, okres, dzisIso, ustawienia.kategorie, reguly]);
   const grupyWOkresie = useMemo(() => grupujWgGrup(kategorieWOkresie, ustawienia.kategorie, ustawienia.grupy), [kategorieWOkresie, ustawienia.kategorie, ustawienia.grupy]);
   const zrodla = useMemo(() => zrodlaWplywow(transakcje, konta, okres.od, okres.do), [transakcje, konta, okres]);
+  const odbiorcy = useMemo(() => odbiorcyWydatkow(transakcje, konta, okres.od, okres.do, 10), [transakcje, konta, okres]);
   return (
     <>
       <NawigatorOkresu gran={gran} zmienGran={(g) => { ustawGran(g); ustawWstecz(0); }} etykieta={analiza.etykieta}
         poprzedni={() => ustawWstecz((n) => n + 1)} nastepny={wstecz > 0 ? () => ustawWstecz((n) => n - 1) : null} />
       <ZestawienieOkresu zestawienie={analiza.zestawienie} gran={gran} />
-      <WydatkiWgKategorii grupy={grupyWOkresie} etykietaOkresu={analiza.etykieta} />
-      <ZrodlaWplywow zrodla={zrodla} etykietaOkresu={analiza.etykieta} />
-      <HistoriaSald migawki={migawki} dzisIso={dzisIso} />
-      <div className="analiza-szczegoly">
-      <KierunekOkresow seria={analiza.seria} kierunek={analiza.kierunek} />
-      <CoSieZmienilo rozjazdy={analiza.rozjazdy} ruchy={analiza.ruchy} />
+      <div className="analiza-siatka">
+        <div className="analiza-kolumna">
+          <div className="analiza-pole pole-kategorie"><WydatkiWgKategorii grupy={grupyWOkresie} etykietaOkresu={analiza.etykieta} /></div>
+          <div className="analiza-pole pole-kierunek"><KierunekOkresow seria={analiza.seria} kierunek={analiza.kierunek} /></div>
+          <div className="analiza-pole pole-historia"><HistoriaSald migawki={migawki} dzisIso={dzisIso} /></div>
+        </div>
+        <div className="analiza-kolumna">
+          <div className="analiza-pole pole-odbiorcy"><OdbiorcyWydatkow odbiorcy={odbiorcy} etykietaOkresu={analiza.etykieta} /></div>
+          <div className="analiza-pole pole-zrodla"><ZrodlaWplywow zrodla={zrodla} etykietaOkresu={analiza.etykieta} /></div>
+          <div className="analiza-pole pole-zmiany"><CoSieZmienilo rozjazdy={analiza.rozjazdy} ruchy={analiza.ruchy} /></div>
+        </div>
       </div>
     </>
   );

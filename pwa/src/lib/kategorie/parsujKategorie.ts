@@ -10,10 +10,14 @@ export function parsujKategorie(surowe: unknown): DefinicjaKategorii[] {
   const lista: DefinicjaKategorii[] = [];
   for (const w of surowe) {
     if (!jestObiekt(w) || lista.length >= MAX_KATEGORII) continue;
-    const id = tekst(w.id), nazwa = tekst(w.nazwa);
+    const id = tekst(w.id);
+    let nazwa = tekst(w.nazwa);
     if (!id || !nazwa || nazwa.length > MAX_NAZWA || ids.has(id)) continue;
+    if (id === 'jedzenie' && nazwa === 'Jedzenie') nazwa = 'Zakupy spożywcze';
     const slowa = (Array.isArray(w.slowa) ? w.slowa : []).filter((s): s is string => typeof s === 'string' && s.trim() !== '' && s.length <= MAX_SLOWO).slice(0, MAX_SLOW);
-    const grupa = tekst(w.grupa) ?? KATEGORIE_DOMYSLNE.find((k) => k.id === id)?.grupa; // stare zapisy bez grupy: domyślna grupa po id
+    let grupa = tekst(w.grupa) ?? KATEGORIE_DOMYSLNE.find((k) => k.id === id)?.grupa; // stare zapisy bez grupy: domyślna grupa po id
+    if (id === 'subskrypcje' && grupa === 'g-dom') grupa = 'g-subskrypcje';
+    if (id === 'osoby' && (grupa === 'g-inne' || !grupa)) grupa = 'g-przelewy';
     ids.add(id);
     lista.push({ id, nazwa, slowa, ...(grupa && grupa.length <= MAX_ID ? { grupa } : {}) });
   }

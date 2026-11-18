@@ -111,11 +111,32 @@ input.probka.wlasny::-webkit-color-swatch { border:0; border-radius:var(--r-kolo
 
 /* Przełączniki ustawień: ta sama geometria w obu motywach. */
 .sekcje-lista label { gap:var(--s4); padding-block:var(--s2); font-size:var(--f-drobna); }
-.sekcje-lista input[role=switch] { appearance:none; -webkit-appearance:none; width:44px; height:26px; flex:none; border:1px solid var(--linia); border-radius:var(--r-pigulka); background:var(--karta2); position:relative; cursor:pointer; transition:background var(--t-press) var(--ease); }
-.sekcje-lista input[role=switch]::before { content:""; position:absolute; width:18px; height:18px; left:3px; top:3px; border-radius:var(--r-kolo); background:var(--cichy); transition:transform var(--t-press) var(--ease); }
-.sekcje-lista input[role=switch]:checked { background:var(--akcent); border-color:transparent; }
-.sekcje-lista input[role=switch]:checked::before { transform:translateX(18px); background:var(--na-akcencie); }
+input[role=switch] { appearance:none; -webkit-appearance:none; width:44px; height:26px; flex:none; border:1px solid var(--linia); border-radius:var(--r-pigulka); background:var(--karta2); position:relative; cursor:pointer; transition:background var(--t-press) var(--ease); }
+input[role=switch]::before { content:""; position:absolute; width:18px; height:18px; left:3px; top:3px; border-radius:var(--r-kolo); background:var(--cichy); transition:transform var(--t-press) var(--ease); }
+input[role=switch]:checked { background:var(--akcent); border-color:transparent; }
+input[role=switch]:checked::before { transform:translateX(18px); background:var(--na-akcencie); }
 .przelacznik button.aktywny { box-shadow:inset 0 0 0 1px var(--linia),var(--cien-karty); }
+.ustawienia-naglowek-sekcji { display:grid; gap:var(--s1); }
+.ustawienia-naglowek-sekcji .cichy { font-size:var(--f-drobna); margin:0; color:var(--cichy); }
+.ustawienia-przyciski-wiersz { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:var(--s2); }
+.ustawienia-wiersz-opcji { display:flex; align-items:center; justify-content:space-between; }
+.ustawienia-przelacznik-etykieta { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:var(--dotyk); font-size:var(--f-drobna); cursor:pointer; }
+.ustawienia-podsekcja { display:grid; gap:var(--s2); padding-top:var(--s3); border-top:1px solid var(--linia); }
+.ustawienia-podetykieta { font-size:var(--f-drobna); color:var(--cichy); font-weight:550; }
+.ustawienia-suwaki-efektow { display:grid; gap:var(--s3); }
+.ustawienia-kafelki-wiersz { display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center; }
+.ustawienia-kafelki-wiersz .style-motywu { flex:1; min-width:140px; }
+.ustawienia-ai-modul { display:grid; gap:var(--s4); }
+.ustawienia-glowny-przelacznik { display:flex; align-items:center; justify-content:space-between; gap:var(--s3); padding:var(--s3); background:var(--karta); border:1px solid var(--linia); border-radius:var(--r-pole); cursor:pointer; }
+.ustawienia-glowny-tekst { display:grid; gap:var(--s1); }
+.ustawienia-glowny-tekst b { font-size:var(--f-tekst); }
+.ustawienia-glowny-tekst .cichy { font-size:var(--f-drobna); }
+.zaawansowane-ai { border-top:1px solid var(--linia); padding-top:var(--s2); }
+.zaawansowane-ai summary { cursor:pointer; font-size:var(--f-drobna); color:var(--cichy); font-weight:600; padding:var(--s2) 0; list-style:none; display:flex; align-items:center; gap:var(--s2); }
+.zaawansowane-ai summary::-webkit-details-marker { display:none; }
+.zaawansowane-ai summary::before { content:"▸"; font-size:1.1em; transition:transform 0.2s ease; }
+.zaawansowane-ai[open] summary::before { transform:rotate(90deg); }
+.zaawansowane-ai-tresc { display:grid; gap:var(--s3); padding-top:var(--s2); }
 @media (min-width:768px) {
   .kafelek-rachunki .konta { grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
 }
@@ -136,6 +157,4 @@ input.probka.wlasny::-webkit-color-swatch { border:0; border-radius:var(--r-kolo
   .zestawienie-wiersz > span:first-child { font-size:var(--f-drobna); color:var(--cichy); }
   .zestawienie-wiersz b { font-size:var(--f-panel); letter-spacing:-.035em; white-space:nowrap; }
   .zestawienie-wiersz .zmiany-komorka { justify-content:flex-start; }
-  .analiza-szczegoly { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:var(--s5); padding:0 var(--s5); align-items:start; }
-  .analiza-szczegoly > .panel { margin:0; }
 }

@@ -16,7 +16,7 @@
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
   --f-mala:12px; --f-drobna:13px; --f-tekst:15px; --f-baza:16px; --f-duza:20px; --f-tytul:34px; --f-szczegol:36px; --f-saldo:clamp(36px,12vw,52px);
   /* układ */
-  --szer-ekranu:520px; --szer-konta:184px; --dotyk:44px; --awatar:40px; --kropka:12px; --kreska-wys:10px; --dolny-zapas:96px; --fab:52px;
+  --szer-ekranu:520px; --dotyk:44px; --awatar:40px; --kropka:12px; --kreska-wys:10px; --dolny-zapas:96px; --fab:52px;
   /* ruch w CSS */
   --ease:cubic-bezier(.23,1,.32,1); --t-press:.12s; --t-zmiana:.2s;
   /* szkło */
@@ -75,3 +75,6 @@
   --szuflada-szer:680px; --szuflada-wys:88dvh; --probka:32px;
   --prasa:.98; --suwak-tor:4px; --suwak-kciuk:18px;
 }
+
+/* Ruch kontrolek i koszt materiału dużych paneli. */
+:root { --t-panel:.2s; --t-segment:.16s; --ruch-panel-y:8px; --ruch-panel-skala:.97; --szklo-blur-szuflada:16px; }
