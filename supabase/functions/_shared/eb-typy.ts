@@ -9,6 +9,8 @@ export type Transakcja = {
   data: string;
   dataTransakcji: string | null;
   dataWaluty: string | null;
+  /** Kod MCC sprzedawcy (4 cyfry) z płatności kartą; null, gdy bank go nie podaje. */
+  mcc: string | null;
   kwota: number;
   waluta: string;
   kontrahent: string | null;

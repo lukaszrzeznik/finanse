@@ -28,6 +28,8 @@ export type Scenariusz = {
   opoznienieLogowaniaMs: number;
   /** Odpowiedź funkcji `zgraj` (przycisk Zgraj); null = funkcje niedostępne (503). */
   zgraj: { status: number; cialo: unknown; opoznienieMs?: number } | null;
+  /** Odpowiedź funkcji bazy `stan_synchronizacji`: wiersze (pusta lista = brak dostępu) albo kod błędu HTTP (np. 404, gdy migracji nie wgrano). */
+  synchronizacja: Rekord[] | number;
 };
 
 export type Przechwycone = {
@@ -39,6 +41,7 @@ export type Przechwycone = {
 export const scenariuszDomyslny = (): Scenariusz => ({
   konta: [konto()], transakcje: zestawStandardowy(), reczne: [], budzety: [], migawki: [], ustawienia: null, zalogowany: true,
   bladTabeli: {}, opoznienieMs: 0, zapisUstawien: 'ok', logowanie: 'bledne', opoznienieLogowaniaMs: 0, bladZapisu: null, zgraj: null,
+  synchronizacja: [{ ostatni_odczyt: '2026-11-17T06:05:00Z', ostatni_wynik: 'ok', zgoda_do: '2027-02-01T00:00:00Z' }],
 });
 
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': '*' };
@@ -105,6 +108,7 @@ export async function zamockuj(page: Page, nad: Partial<Scenariusz> = {}): Promi
       return odpowiedzLogowania(route, scenariusz.logowanie);
     }
     if (sciezka.startsWith('/auth/v1/logout')) return route.fulfill({ status: 204, headers: CORS });
+    if (sciezka === '/rest/v1/rpc/stan_synchronizacji') return typeof scenariusz.synchronizacja === 'number' ? json(route, scenariusz.synchronizacja, { message: 'Błąd (mock)' }) : json(route, 200, scenariusz.synchronizacja);
     if (sciezka === '/functions/v1/zgraj' && scenariusz.zgraj) {
       if (scenariusz.zgraj.opoznienieMs) await new Promise((r) => setTimeout(r, scenariusz.zgraj?.opoznienieMs));
       return json(route, scenariusz.zgraj.status, scenariusz.zgraj.cialo);

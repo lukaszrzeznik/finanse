@@ -34,6 +34,13 @@ export function parsujSaldo(json: unknown): Saldo | null {
   return [...salda].sort((a, b) => ranga(a) - ranga(b))[0] ?? null;
 }
 
+/** MCC jako 4 cyfry (bank bywa podaje liczbę lub tekst, czasem bez zer wiodących); cokolwiek innego to brak. */
+export function parsujMcc(wartosc: unknown): string | null {
+  const surowy = typeof wartosc === 'number' && Number.isInteger(wartosc) ? String(wartosc) : tekst(wartosc);
+  const cyfry = surowy?.trim() ?? '';
+  return /^\d{1,4}$/.test(cyfry) && Number(cyfry) > 0 ? cyfry.padStart(4, '0') : null;
+}
+
 function parsujTransakcje(x: unknown): Transakcja | null {
   const kwota = liczba(wObiekcie(wObiekcie(x, 'transaction_amount'), 'amount'));
   const waluta = tekst(wObiekcie(wObiekcie(x, 'transaction_amount'), 'currency'));
@@ -48,6 +55,7 @@ function parsujTransakcje(x: unknown): Transakcja | null {
     data: data.slice(0, 10),
     dataTransakcji: tekst(wObiekcie(x, 'transaction_date'))?.slice(0, 10) ?? null,
     dataWaluty: tekst(wObiekcie(x, 'value_date'))?.slice(0, 10) ?? null,
+    mcc: parsujMcc(wObiekcie(x, 'merchant_category_code')),
     kwota: wskaznik === null ? kwota : obciazenie ? -Math.abs(kwota) : Math.abs(kwota),
     waluta,
     kontrahent,

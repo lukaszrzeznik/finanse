@@ -74,3 +74,29 @@ test('migawka waluty musi mieć trzy litery, a źródło tylko "odczyt" lub "odt
   await assert.rejects(db.exec("insert into public.migawki_sald values ('k1', '2026-11-18', 1, 'PL', 'odczyt')"));
   await assert.rejects(db.exec("insert into public.migawki_sald values ('k1', '2026-11-18', 1, 'PLN', 'zgadnięte')"));
 });
+
+test('stan_synchronizacji: użytkownik z listy dostępu dostaje tylko daty i statusy, obcy nic, anon nie może wywołać', async () => {
+  await db.exec("insert into public.bank_sync_log (czas, wynik) values ('2026-11-17T06:05:00Z', 'ok'), ('2026-11-17T13:00:00Z', 'blad')");
+  const wiersze = await jako('authenticated', UZYTKOWNIK, 'select * from public.stan_synchronizacji()');
+  assert.equal(wiersze.length, 1);
+  const w = wiersze[0] as { ostatni_odczyt: Date; ostatni_wynik: string; zgoda_do: Date };
+  assert.equal(new Date(w.ostatni_odczyt).toISOString(), '2026-11-17T06:05:00.000Z'); // ostatni UDANY odczyt
+  assert.equal(w.ostatni_wynik, 'blad'); // wynik ostatniej próby
+  assert.ok(new Date(w.zgoda_do).getTime() > Date.now());
+  assert.deepEqual(Object.keys(w).sort(), ['ostatni_odczyt', 'ostatni_wynik', 'zgoda_do']);
+  assert.equal((await jako('authenticated', OBCY, 'select * from public.stan_synchronizacji()')).length, 0);
+  assert.ok(await odmowa('anon', null, 'select * from public.stan_synchronizacji()'));
+});
+
+test('stan_synchronizacji nie otwiera tabel źródłowych: bezpośredni odczyt dziennika i sesji nadal zabroniony', async () => {
+  assert.ok(await odmowa('authenticated', UZYTKOWNIK, 'select * from public.bank_sync_log'));
+  assert.ok(await odmowa('authenticated', UZYTKOWNIK, 'select * from public.bank_sesje'));
+});
+
+test('kolumna mcc przyjmuje cztery cyfry albo null, resztę odrzuca', async () => {
+  let licznik = 0;
+  const wstaw = (mcc: string) => db.exec(`insert into public.transakcje (konto_uid, klucz, data, kwota, waluta, status, mcc) values ('k1', 'mcc-${String(++licznik)}', '2026-11-17', -1, 'PLN', 'BOOK', ${mcc})`);
+  await wstaw("'5812'");
+  await wstaw('null');
+  for (const zly of ["'58'", "'abcd'", "'58123'", "''"]) await assert.rejects(wstaw(zly), `${zly} nie jest MCC`);
+});
