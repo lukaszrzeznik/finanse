@@ -150,6 +150,8 @@ select { padding:14px; border-radius:var(--r-pole); border:1px solid var(--linia
 
 /* ustawienia */
 .akcje-paska { display:flex; gap:var(--s4); align-items:center; }
+/* Wąski ekran: cztery akcje w nagłówku (Zgraj, ustawienia, motyw, wyloguj) mają ciaśniejsze odstępy i nie wypychają nagłówka poza ekran, także przy szerszej czcionce. */
+@media (max-width:380px) { .akcje-paska { gap:var(--s1); flex-shrink:0; } .pasek > span:first-child { min-width:0; overflow:hidden; text-overflow:ellipsis; } }
 .podtytul { margin:var(--s3) 0 0; font-size:var(--f-drobna); font-weight:600; color:var(--cichy); text-transform:uppercase; letter-spacing:.06em; }
 .ustawienia { max-height:70dvh; overflow-y:auto; overscroll-behavior:contain; }
 .akcenty { display:flex; gap:var(--s2); align-items:center; flex-wrap:wrap; }
