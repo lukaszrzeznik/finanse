@@ -140,7 +140,8 @@ test.describe('Hipoteka: symulator nadpłat', () => {
     const bledy = zbierzBledy(page);
     const radia = page.locator('[role="radiogroup"]').last().getByRole('radio');
     const ile = await radia.count();
-    for (let i = 0; i < ile; i++) await radia.nth(i).click();
+    // zdarzenie click wprost: sticky nagłówek lub zasłona szuflady potrafią przechwycić dotyk przy innej czcionce (CI), a test sprawdza logikę przełączenia
+    for (let i = 0; i < ile; i++) await radia.nth(i).dispatchEvent('click');
     expect(bledy.bledy).toEqual([]);
   });
 

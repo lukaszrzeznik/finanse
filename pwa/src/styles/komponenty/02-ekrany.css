@@ -266,3 +266,6 @@
 .kafelki .wybor-opcja.zaznaczona { border-color:var(--akcent); }
 .kafelek-ikona { display:grid; place-items:center; width:36px; height:36px; border-radius:var(--r-kolo); background:var(--karta); font-size:18px; line-height:1; }
 .kafelki .wybor-znacznik { position:absolute; top:var(--s1); right:var(--s2); width:auto; }
+/* Kafelki wyboru: długie słowa (np. „oprogramowanie”) zawijają się w kafelku zamiast wychodzić poza niego, także przy szerszej czcionce zastępczej. */
+.kafelki .wybor-opcja { min-width:0; overflow:hidden; }
+.kafelki .wybor-opcja > span:not(.kafelek-ikona):not(.wybor-znacznik) { max-width:100%; overflow-wrap:anywhere; hyphens:auto; }
