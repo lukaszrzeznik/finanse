@@ -76,8 +76,11 @@ input.probka.wlasny::-webkit-color-swatch { border:0; border-radius:var(--r-kolo
 .suwak input::-moz-range-track { height:var(--suwak-tor); background:var(--linia); border-radius:var(--r-pigulka); }
 .suwak input::-moz-range-thumb { width:var(--suwak-kciuk); height:var(--suwak-kciuk); border-radius:var(--r-kolo); background:var(--akcent); border:2px solid var(--karta); }
 .ustawienia .glowny { font-size:var(--f-drobna); }
-.nawigacja-dolna .zakladki { border:1px solid var(--linia); background:color-mix(in srgb,var(--karta) 86%,transparent); box-shadow:var(--cien-panelu); }
-.nawigacja-dolna .zakladki.szklo { backdrop-filter:blur(var(--szklo-blur)); }
+/* Dolny pasek: szkło (liquid glass). Półprzezroczyste tło z połyskiem, blur i nasycenie tła z .szklo, refrakcja w Chrome, jasna krawędź u góry. */
+.nawigacja-dolna .zakladki { border:0; background:linear-gradient(160deg,rgba(var(--swiatlo),calc(var(--szklo-gora) * var(--szklo-mnoznik))),rgba(var(--swiatlo),calc(var(--szklo-dol) * var(--szklo-mnoznik))) 65%),color-mix(in srgb,var(--karta) 30%,transparent); box-shadow:inset 0 1px 0 rgba(var(--swiatlo),calc(var(--szklo-krawedz) * var(--szklo-mnoznik))),inset 0 0 0 1px rgba(var(--swiatlo),calc(var(--szklo-obrys) * var(--szklo-mnoznik))),0 12px 40px rgba(var(--cien),.22); }
+@supports (backdrop-filter: url(#refrakcja)) {
+  .nawigacja-dolna .zakladki.szklo { -webkit-backdrop-filter:url(#refrakcja) blur(var(--szklo-blur)) saturate(var(--szklo-nasycenie)) brightness(var(--szklo-jasnosc)); backdrop-filter:url(#refrakcja) blur(var(--szklo-blur)) saturate(var(--szklo-nasycenie)) brightness(var(--szklo-jasnosc)); }
+}
 .zakladka.wybrana { color:var(--tekst); }
 .soczewka { background:var(--soczewka); box-shadow:inset 0 0 0 1px var(--linia); }
 @media (hover:hover) and (pointer:fine) {
