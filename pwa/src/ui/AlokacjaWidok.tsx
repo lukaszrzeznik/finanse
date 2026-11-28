@@ -32,7 +32,7 @@ export function AlokacjaWidok({ transakcje, konta, miesiac }: Props) {
 
         {/* Pozioma kreska alokacji */}
         <div className="filar-kreska">
-          {alokacja.filary.map((f) => (
+          {alokacja.filary.filter((f) => f.udzial > 0).map((f) => (
             <div
               key={f.id}
               className={`filar-czesc ${f.id}`}

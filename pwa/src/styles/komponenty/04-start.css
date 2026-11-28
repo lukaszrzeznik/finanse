@@ -35,12 +35,14 @@
 .koperty-lista .budzet { margin:0; }
 /* Kategorie: wykres kołowy i legenda */
 .kategorie-uklad { display:grid; gap:var(--s4); justify-items:center; }
-@media (min-width:600px) { .kategorie-uklad { grid-template-columns:200px 1fr; justify-items:stretch; align-items:center; } }
+@media (min-width:600px) { .kategorie-uklad { grid-template-columns:200px 1fr; justify-items:stretch; align-items:start; } }
 .kolo-wykres { width:min(220px,70vw); height:auto; }
 .kolo-tlo, .kolo-segment { fill:none; stroke-width:16; }
 .kolo-tlo { stroke:rgba(var(--swiatlo),.06); }
 .kolo-etykieta { fill:var(--cichy); font-size:8px; }
-.kolo-suma { fill:var(--tekst); font-size:13px; font-weight:800; }
+.kolo-suma { fill:var(--tekst); font-size:11px; font-weight:800; }
+.kolo-suma.dluga { font-size:9.5px; }
+.kolo-suma.bardzo-dluga { font-size:8.2px; }
 .kolo-segment.kat-1, .kropka-kategorii.kat-1 { stroke:var(--kat-1); background:var(--kat-1); }
 .kolo-segment.kat-2, .kropka-kategorii.kat-2 { stroke:var(--kat-2); background:var(--kat-2); }
 .kolo-segment.kat-3, .kropka-kategorii.kat-3 { stroke:var(--kat-3); background:var(--kat-3); }

@@ -18,7 +18,7 @@ export function KafelekCashflow({ wplywy, wydatki, bilans, stopa, zmiana }: Prop
     <article className="kafelek-kokpitu kafelek-cashflow">
       <div className="kafelek-naglowek">
         <span className="etykieta-kicker">{nazwaKafelka('cashflow')}</span>
-        {zmiana !== null && <span className={`odznaka-drobna ${zmiana >= 0 ? 'plus' : 'minus'}`} title="Zmiana bilansu względem poprzedniego miesiąca">{zmiana >= 0 ? '▲ +' : '▼ '}{zmiana}% m/m</span>}
+        {zmiana !== null && <span className={`odznaka-drobna ${zmiana >= 0 ? 'plus' : 'minus'}`} title="Zmiana bilansu względem poprzedniego miesiąca">{zmiana >= 0 ? '▲ +' : '▼ '}{Math.abs(zmiana).toLocaleString('pl-PL')}% m/m</span>}
       </div>
       <div className="kafelek-wartosc-kontener">
         <h3 className={`kafelek-wartosc liczby ${bilans >= 0 ? 'plus' : 'minus'}`}>{bilans >= 0 ? '+' : '−'}{kwota(Math.abs(bilans))}</h3>

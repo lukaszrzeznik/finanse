@@ -20,7 +20,7 @@ export function KafelekNadwyzka({ wolnaNadwyzka, wplywy, wydatki, zmiana }: Prop
         <h3 className="kafelek-wartosc plus liczby">{kwota(wolnaNadwyzka)}</h3>
         {zmiana !== null && (
           <span className={`odznaka-drobna ${zmiana >= 0 ? 'plus' : 'minus'}`} title="Zmiana w stosunku do poprzedniego miesiąca">
-            {zmiana >= 0 ? '▲ +' : '▼ '}{zmiana}% m/m
+            {zmiana >= 0 ? '▲ +' : '▼ '}{Math.abs(zmiana).toLocaleString('pl-PL')}% m/m
           </span>
         )}
       </div>
