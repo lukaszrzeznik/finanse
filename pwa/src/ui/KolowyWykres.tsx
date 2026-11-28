@@ -13,8 +13,9 @@ type Props = { wiersze: WierszKola[]; razem: number };
 /** Wykres kołowy wydatków: wycinki to obramowanie okręgu (kolory z tokenów --kat-N), w środku suma. */
 export function KolowyWykres({ wiersze, razem }: Props) {
   const segmenty = segmentyKola(wiersze.map((w) => w.udzial), OBWOD, PRZERWA);
+  const sumaTekst = kwota(razem);
   return (
-    <svg className="kolo-wykres" viewBox="0 0 120 120" role="img" aria-label={`Wydatki ${kwota(razem)}: ${wiersze.map((w) => `${w.nazwa} ${Math.round(w.udzial * 100)}%`).join(', ')}`}>
+    <svg className="kolo-wykres" viewBox="0 0 120 120" role="img" aria-label={`Wydatki ${sumaTekst}: ${wiersze.map((w) => `${w.nazwa} ${Math.round(w.udzial * 100)}%`).join(', ')}`}>
       <circle className="kolo-tlo" cx="60" cy="60" r={PROMIEN} />
       {wiersze.map((w, i) => {
         const seg = segmenty[i];
@@ -25,7 +26,7 @@ export function KolowyWykres({ wiersze, razem }: Props) {
         );
       })}
       <text className="kolo-etykieta" x="60" y="56" textAnchor="middle">Wydatki</text>
-      <text className="kolo-suma liczby" x="60" y="72" textAnchor="middle" style={{ fontSize: rozmiarSumyKola(kwota(razem)) }}>{kwota(razem)}</text>
+      <text className="kolo-suma liczby" x="60" y="72" textAnchor="middle" style={{ fontSize: rozmiarSumyKola(sumaTekst) }}>{sumaTekst}</text>
     </svg>
   );
 }

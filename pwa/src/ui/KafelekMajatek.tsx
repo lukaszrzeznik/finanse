@@ -22,8 +22,8 @@ export function KafelekMajatek({ netWorth, przejdzDoPlanu, zmianaMoM, zmianaYoY 
         <h3 className="kafelek-wartosc plus liczby">{kwota(netWorth.majatekNetto)}</h3>
         {(zmianaMoM !== undefined || zmianaYoY !== undefined) && (
           <div className="odznaki-trendu" aria-label="Dynamika majątku">
-            {zmianaMoM !== undefined && <span className="odznaka-drobna plus" title="W stosunku do poprzedniego miesiąca">{zmianaMoM >= 0 ? '▲ +' : '▼ '}{zmianaMoM}% m/m</span>}
-            {zmianaYoY !== undefined && <span className="odznaka-drobna cichy" title="W stosunku do poprzedniego roku">{zmianaYoY >= 0 ? '+' : ''}{zmianaYoY}% r/r</span>}
+            {zmianaMoM !== undefined && <span className="odznaka-drobna plus" title="W stosunku do poprzedniego miesiąca">{zmianaMoM >= 0 ? '▲ +' : '▼ '}{Math.abs(zmianaMoM).toLocaleString('pl-PL')}% m/m</span>}
+            {zmianaYoY !== undefined && <span className="odznaka-drobna cichy" title="W stosunku do poprzedniego roku">{zmianaYoY >= 0 ? '+' : '−'}{Math.abs(zmianaYoY).toLocaleString('pl-PL')}% r/r</span>}
           </div>
         )}
       </div>
@@ -42,7 +42,7 @@ export function KafelekMajatek({ netWorth, przejdzDoPlanu, zmianaMoM, zmianaYoY 
         </div>
         <div>
           <small className="cichy">Pozostały kredyt</small>
-          <b className="minus liczby">−{kwota(netWorth.dlugHipoteczny)}</b>
+          <b className={netWorth.dlugHipoteczny > 0 ? 'minus liczby' : 'liczby'}>{netWorth.dlugHipoteczny > 0 ? `−${kwota(netWorth.dlugHipoteczny)}` : kwota(0)}</b>
         </div>
       </div>
     </article>

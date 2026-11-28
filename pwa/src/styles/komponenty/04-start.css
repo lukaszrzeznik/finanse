@@ -35,7 +35,7 @@
 .koperty-lista .budzet { margin:0; }
 /* Kategorie: wykres kołowy i legenda */
 .kategorie-uklad { display:grid; gap:var(--s4); justify-items:center; }
-@media (min-width:600px) { .kategorie-uklad { grid-template-columns:200px 1fr; justify-items:stretch; align-items:center; } }
+@media (min-width:600px) { .kategorie-uklad { grid-template-columns:200px 1fr; justify-items:stretch; align-items:start; } }
 .kolo-wykres { width:min(220px,70vw); height:auto; }
 .kolo-tlo, .kolo-segment { fill:none; stroke-width:16; }
 .kolo-tlo { stroke:rgba(var(--swiatlo),.06); }
