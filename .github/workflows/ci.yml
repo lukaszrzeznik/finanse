@@ -81,7 +81,7 @@ jobs:
           test -n "$VERCEL_TOKEN" || { echo "Brak sekretu VERCEL_TOKEN: dodaj go w GitHub -> Settings -> Secrets and variables -> Actions"; exit 1; }
           tresc=$(jq -n --arg sha "$SHA" --arg projekt "$VERCEL_PROJECT" '{name: $projekt, project: $projekt, target: "production", gitSource: {type: "github", org: "lukaszrzeznik", repo: "finanse", ref: "main", sha: $sha}}')
           odp=$(curl -fsS -X POST "https://api.vercel.com/v13/deployments?teamId=$VERCEL_TEAM&skipAutoDetectionConfirmation=1" -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" -d "$tresc")
-          id=$(echo "$odp" | jq -r .id)
+          id=$(printf '%s' "$odp" | jq -r .id)
           test -n "$id" && test "$id" != "null" || { echo "Vercel nie utworzył wdrożenia"; exit 1; }
           echo "Wdrożenie $id dla commita ${SHA:0:7}"
           for i in $(seq 1 60); do
