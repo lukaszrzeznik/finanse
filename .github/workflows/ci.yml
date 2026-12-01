@@ -57,17 +57,37 @@ jobs:
             test-results/
           retention-days: 7
 
-  # Wdrożenie produkcji po zielonym CI na main. Vercel (plan Hobby) blokuje automatyczne wdrożenia z commitów autorów spoza zespołu,
-  # więc dla nich uruchamiamy Deploy Hook (sekret VERCEL_DEPLOY_HOOK, adres z Vercel: Settings -> Git -> Deploy Hooks).
+  # Wdrożenie produkcji po zielonym CI na main, bez względu na to, kto wrzucił zmianę.
+  # Vercel (plan Hobby) blokuje (BLOCKED) wdrożenia uruchamiane z Gita i z Deploy Hooka, gdy autor commitu nie należy do zespołu.
+  # Wdrożenie utworzone przez API z tokenem właściciela (gitSource) nie jest blokowane, więc to ono jest tu użyte.
+  # Wymaga sekretu VERCEL_TOKEN (Vercel: Account Settings -> Tokens, zakres: zespół Karolina Bartak).
   # Commity właściciela wdraża sama integracja Git z Vercel, dlatego tu są pomijane (bez podwójnych wdrożeń).
   wdrozenie:
     runs-on: ubuntu-latest
     needs: [quality, e2e]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'lukaszrzeznik'
+    concurrency:
+      group: wdrozenie-produkcji
+      cancel-in-progress: false
+    env:
+      VERCEL_TEAM: team_wExMo35ZkW4DNvSLDuBWtvPh
+      VERCEL_PROJECT: lukasz-finanse-app
     steps:
-      - name: Uruchom wdrożenie produkcji na Vercel (Deploy Hook)
+      - name: Wdróż commit na produkcję Vercel i poczekaj na wynik
         env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          SHA: ${{ github.sha }}
         run: |
-          test -n "$HOOK" || { echo "Brak sekretu VERCEL_DEPLOY_HOOK: dodaj go w GitHub -> Settings -> Secrets and variables -> Actions"; exit 1; }
-          curl -fsS -X POST "$HOOK"
+          test -n "$VERCEL_TOKEN" || { echo "Brak sekretu VERCEL_TOKEN: dodaj go w GitHub -> Settings -> Secrets and variables -> Actions"; exit 1; }
+          tresc=$(jq -n --arg sha "$SHA" --arg projekt "$VERCEL_PROJECT" '{name: $projekt, project: $projekt, target: "production", gitSource: {type: "github", org: "lukaszrzeznik", repo: "finanse", ref: "main", sha: $sha}}')
+          odp=$(curl -fsS -X POST "https://api.vercel.com/v13/deployments?teamId=$VERCEL_TEAM&skipAutoDetectionConfirmation=1" -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" -d "$tresc")
+          id=$(echo "$odp" | jq -r .id)
+          test -n "$id" && test "$id" != "null" || { echo "Vercel nie utworzył wdrożenia"; exit 1; }
+          echo "Wdrożenie $id dla commita ${SHA:0:7}"
+          for i in $(seq 1 60); do
+            stan=$(curl -fsS "https://api.vercel.com/v13/deployments/$id?teamId=$VERCEL_TEAM" -H "Authorization: Bearer $VERCEL_TOKEN" | jq -r .readyState)
+            echo "stan: $stan"
+            case "$stan" in READY) exit 0 ;; ERROR|CANCELED|BLOCKED) echo "Wdrożenie zakończone stanem $stan"; exit 1 ;; esac
+            sleep 10
+          done
+          echo "Przekroczono czas oczekiwania na wdrożenie"; exit 1
