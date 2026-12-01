@@ -16,7 +16,11 @@ export function parsujSesje(json: unknown): Sesja | null {
   const kraj = tekst(wObiekcie(wObiekcie(json, 'aspsp'), 'country'));
   const wazneDo = tekst(wObiekcie(wObiekcie(json, 'access'), 'valid_until'));
   if (id === null || bank === null || kraj === null || wazneDo === null) return null;
-  const konta = lista(wObiekcie(json, 'accounts')).map(parsujKonto).filter((k): k is Konto => k !== null);
+  const hashe = new Map(lista(wObiekcie(json, 'accounts_data')).flatMap((a): [string, string][] => {
+    const uid = tekst(wObiekcie(a, 'uid')), hash = tekst(wObiekcie(a, 'identification_hash'));
+    return uid !== null && hash !== null ? [[uid, hash]] : [];
+  }));
+  const konta = lista(wObiekcie(json, 'accounts')).map(parsujKonto).filter((k): k is Konto => k !== null).map((k) => ({ ...k, identificationHash: k.identificationHash ?? hashe.get(k.uid) ?? null }));
   return { id, bank, kraj, wazneDo, konta };
 }
 

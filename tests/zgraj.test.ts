@@ -85,3 +85,24 @@ test('rezerwacja odczytu: cron i ręczne Zgraj mają osobne limity i odstępy', 
   const duzo = Array.from({ length: 30 }, (_, i) => ({ czas: temu(100 + i * 60), zrodlo: 'reczny' }));
   assert.deepEqual(await zarezerwuj(atrapaBazy(duzo).db as never, 'reczny'), { blad: 'Za dużo ręcznych odczytów dzisiaj' });
 });
+
+test('ponowna zgoda: nowe uid konta dopasowane do istniejącego po identification_hash, a bez hasha po IBAN i walucie tylko gdy jednoznaczne', async () => {
+  const { znajdzStareKonto } = await import('../supabase/functions/_shared/konta.ts');
+  const nowe = (uid: string, hash: string | null, iban: string | null = '9999') => ({ uid, identificationHash: hash, ibanKoniec: iban, nazwa: null, waluta: 'PLN' });
+  const stare = [{ uid: 'a', identificationHash: 'H1', ibanKoniec: '1111', waluta: 'PLN' }, { uid: 'b', identificationHash: null, ibanKoniec: '2222', waluta: 'PLN' }];
+  assert.equal(znajdzStareKonto(nowe('n1', 'H1'), stare), 'a');
+  assert.equal(znajdzStareKonto(nowe('n2', 'H-inny', '2222'), stare), 'b');
+  assert.equal(znajdzStareKonto(nowe('n3', null, '2222'), stare), 'b');
+  assert.equal(znajdzStareKonto(nowe('n4', null, '3333'), stare), null);
+  assert.equal(znajdzStareKonto(nowe('a', 'H1'), stare), null);
+  assert.equal(znajdzStareKonto(nowe('n5', 'H1'), stare, new Set(['a'])), null);
+  const dwa = [...stare, { uid: 'c', identificationHash: null, ibanKoniec: '2222', waluta: 'PLN' }];
+  assert.equal(znajdzStareKonto(nowe('n6', null, '2222'), dwa), null);
+  assert.equal(znajdzStareKonto(nowe('n7', null, '2222'), [{ uid: 'd', identificationHash: null, ibanKoniec: '2222', waluta: 'EUR' }]), null);
+});
+
+test('parser sesji: identification_hash także z accounts_data (gdy accounts to same uid)', async () => {
+  const { parsujSesje } = await import('../supabase/functions/_shared/eb-parse.ts');
+  const s = parsujSesje({ session_id: 's', aspsp: { name: 'B', country: 'PL' }, access: { valid_until: '2027-05-01T00:00:00Z' }, accounts: ['u1', 'u2'], accounts_data: [{ uid: 'u1', identification_hash: 'H1' }] });
+  assert.deepEqual(s?.konta.map((k) => [k.uid, k.identificationHash]), [['u1', 'H1'], ['u2', null]]);
+});
