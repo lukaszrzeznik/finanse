@@ -65,7 +65,7 @@ jobs:
   wdrozenie:
     runs-on: ubuntu-latest
     needs: [quality, e2e]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'lukaszrzeznik'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'TYMCZASOWY-TEST'
     concurrency:
       group: wdrozenie-produkcji
       cancel-in-progress: false
